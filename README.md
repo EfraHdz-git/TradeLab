@@ -149,8 +149,10 @@ Without trained models the ML endpoints report models as unavailable; the backte
 
 Deployed on a single EC2 host, configured for 11 instruments on hourly candles. The Claude analyst is implemented and tested but currently disabled in production. An iOS client consumes the same SSE streams and is maintained separately. Development continues on the event models and on experimental agent-led strategies (`signal-analyst/src/agents/experimental/`).
 
+> **About this repository.** This is a public snapshot of a project I develop privately. It was published with credentials, account identifiers and private data removed, so its history starts at publication.
+
 ## Author
 
 Built by Efraim Hernandez · https://efraprojects.com
 
-Solutions architect with 17+ years of enterprise experience, building applied AI systems end to end: data, models, agents and the production software around them.
+Principal architect for applied AI with 17+ years of enterprise experience, building applied AI systems end to end: data, models, agents and the production software around them.
