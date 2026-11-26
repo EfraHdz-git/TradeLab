@@ -1,0 +1,412 @@
+{
+  "model_type": "event_entry_classifier",
+  "model_name": "GOI_GlobalEvent_Classifier_v0",
+  "instrument": "GOLD",
+  "model_file": "xgb_event_entry_gold.pkl",
+  "model_json_file": "xgb_event_entry_gold.json",
+  "best_config": "config_B",
+  "feature_names": [
+    "price_to_ema9",
+    "price_to_ema21",
+    "price_to_ema50",
+    "ema9_to_ema21",
+    "ema9_to_ema50",
+    "ema21_to_ema50",
+    "ema_fan_width",
+    "emas_bullish_aligned",
+    "emas_bearish_aligned",
+    "ema9_slope_atr",
+    "ema21_slope_atr",
+    "price_momentum",
+    "rsi",
+    "rsi_normalized",
+    "rsi_midpoint_dist",
+    "rsi_oversold",
+    "rsi_overbought",
+    "rsi_delta_1",
+    "rsi_delta_3",
+    "macd_histogram",
+    "macd_hist_normalized",
+    "macd_signal_diff",
+    "adx",
+    "adx_normalized",
+    "adx_strong_trend",
+    "adx_delta_3",
+    "atr_normalized",
+    "bb_width_pct",
+    "bb_position",
+    "price_to_bb_upper",
+    "price_to_bb_lower",
+    "candle_range_atr",
+    "candle_body_ratio",
+    "upper_wick_ratio",
+    "lower_wick_ratio",
+    "dist_to_swing_high",
+    "dist_to_swing_low",
+    "swing_range_atr",
+    "in_range",
+    "bars_since_swing_high",
+    "bars_since_swing_low",
+    "higher_highs",
+    "lower_lows",
+    "dist_from_session_open",
+    "session_range_position",
+    "dist_from_daily_open",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_london",
+    "is_ny",
+    "is_asia",
+    "volume_ratio",
+    "volume_normalized",
+    "volume_expansion",
+    "is_ema_bounce",
+    "is_bos_breakout",
+    "is_range_breakout",
+    "is_sweep_reclaim",
+    "is_momentum_expansion",
+    "is_session_impulse",
+    "is_rsi_reversal",
+    "is_ema_crossover",
+    "is_long",
+    "evt_touch_depth",
+    "evt_breakout_dist",
+    "evt_sweep_depth",
+    "evt_expansion_ratio",
+    "evt_impulse_ratio",
+    "evt_ema_separation",
+    "evt_range_width",
+    "evt_ema_slope",
+    "evt_rsi_delta",
+    "realized_vol_5",
+    "realized_vol_20",
+    "atr_percentile_50",
+    "atr_expansion",
+    "vol_of_vol",
+    "squeeze_streak",
+    "vol_regime",
+    "prior_day_high_dist",
+    "prior_day_low_dist",
+    "prior_day_range_pct",
+    "opening_range_pct",
+    "range_compression",
+    "hours_since_london_am_fix",
+    "hours_since_london_pm_fix",
+    "hours_since_comex_open",
+    "is_nfp_week",
+    "daily_vwap_dist",
+    "atr_ratio_20",
+    "volume_rank_20",
+    "volume_delta"
+  ],
+  "feature_count": 93,
+  "training_events": 26223,
+  "validation_events": 4402,
+  "test_events": 5197,
+  "auc": {
+    "train": 0.6922862235261015,
+    "validate": 0.6418931831560446,
+    "test": 0.5931232214857418
+  },
+  "thresholds": {
+    "reject_below": 0.45,
+    "premium_above": 0.45
+  },
+  "score_buckets": {
+    "validation": {
+      "0.20-0.35": {
+        "count": 527,
+        "coverage": 11.971830985915492,
+        "good_rate": 31.119544592030362,
+        "bad_rate": 1.8975332068311195,
+        "avg_mfe": 0.5916673702343916,
+        "avg_mae": 0.663720680428166,
+        "mfe_mae_ratio": 0.8914403116876021,
+        "sum_pnl": 620.6172453015639,
+        "avg_pnl": 1.177641831691772,
+        "profit_factor": 4.275606699034229
+      },
+      "0.35-0.50": {
+        "count": 1421,
+        "coverage": 32.280781462971376,
+        "good_rate": 45.39057002111189,
+        "bad_rate": 3.8001407459535534,
+        "avg_mfe": 0.7423362733798929,
+        "avg_mae": 0.869853443487565,
+        "mfe_mae_ratio": 0.8534038451392358,
+        "sum_pnl": 2039.217212258863,
+        "avg_pnl": 1.4350578552138373,
+        "profit_factor": 3.074535768815799
+      },
+      "0.50-0.65": {
+        "count": 2205,
+        "coverage": 50.090867787369376,
+        "good_rate": 61.49659863945578,
+        "bad_rate": 6.031746031746032,
+        "avg_mfe": 0.9676833654004716,
+        "avg_mae": 1.0671672551870495,
+        "mfe_mae_ratio": 0.9067776027581163,
+        "sum_pnl": 3423.237756160828,
+        "avg_pnl": 1.5524887783042305,
+        "profit_factor": 2.453282013991306
+      },
+      "0.65-0.80": {
+        "count": 249,
+        "coverage": 5.656519763743753,
+        "good_rate": 71.08433734939759,
+        "bad_rate": 8.032128514056225,
+        "avg_mfe": 1.1708413365225603,
+        "avg_mae": 1.6052734470048988,
+        "mfe_mae_ratio": 0.7293718953036338,
+        "sum_pnl": 313.73679081000296,
+        "avg_pnl": 1.259987111686759,
+        "profit_factor": 1.8539772574172153
+      }
+    },
+    "test": {
+      "0.20-0.35": {
+        "count": 823,
+        "coverage": 15.836059264960554,
+        "good_rate": 41.67679222357229,
+        "bad_rate": 12.393681652490887,
+        "avg_mfe": 0.7291889618052259,
+        "avg_mae": 0.7903573599684849,
+        "mfe_mae_ratio": 0.9226066571130582,
+        "sum_pnl": 886.047605270126,
+        "avg_pnl": 1.0766070537911616,
+        "profit_factor": 1.2757879293471237
+      },
+      "0.35-0.50": {
+        "count": 2012,
+        "coverage": 38.71464306330575,
+        "good_rate": 46.37176938369782,
+        "bad_rate": 8.996023856858846,
+        "avg_mfe": 0.7475091690567289,
+        "avg_mae": 0.8506365969243032,
+        "mfe_mae_ratio": 0.8787644121585432,
+        "sum_pnl": 4738.607920411995,
+        "avg_pnl": 2.355172922669978,
+        "profit_factor": 1.8510905674893836
+      },
+      "0.50-0.65": {
+        "count": 2207,
+        "coverage": 42.4668077737156,
+        "good_rate": 58.04259175351155,
+        "bad_rate": 12.052560036248302,
+        "avg_mfe": 0.9433354081969213,
+        "avg_mae": 1.0630170629158056,
+        "mfe_mae_ratio": 0.8874132326807594,
+        "sum_pnl": 4459.3268157609455,
+        "avg_pnl": 2.020537750684615,
+        "profit_factor": 1.5666393073589224
+      },
+      "0.65-0.80": {
+        "count": 155,
+        "coverage": 2.982489898018087,
+        "good_rate": 75.48387096774194,
+        "bad_rate": 9.67741935483871,
+        "avg_mfe": 1.312454446586047,
+        "avg_mae": 1.229761828698181,
+        "mfe_mae_ratio": 1.0672427912121845,
+        "sum_pnl": 239.82479718000081,
+        "avg_pnl": 1.5472567560000052,
+        "profit_factor": 1.6130200434143567
+      }
+    }
+  },
+  "cumulative_thresholds": {
+    "validation": {
+      "0.2": {
+        "count": 4402,
+        "coverage": 100.0,
+        "good_rate": 53.20308950477056,
+        "avg_pnl": 1.4531597011656652,
+        "profit_factor": 2.6421668263042593,
+        "lift": 1.0
+      },
+      "0.3": {
+        "count": 4164,
+        "coverage": 94.59336665152203,
+        "good_rate": 54.51488952929875,
+        "avg_pnl": 1.474149714939144,
+        "profit_factor": 2.6075718362406297,
+        "lift": 1.0144443957237745
+      },
+      "0.4": {
+        "count": 3450,
+        "coverage": 78.37346660608814,
+        "good_rate": 58.115942028985515,
+        "avg_pnl": 1.4731747296354303,
+        "profit_factor": 2.435877955807033,
+        "lift": 1.0137734541177477
+      },
+      "0.5": {
+        "count": 2454,
+        "coverage": 55.74738755111313,
+        "good_rate": 62.469437652811735,
+        "avg_pnl": 1.5228095138430446,
+        "profit_factor": 2.3724218964815846,
+        "lift": 1.047929909301441
+      },
+      "0.6": {
+        "count": 1028,
+        "coverage": 23.353021353930032,
+        "good_rate": 67.12062256809338,
+        "avg_pnl": 1.116842563086822,
+        "profit_factor": 1.7350355796853856,
+        "lift": 0.7685614748268457
+      },
+      "0.7": {
+        "count": 22,
+        "coverage": 0.49977283053157656,
+        "good_rate": 54.54545454545454,
+        "avg_pnl": 1.877572755304825,
+        "profit_factor": Infinity,
+        "lift": 1.2920622239928021
+      }
+    },
+    "test": {
+      "0.2": {
+        "count": 5197,
+        "coverage": 100.0,
+        "good_rate": 51.452761208389454,
+        "avg_pnl": 1.9864935806471171,
+        "profit_factor": 1.6058048171290689,
+        "lift": 1.0
+      },
+      "0.3": {
+        "count": 4888,
+        "coverage": 94.05426207427362,
+        "good_rate": 52.35270049099836,
+        "avg_pnl": 2.055733349572704,
+        "profit_factor": 1.631858805389441,
+        "lift": 1.0348552694054172
+      },
+      "0.4": {
+        "count": 3767,
+        "coverage": 72.48412545699442,
+        "good_rate": 55.29599150517653,
+        "avg_pnl": 2.2174018920378273,
+        "profit_factor": 1.6931156631949584,
+        "lift": 1.1162391430006484
+      },
+      "0.5": {
+        "count": 2362,
+        "coverage": 45.44929767173369,
+        "good_rate": 59.18712955122777,
+        "avg_pnl": 1.989479937739605,
+        "profit_factor": 1.568835773391316,
+        "lift": 1.001503330854719
+      },
+      "0.6": {
+        "count": 752,
+        "coverage": 14.469886472965172,
+        "good_rate": 65.82446808510637,
+        "avg_pnl": 1.3924733955189221,
+        "profit_factor": 1.3922147680684893,
+        "lift": 0.7009704985129185
+      },
+      "0.7": {
+        "count": 19,
+        "coverage": 0.3655955358860881,
+        "good_rate": 84.21052631578947,
+        "avg_pnl": 0.9147776547131209,
+        "profit_factor": 1.3478673647630743,
+        "lift": 0.460498671440521
+      }
+    }
+  },
+  "feature_importance_top20": [
+    {
+      "feature": "hours_since_comex_open",
+      "importance": 0.08043570816516876
+    },
+    {
+      "feature": "hours_since_london_pm_fix",
+      "importance": 0.0802808329463005
+    },
+    {
+      "feature": "is_asia",
+      "importance": 0.052477072924375534
+    },
+    {
+      "feature": "is_london",
+      "importance": 0.03905317932367325
+    },
+    {
+      "feature": "hour",
+      "importance": 0.021070273593068123
+    },
+    {
+      "feature": "volume_ratio",
+      "importance": 0.019799958914518356
+    },
+    {
+      "feature": "volume_rank_20",
+      "importance": 0.017356326803565025
+    },
+    {
+      "feature": "hours_since_london_am_fix",
+      "importance": 0.015965895727276802
+    },
+    {
+      "feature": "range_compression",
+      "importance": 0.014518411830067635
+    },
+    {
+      "feature": "atr_expansion",
+      "importance": 0.014182928949594498
+    },
+    {
+      "feature": "in_range",
+      "importance": 0.012968131341040134
+    },
+    {
+      "feature": "realized_vol_20",
+      "importance": 0.012882452458143234
+    },
+    {
+      "feature": "atr_normalized",
+      "importance": 0.012749040499329567
+    },
+    {
+      "feature": "dist_to_swing_high",
+      "importance": 0.012627942487597466
+    },
+    {
+      "feature": "price_to_bb_lower",
+      "importance": 0.012324243783950806
+    },
+    {
+      "feature": "atr_ratio_20",
+      "importance": 0.011866312474012375
+    },
+    {
+      "feature": "candle_range_atr",
+      "importance": 0.011859680525958538
+    },
+    {
+      "feature": "rsi_midpoint_dist",
+      "importance": 0.011736995540559292
+    },
+    {
+      "feature": "price_to_ema9",
+      "importance": 0.011669025756418705
+    },
+    {
+      "feature": "atr_percentile_50",
+      "importance": 0.011627099476754665
+    }
+  ],
+  "base_rates": {
+    "train": 0.5229378789612172,
+    "validate": 0.5320308950477056,
+    "test": 0.5145276120838945
+  },
+  "monitor_params": {
+    "tier1_mult": 0.75,
+    "horizon_candles": 4
+  },
+  "selected_threshold": 0.45
+}

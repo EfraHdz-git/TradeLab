@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TradeLab Signal Analyst — Pipeline Architecture</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a26;
+    --panel-alt: #1a2233;
+    --border: #27334a;
+    --text: #e6ebf4;
+    --muted: #8b95a8;
+    --accent: #5b9cff;
+    --accent-2: #7ee7c7;
+    --warn: #f7c368;
+    --danger: #ff7a7a;
+    --ok: #7ee7c7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 28px 64px;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 22px;
+    margin-bottom: 34px;
+  }
+  header h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--panel-alt);
+    color: var(--accent-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  h2 {
+    margin: 40px 0 14px;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  p.lede {
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 920px;
+  }
+  .diagram {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    overflow-x: auto;
+  }
+  .mermaid {
+    background: transparent;
+    text-align: center;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 14px;
+  }
+  @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+  }
+  .card ul { margin: 8px 0 0; padding-left: 18px; }
+  .card li { margin-bottom: 4px; font-size: 13.5px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: left;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  code, .mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--panel-alt);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #cbd5e1;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+  }
+  .pill.on  { background: #12331f; color: var(--ok);     border: 1px solid #1f5133; }
+  .pill.off { background: #2e1a14; color: var(--warn);   border: 1px solid #593621; }
+  .pill.bad { background: #2e1416; color: var(--danger); border: 1px solid #5a2223; }
+  .pill.info{ background: #13263d; color: var(--accent); border: 1px solid #27456e; }
+  .legend {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend span {
+    display: inline-block;
+    width: 11px; height: 11px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--panel-alt);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    margin: 12px 0;
+    color: #cbd5e1;
+  }
+  .callout.warn { border-left-color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>TradeLab Signal Analyst Pipeline <span class="tag">live · fail-closed</span></h1>
+  <div class="sub">Pre-execution trade review: ML → rule filters → LLM analyst → broker. Every signal from 12 strategies runs through this pipeline before any order reaches Capital.com. Verdicts are persisted and joined to trade outcomes nightly.</div>
+</header>
+
+<p class="lede">
+  When a strategy detects an entry signal, the <b>TradeLab-Backend</b> calls its ML service for a directional prediction, evaluates rule-based filters (counter-trend + EMA9 distance, each togglable per strategy), then hands the full signal payload to the <b>Claude Agent SDK</b>–powered analyst. The analyst pulls fresh context (DB history, multi-TF aggregations, news, fundamentals, event playbooks) and returns <code>ALLOW</code> / <code>BLOCK</code>. Every verdict is written to <code>analyst_reviews</code>. A <code>BLOCK</code>, or any failure to reach the analyst, is honored — <b>the trade is never placed</b>. The next day at 20:00 UTC a backfill job joins each review to its matching closed trade so the agent can learn from its own outcomes on future calls.
+</p>
+
+<h2>End-to-end pipeline</h2>
+<div class="diagram">
+<div class="mermaid">
+flowchart TB
+  classDef ext       fill:#1a2233,stroke:#27334a,color:#e6ebf4;
+  classDef net       fill:#13263d,stroke:#27456e,color:#e6ebf4;
+  classDef py        fill:#1d2b1c,stroke:#365c35,color:#e6ebf4;
+  classDef agent     fill:#2a1e3b,stroke:#5a3e7e,color:#e6ebf4;
+  classDef llm       fill:#3b1f1d,stroke:#7e3e3e,color:#e6ebf4;
+  classDef db        fill:#1a2440,stroke:#2f4680,color:#e6ebf4;
+  classDef gate      fill:#2e1a14,stroke:#593621,color:#f7c368;
+  classDef block     fill:#2e1416,stroke:#5a2223,color:#ff7a7a;
+
+  Broker[["Capital.com<br/>market feed + broker API"]]:::ext
+
+  subgraph NET ["TradeLab-Backend &nbsp;·&nbsp; .NET 9 &nbsp;·&nbsp; :5010"]
+    direction TB
+    Strategies["12 strategies hourly @:00<br/>H1MfeMl + 11 event strategies<br/><i>Gasbert · Usoii · Loi · Goi · Silvio · Rus<br/>Quini · Libra · Coop · Yeni · Dus</i>"]:::net
+    MLCall["Call ML service for direction + confidence"]:::net
+    Filters{{"Rule filters (toggleable per strategy)<br/>• counter-trend (EMA stack)<br/>• EMA9 distance (≤ 1.0 ATR)"}}:::gate
+    PlaceOrder["CreatePositionAsync<br/>→ Capital.com"]:::net
+  end
+
+  subgraph ML ["ML Service &nbsp;·&nbsp; Python &nbsp;·&nbsp; :5020"]
+    MLModels["12 trained models<br/>GASBERT · USOII · LOI · GOI · SILVIO · RUS<br/>QUINI · LIBRA · COOP · YENI · DUS · H1_MFE_ML"]:::py
+  end
+
+  subgraph SA ["Signal Analyst Service &nbsp;·&nbsp; Python + FastAPI &nbsp;·&nbsp; :5030"]
+    direction TB
+    API["POST /analyze-signal<br/>receives: signal + filter_results + context"]:::py
+    Prompt["Build prompt<br/>+ load event playbook (10 types)"]:::py
+    SDK["Claude Agent SDK<br/>loops: think → call tool → think<br/>until verdict emitted"]:::agent
+    Tools["Agent tool belt (13 active)<br/><b>DB:</b> candles · open_positions · todays_pnl · recent_outcomes · similar_reviews<br/><b>Web:</b> forex_factory · gdelt · eia_next_release · eia_latest<br/><b>Playbooks:</b> get_event_playbook"]:::agent
+  end
+
+  subgraph CC ["Claude"]
+    CLI["Claude Code CLI<br/>(Team OAuth)"]:::llm
+    Model["Claude Sonnet 4.6"]:::llm
+  end
+
+  subgraph DATA ["SQL Server &nbsp;·&nbsp; :1433"]
+    DB1[("trades")]:::db
+    DB2[("historical_candles")]:::db
+    DB3[("analyst_reviews<br/>verdicts + outcomes<br/>for RAG recall")]:::db
+  end
+
+  Broker -- "hourly candles" --> MLModels
+  Strategies --> MLCall
+  MLCall -.-> MLModels
+  MLModels -.-> MLCall
+  MLCall -->|"if shouldEnter"| Filters
+  Filters -->|"gate passed or OFF"| API
+  API --> Prompt --> SDK
+  SDK <--> Tools
+  Tools -.-> DB1
+  Tools -.-> DB2
+  Tools -.-> DB3
+  SDK --> CLI --> Model
+  Model --> CLI --> SDK
+  SDK -->|verdict JSON| API
+  API -->|"ALLOW | BLOCK"| Strategies
+
+  Strategies -->|"verdict = BLOCK<br/>or unreachable (fail-closed)<br/>return 0"| Blocked[/"🚫 Trade skipped<br/>reason logged to PositionMonitorHub"/]:::block
+  Strategies -->|"verdict = ALLOW"| PlaceOrder
+  PlaceOrder --> Broker
+
+  Tools -.-> |"persist review"| DB3
+</div>
+</div>
+<div class="legend">
+  <span style="background:#13263d"></span>.NET
+  &nbsp; <span style="background:#1d2b1c"></span>Python
+  &nbsp; <span style="background:#2a1e3b"></span>Agent SDK
+  &nbsp; <span style="background:#3b1f1d"></span>Claude
+  &nbsp; <span style="background:#1a2440"></span>SQL Server
+  &nbsp; <span style="background:#2e1a14"></span>Rule gate
+  &nbsp; <span style="background:#2e1416"></span>Block outcome
+</div>
+
+<h2>Per-strategy filter posture</h2>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Strategy</th>
+        <th>Instrument</th>
+        <th>Counter-trend gate</th>
+        <th>EMA9 distance gate</th>
+        <th>Analyst</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>H1MfeMl</code></td><td>multi</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Gasbert</td><td>NATURALGAS</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Usoii</td><td>US100</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Quini</td><td>US500</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Loi</td><td>OIL_CRUDE</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Goi</td><td>GOLD</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Silvio</td><td>SILVER</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Coop</td><td>COPPER</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Rus</td><td>EURUSD</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Libra</td><td>GBPUSD</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Yeni</td><td>USDJPY</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+      <tr><td>Dus</td><td>AUDUSD</td><td><span class="pill off">OFF</span></td><td><span class="pill off">OFF</span></td><td><span class="pill info">honors BLOCK</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:14px">
+    Filters still <b>compute verdicts always</b> and ship them to the analyst as context, even when the local gate is <span class="pill off">OFF</span>. The analyst sees what the filter would have said and can factor it in. All 12 strategies route through the analyst; none of them trade without a successful review.
+  </div>
+</div>
+
+<h2>Learning loop</h2>
+<div class="diagram">
+<div class="mermaid">
+flowchart LR
+  classDef step fill:#13263d,stroke:#27456e,color:#e6ebf4;
+  classDef db   fill:#1a2440,stroke:#2f4680,color:#e6ebf4;
+  classDef job  fill:#2a1e3b,stroke:#5a3e7e,color:#e6ebf4;
+
+  A["Agent emits verdict<br/>+ confidence + flags"]:::step
+  B["agent.py _persist_review()<br/>INSERT into analyst_reviews"]:::step
+  C[("analyst_reviews<br/>outcome cols NULL")]:::db
+  D[("trades<br/>status=CLOSED<br/>profit_loss"]):::db
+  E["Nightly 20:00 UTC<br/>backfill_outcomes.py<br/>(systemd timer)"]:::job
+  F[("analyst_reviews<br/>outcome = WIN | LOSS<br/>| BREAKEVEN | BLOCKED<br/>| NO_TRADE")]:::db
+  G["Next signal's<br/>recall_similar_past_reviews<br/>tool call"]:::step
+
+  A --> B --> C
+  D -.-> E
+  C -.-> E
+  E --> F
+  F --> G
+</div>
+</div>
+
+<h2>Agent decision loop</h2>
+<div class="diagram">
+<div class="mermaid">
+flowchart LR
+  classDef step fill:#13263d,stroke:#27456e,color:#e6ebf4;
+  classDef out  fill:#2a1e3b,stroke:#5a3e7e,color:#e6ebf4;
+  A["Receive signal<br/>+ filter_results + context"]:::step --> B["Load event playbook<br/>for event_type"]:::step
+  B --> C["Think: what's needed?"]:::step
+  C --> D["Call 0-N tools<br/>in parallel"]:::step
+  D --> E["Synthesize evidence<br/>against playbook + bias defaults"]:::step
+  E --> F{"Articulable reason<br/>to block?"}:::step
+  F -- yes --> G["Emit BLOCK<br/>+ red_flags[]"]:::out
+  F -- no --> H["Emit ALLOW<br/>+ green_flags[]"]:::out
+  G --> I["Persist to<br/>analyst_reviews"]:::step
+  H --> I
+</div>
+</div>
+
+<h2>Tools the analyst can call</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>Database (SQL Server)</h3>
+    <ul>
+      <li><code>fetch_historical_candles</code> — OHLCV per epic/resolution</li>
+      <li><code>get_open_positions</code> — current exposure, trade × latest snapshot</li>
+      <li><code>get_todays_pnl</code> — realized + unrealized, win rate</li>
+      <li><code>get_recent_trade_outcomes</code> — last N days by instrument, cold-streak detection</li>
+      <li><code>recall_similar_past_reviews</code> — RAG-lite over <code>analyst_reviews</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Web / APIs</h3>
+    <ul>
+      <li><code>forex_factory_calendar</code> — upcoming news events by currency pair</li>
+      <li><code>gdelt_news_search</code> — recent headlines on trusted domains</li>
+      <li><code>eia_next_release</code> — next US crude/nat gas storage release time</li>
+      <li><code>eia_latest_report</code> — most recent storage number vs consensus</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Playbooks</h3>
+    <ul>
+      <li><code>get_event_playbook</code> — loads the detection rules + quality criteria the ML was trained on</li>
+      <li>10 events: BOS_BREAKOUT, SWEEP_RECLAIM, MOMENTUM_EXPANSION, RANGE_BREAKOUT, SESSION_IMPULSE, EMA9_BOUNCE, EMA21_BOUNCE, EMA50_BOUNCE, EMA_CROSSOVER, RSI_REVERSAL</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Decision biases baked into the prompt</h3>
+    <ul>
+      <li>Default is <b>ALLOW</b>; block only with an articulable reason</li>
+      <li>Ignore news outside the holding window (default 180 min)</li>
+      <li>Treat a <b>disabled</b> filter that would have failed as a data point, not a veto</li>
+      <li>Strict JSON verdict contract — no free-form output</li>
+      <li>Max 4 tool calls per review (latency budget)</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Failure modes &amp; safety</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>Fail-closed path (2026-04-23 onward)</h3>
+    <ul>
+      <li><b>Analyst unreachable / 5xx / timeout</b> → .NET <code>AnalystReviewer.FailClosed()</code> returns <code>BLOCK</code> with <code>fail_open:true</code> (flag meaning "synthetic fallback"). Strategy honors BLOCK → no trade.</li>
+      <li><b>Agent can't form an opinion internally</b> → Python <code>_fail_open()</code> returns <code>BLOCK</code> (config <code>fail_open_on_analyst_error=False</code>).</li>
+      <li><b>Individual tool errors</b> → tool returns <code>error</code> field, agent logs red flag and proceeds with remaining tools (agent can still emit a normal verdict).</li>
+      <li>Rationale: the agent is the only qualitative guardrail on this pipeline. Without a successful review, the safe action is to skip the entry.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Honored block path</h3>
+    <ul>
+      <li>Analyst returns <code>verdict:"BLOCK"</code> → strategy logs <code>🚫 ANALYST BLOCKED</code></li>
+      <li>Event strategies push to <code>PositionMonitorHub</code> so blocks show in the dashboard "Blocked" tab</li>
+      <li><code>return 0</code> — <code>CreatePositionAsync</code> is never called for that signal</li>
+      <li>Next hour the strategy re-evaluates with fresh data; no permanent block</li>
+      <li>The verdict row (BLOCK or fail-closed BLOCK) is still persisted so it shows in the "Analyst Reviews" tab</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Deployment topology</h2>
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Host</th>
+        <th>Port</th>
+        <th>Runs as</th>
+        <th>Path</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TradeLab-Backend</td><td>single Linux host (EC2)</td><td>5010</td><td><code>tradeit-api.service</code></td><td><code>/opt/tradelab/backend</code></td></tr>
+      <tr><td>ML Service</td><td>same host (localhost)</td><td>5020</td><td><code>ml-service.service</code></td><td><code>/opt/tradelab/ml-service</code></td></tr>
+      <tr><td>Signal Analyst</td><td>same host (localhost)</td><td>5030</td><td><code>claude-sdk-agent.service</code></td><td><code>/opt/tradelab/signal-analyst</code></td></tr>
+      <tr><td>Outcome backfill</td><td>same host</td><td>—</td><td><code>claude-sdk-agent-backfill.timer</code> (daily 20:00 UTC)</td><td><code>src/jobs/backfill_outcomes.py</code></td></tr>
+      <tr><td>SQL Server</td><td>same host</td><td>1433</td><td>system</td><td>—</td></tr>
+      <tr><td>TradeLab frontend (React)</td><td>same host</td><td>443 (Nginx)</td><td><code>nginx</code> vhost <code>tradelab.codetrend.com</code></td><td><code>/var/www/html/tradelab</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">All three services talk over <code>localhost</code>; nothing on this pipeline is exposed publicly. Outbound HTTPS is used only by agent tools (FF/GDELT/EIA) and the Claude API.</div>
+</div>
+
+<footer>
+  Updated 2026-04-23 (fail-closed, learning loop, frontend tab) · single-file HTML, open directly in any browser · diagrams via Mermaid 11 (CDN)
+</footer>
+
+</div>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      background: '#131a26',
+      primaryColor: '#1a2233',
+      primaryBorderColor: '#27334a',
+      primaryTextColor: '#e6ebf4',
+      lineColor: '#5b9cff',
+      secondaryColor: '#13263d',
+      tertiaryColor: '#1a2440',
+      fontFamily: '-apple-system, SF Pro Text, Segoe UI, Roboto, sans-serif',
+    },
+    flowchart: { curve: 'basis', padding: 16, nodeSpacing: 34, rankSpacing: 58 }
+  });
+</script>
+</body>
+</html>

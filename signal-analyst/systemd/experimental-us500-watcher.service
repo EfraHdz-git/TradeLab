@@ -1,0 +1,30 @@
+[Unit]
+Description=Experimental US500 watcher (long-running daemon) — polls every 60s, evaluates live M1, places/closes trades on trigger match
+After=network.target mssql-server.service claude-sdk-agent.service
+Wants=claude-sdk-agent.service
+
+[Service]
+Type=simple
+User=tradelab
+Group=tradelab
+WorkingDirectory=/opt/tradelab/signal-analyst
+EnvironmentFile=/opt/tradelab/signal-analyst/.env
+Environment=HOME=/home/tradelab
+Environment=PATH=/opt/tradelab/signal-analyst/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=INSTRUMENT=US500
+Environment=EXPERIMENTAL_US500_ENABLED=1
+Environment=EXPERIMENTAL_US500_DRY_RUN=0
+
+ExecStart=/opt/tradelab/signal-analyst/.venv/bin/python -m src.agents.experimental.watcher
+
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=always
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=experimental-us500-watcher
+
+[Install]
+WantedBy=multi-user.target

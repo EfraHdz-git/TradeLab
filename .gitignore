@@ -1,0 +1,73 @@
+# ---------- Secrets and live configuration ----------
+.env
+.env.*
+!.env.example
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
+!**/appsettings.Development.json
+**/tradingsettings.json
+!**/tradingsettings.example.json
+*.pem
+*.key
+*.pfx
+
+# ---------- .NET ----------
+bin/
+obj/
+publish/
+publish_*/
+.vs/
+*.user
+*.suo
+*.rsuser
+*.old
+*.bak
+TestResults/
+
+# ---------- Node / React ----------
+node_modules/
+build/
+coverage/
+.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---------- Models and data (never committed) ----------
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.onnx
+*.parquet
+*.csv
+ml_tuning/
+models_backup/
+/ml-service/trained_models/
+
+# ---------- Tooling and local state ----------
+.playwright-mcp/
+playwright-profile*/
+.claude/
+.mcp.json
+*.log
+logs/
+*.tar.gz
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

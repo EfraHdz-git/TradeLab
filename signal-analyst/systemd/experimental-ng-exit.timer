@@ -1,0 +1,23 @@
+[Unit]
+Description=Experimental NG exit agent — every 15 min, manages open position
+
+[Timer]
+# Fire every 15 min at HH:03, HH:18, HH:33, HH:48 — 3 minutes AFTER each M15
+# close. The DB row appears within seconds but the close_price keeps getting
+# updated by the candle fetcher for ~1-2 min after candle close, so a 3-min
+# offset ensures the agent reads a finalized close.
+#
+# 24/5 because a position can be held outside the entry window; the agent
+# itself short-circuits if no trade is open. Mon..Fri to skip weekend.
+#
+# Same cadence as the entry strategist — fresh structural read on every new
+# M15 candle. Worst-case entry→first-exit-fire gap is ~15 min; combined with
+# the watcher's deterministic 6h hard cap and the 3% broker stop, this is
+# acceptable structural-handover coverage.
+OnCalendar=Mon..Fri *-*-* *:03,18,33,48:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-ng-exit.service
+
+[Install]
+WantedBy=timers.target

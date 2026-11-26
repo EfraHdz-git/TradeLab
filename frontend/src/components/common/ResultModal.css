@@ -1,0 +1,162 @@
+.result-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.result-modal {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.2s ease;
+}
+
+.result-modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-primary);
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-modal-header.success {
+  background: var(--success-bg);
+  border-bottom-color: #86efac;
+}
+
+.result-modal-header.error {
+  background: var(--danger-bg);
+  border-bottom-color: #feb2b2;
+}
+
+.result-modal-header.warning {
+  background: var(--warning-bg);
+  border-bottom-color: #fbd38d;
+}
+
+.result-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+.result-modal-body {
+  padding: 1.5rem;
+}
+
+.result-modal-footer {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-primary);
+}
+
+.modal-btn {
+  padding: 0.625rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.modal-btn.success {
+  background: var(--success);
+}
+
+.modal-btn.success:hover {
+  background: #059669;
+}
+
+.modal-btn.error {
+  background: var(--danger);
+}
+
+.modal-btn.error:hover {
+  background: #dc2626;
+}
+
+.modal-btn.warning {
+  background: var(--warning);
+}
+
+.modal-btn.warning:hover {
+  background: #d97706;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .result-modal {
+    max-width: 90%;
+  }
+
+  .result-modal-header {
+    padding: 1.25rem;
+  }
+
+  .result-modal-body {
+    padding: 1.25rem;
+  }
+
+  .result-modal-footer {
+    padding: 0.75rem 1.25rem;
+  }
+}

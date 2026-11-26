@@ -1,0 +1,69 @@
+{
+  "timeframe": "MINUTE_15",
+  "backtest_run_id": 2147,
+  "model_version": "20251105_185731",
+  "total_samples": 2063,
+  "train_samples": 1650,
+  "test_samples": 413,
+  "test_size": 0.2,
+  "random_state": 42,
+  "feature_names": [
+    "ema9_vs_ema21",
+    "ema21_vs_ema50",
+    "ema9_vs_ema50",
+    "price_vs_ema9",
+    "price_vs_ema21",
+    "price_vs_ema50",
+    "ema_aligned_bullish",
+    "ema_aligned_bearish",
+    "rsi_normalized",
+    "rsi_oversold",
+    "rsi_overbought",
+    "rsi_neutral",
+    "atr_normalized",
+    "high_volatility",
+    "bb_position",
+    "bb_squeeze",
+    "macd_bullish",
+    "macd_momentum",
+    "strong_trend",
+    "adx_normalized",
+    "high_volume",
+    "is_long",
+    "hour_of_day",
+    "day_of_week",
+    "is_market_open",
+    "is_morning",
+    "is_afternoon",
+    "is_weekday",
+    "reason_confirmed_bounce_long",
+    "reason_confirmed_rejection_short",
+    "reason_rsi_overbought_confirmed",
+    "reason_rsi_oversold_confirmed"
+  ],
+  "win_rate": 0.5855550169655841,
+  "metrics": {
+    "accuracy": 0.6029055690072639,
+    "precision": 0.6423841059602649,
+    "recall": 0.776,
+    "f1_score": 0.7028985507246377,
+    "confusion_matrix": {
+      "true_negatives": 55,
+      "false_positives": 108,
+      "false_negatives": 56,
+      "true_positives": 194
+    },
+    "individual_accuracies": {
+      "random_forest": 0.6077481840193705,
+      "xgboost": 0.5714285714285714,
+      "neural_network": 0.5690072639225182
+    }
+  },
+  "cv_accuracies": {
+    "random_forest": 0.5618181818181818,
+    "xgboost": 0.5381818181818183,
+    "neural_network": 0.5690072639225182
+  },
+  "trained_at": "2025-11-05T18:57:59.727561",
+  "saved_at": "2025-11-05T18:57:59.825882"
+}

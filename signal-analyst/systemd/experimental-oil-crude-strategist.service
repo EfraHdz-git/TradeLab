@@ -1,0 +1,22 @@
+[Unit]
+Description=Experimental OIL_CRUDE strategist (unified) — fired by timer every 15 min
+After=network.target mssql-server.service claude-sdk-agent.service
+Wants=claude-sdk-agent.service
+
+[Service]
+Type=oneshot
+User=tradelab
+Group=tradelab
+WorkingDirectory=/opt/tradelab/signal-analyst
+EnvironmentFile=/opt/tradelab/signal-analyst/.env
+Environment=HOME=/home/tradelab
+Environment=PATH=/opt/tradelab/signal-analyst/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=INSTRUMENT=OIL_CRUDE
+Environment=EXPERIMENTAL_OIL_ENABLED=1
+Environment=EXPERIMENTAL_OIL_DRY_RUN=0
+TimeoutStartSec=15min
+ExecStart=/opt/tradelab/signal-analyst/.venv/bin/python -m src.agents.experimental.strategist
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=experimental-oil-crude-strategist

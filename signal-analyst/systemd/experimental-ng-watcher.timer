@@ -1,0 +1,15 @@
+[Unit]
+Description=Experimental NG watcher — every 60s during trading window
+
+[Timer]
+# Trading window: 10:00–17:30 UTC weekdays. Fire every minute on the minute.
+# The watcher itself has a pre-flight guard that skips outside-window ticks
+# (so a slight schedule mismatch doesn't matter), but constraining the timer
+# keeps systemd journal noise down on weekends.
+OnCalendar=Mon..Fri *-*-* 10..17:00/1:00 UTC
+Persistent=false
+AccuracySec=5s
+Unit=experimental-ng-watcher.service
+
+[Install]
+WantedBy=timers.target

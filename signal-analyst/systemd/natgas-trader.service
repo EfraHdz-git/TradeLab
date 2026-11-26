@@ -1,0 +1,21 @@
+[Unit]
+Description=TradeLab NatGasAgent — 4H discovery trader for NATURALGAS (one-shot)
+After=network.target mssql-server.service claude-sdk-agent.service
+Wants=claude-sdk-agent.service
+
+[Service]
+Type=oneshot
+User=tradelab
+Group=tradelab
+WorkingDirectory=/opt/tradelab/signal-analyst
+EnvironmentFile=/opt/tradelab/signal-analyst/.env
+Environment=HOME=/home/tradelab
+Environment=PATH=/opt/tradelab/signal-analyst/.venv/bin:/usr/local/bin:/usr/bin:/bin
+# Allow extra time: discovery agent may take 2–5 min when it does full
+# pattern-detection + reviewer round-trip + placement.
+TimeoutStartSec=10min
+ExecStart=/opt/tradelab/signal-analyst/.venv/bin/python -m src.agents.natgas_trader
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=natgas-trader

@@ -1,0 +1,256 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.login-card {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.login-field input {
+  padding: 12px 14px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.login-field input:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+.login-error {
+  background: #ffeaea;
+  color: #d63031;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-button {
+  padding: 12px;
+  background: #0f3460;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #1a4a7a;
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Sign-in card + "How TradeLab works" panel */
+.login-layout {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.login-layout .login-card {
+  flex: 0 0 400px;
+}
+
+.login-pipeline {
+  flex: 1;
+  color: #e8edf5;
+}
+
+.login-pipeline-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fc1f0;
+  margin: 0 0 6px;
+}
+
+.login-pipeline h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.login-pipeline-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.login-pipeline-stats div {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.login-pipeline-stats dt {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.login-pipeline-stats dd {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(232, 237, 245, 0.65);
+}
+
+.login-pipeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.login-pipeline-tags span {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(143, 193, 240, 0.12);
+  border: 1px solid rgba(143, 193, 240, 0.25);
+  color: #cfe3f7;
+}
+
+.login-pipeline-intro {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(232, 237, 245, 0.75);
+  margin: 0 0 20px;
+}
+
+.login-pipeline ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.login-pipeline li {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-pipeline li:first-child {
+  border-top: 0;
+}
+
+.login-pipeline-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 193, 240, 0.6);
+  color: #8fc1f0;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-pipeline h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 2px 0 2px;
+  color: #fff;
+}
+
+.login-pipeline p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: rgba(232, 237, 245, 0.7);
+}
+
+@media (max-width: 860px) {
+  .login-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .login-layout .login-card {
+    flex: none;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .login-pipeline {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-layout {
+    padding: 16px;
+  }
+
+  .login-pipeline-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+}

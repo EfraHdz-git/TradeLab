@@ -1,0 +1,1510 @@
+.manual-trading-page {
+  max-width: 100%;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.trade-actions-toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.trade-actions-toolbar button {
+  min-width: 120px;
+}
+
+.trading-form-card {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.trading-form-card h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.trade-action-button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-container label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.number-input {
+  padding: 0.75rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.number-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.button-group > * {
+  flex: 1;
+}
+
+.active-trade-banner {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  border: 1px solid #28a745;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #155724;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.info-banner {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 1px solid #2196f3;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 500;
+  color: #0d47a1;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.chart-card {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--bg-surface-hover) 0%, var(--bg-surface) 100%);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.chart-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.chart-header-left h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.active-trade-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  border: 1px solid #28a745;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.15);
+}
+
+.trade-badge-indicator {
+  width: 8px;
+  height: 8px;
+  background: #28a745;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.trade-badge-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.trade-badge-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #155724;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trade-badge-details {
+  font-size: 0.75rem;
+  color: #1e7e34;
+  font-weight: 500;
+}
+
+.chart-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.trade-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.trade-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.trade-action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.trade-action-btn:hover::before {
+  opacity: 1;
+}
+
+.trade-action-buy {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.trade-action-buy:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.trade-action-sell {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.trade-action-sell:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.trade-action-exit {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.trade-action-exit:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.trade-action-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chart-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.chart-controls-left {
+  display: flex;
+  gap: 1rem;
+}
+
+.pl-stats {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pl-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-surface);
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-sm);
+  min-width: 120px;
+}
+
+.pl-stat-item.losses {
+  background: linear-gradient(135deg, #fff5f5 0%, var(--bg-surface) 100%);
+  border: 1.5px solid var(--danger);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.15);
+}
+
+.pl-stat-item.cumulative {
+  background: linear-gradient(135deg, var(--bg-surface-hover) 0%, var(--bg-surface) 100%);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(108, 92, 231, 0.15);
+}
+
+.pl-stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pl-stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+}
+
+.pl-stat-value.positive {
+  color: var(--success);
+}
+
+.pl-stat-value.negative {
+  color: var(--danger);
+}
+
+/* Tabs Container */
+.tabs-container {
+  margin-top: 0;
+}
+
+.tabs-header {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border-primary);
+  background: var(--bg-surface-hover);
+  padding: 0 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+.tab-button {
+  position: relative;
+  padding: 14px 24px;
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-button:hover {
+  color: #374151;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.tab-button.active {
+  color: #6366f1;
+  border-bottom-color: #6366f1;
+  background: transparent;
+}
+
+.event-badge {
+  display: inline-block;
+  margin-left: 8px;
+  background: var(--danger);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.tab-button.active .event-badge {
+  background: #6366f1;
+}
+
+.tabs-content {
+  background: var(--bg-surface);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.tab-panel {
+  padding: 0;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-container {
+  width: 100%;
+  height: 600px;
+  background: var(--bg-surface);
+}
+
+/* Add margin to tab content */
+.tab-panel {
+  margin: 16px;
+}
+
+/* When in analysis tab, make it full height */
+.tab-panel > .trading-activity-log {
+  height: 600px;
+}
+
+/* When in console tab, make it full height */
+.tab-panel > .console-log {
+  height: 600px;
+}
+
+.success-message {
+  padding: 1rem;
+  color: #155724;
+}
+
+.success-message p {
+  margin: 0.5rem 0;
+}
+
+.error-message {
+  padding: 1.25rem;
+  background: linear-gradient(135deg, var(--danger-bg) 0%, #fecaca 100%);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* KPI Section Styles */
+.kpi-section {
+  padding: 1.5rem 2rem;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-surface);
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-card.highlight {
+  background: linear-gradient(135deg, var(--bg-surface-hover) 0%, var(--bg-surface) 100%);
+  box-shadow: 0 2px 6px rgba(108, 92, 231, 0.15);
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.kpi-value {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+  color: var(--text-primary);
+}
+
+.kpi-value.positive {
+  color: var(--success);
+}
+
+.kpi-value.negative {
+  color: var(--danger);
+}
+
+/* KPI Section Header with Account Dropdown */
+.kpi-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.account-dropdown {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.account-dropdown:focus {
+  border-color: var(--accent);
+}
+
+.account-dropdown:hover {
+  border-color: var(--text-muted);
+}
+
+/* Date Filter Styles */
+.date-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.date-filter-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.date-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.date-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.date-input:hover {
+  border-color: var(--accent);
+}
+
+.date-clear-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-clear-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.date-quick-filters {
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.date-quick-btn {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-quick-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.date-quick-btn.active {
+  border-color: var(--accent);
+  color: var(--bg-surface);
+  background: var(--accent-gradient);
+  box-shadow: 0 2px 6px rgba(108, 92, 231, 0.3);
+}
+
+/* Timeframe Stats Styles */
+.timeframe-stats-section {
+  margin-top: 1rem;
+}
+
+.timeframe-stats-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeframe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.timeframe-card {
+  background: var(--bg-surface);
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.timeframe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timeframe-header {
+  background: var(--accent-gradient);
+  color: white;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.timeframe-header.manual {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.timeframe-header.ml {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.timeframe-stats {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.timeframe-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.timeframe-stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeframe-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+  color: var(--text-primary);
+}
+
+.timeframe-stat-value.positive {
+  color: var(--success);
+}
+
+.timeframe-stat-value.negative {
+  color: var(--danger);
+}
+
+/* Console Content Styles */
+.console-wrapper {
+  padding: 0;
+  background: #1e1e1e;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  height: 800px;
+}
+
+.console-wrapper .console-log {
+  height: 800px;
+}
+
+@media (max-width: 1024px) {
+  .console-wrapper {
+    height: 700px;
+  }
+
+  .console-wrapper .console-log {
+    height: 700px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .chart-header-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .chart-header-right {
+    width: 100%;
+  }
+
+  .trade-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .trade-action-btn {
+    flex: 1;
+    min-width: unset;
+  }
+
+  .active-trade-badge {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .chart-controls-left {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .pl-stats {
+    width: 100%;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .pl-stat-item {
+    flex: 1;
+    min-width: unset;
+    align-items: center;
+    padding: 0.625rem 1rem;
+  }
+
+  .pl-stat-label {
+    font-size: 0.6875rem;
+  }
+
+  .pl-stat-value {
+    font-size: 1rem;
+  }
+
+  .chart-container {
+    height: 350px;
+  }
+
+  .console-wrapper {
+    height: 500px;
+  }
+
+  .console-wrapper .console-log {
+    height: 500px;
+  }
+
+  .trade-badge-details {
+    font-size: 0.7rem;
+  }
+
+  .kpi-section {
+    padding: 1rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .kpi-card {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .kpi-label {
+    font-size: 0.6875rem;
+  }
+
+  .kpi-value {
+    font-size: 1.125rem;
+  }
+
+  /* Account dropdown responsive */
+  .kpi-section-header {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .account-dropdown {
+    font-size: 0.75rem;
+  }
+
+  /* Date filter responsive */
+  .date-filter-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .date-filter-controls {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .date-range-inputs {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .date-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .date-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .date-clear-btn {
+    flex-shrink: 0;
+  }
+
+  .date-quick-filters {
+    justify-content: flex-start;
+  }
+
+  /* Form grid responsive */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .trading-form-card {
+    padding: 1.25rem;
+  }
+
+  /* Tabs responsive */
+  .tabs-header {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 0.75rem;
+  }
+
+  .tabs-header::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-button {
+    padding: 10px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tab-panel {
+    margin: 12px;
+  }
+
+  .timeframe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Button group responsive */
+  .button-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .trade-actions-toolbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .trade-actions-toolbar button {
+    min-width: 100px;
+    flex: 1;
+  }
+}
+
+/* ML Prediction Styles */
+.ml-prediction-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ml-prediction-btn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.ml-prediction-btn:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.ml-prediction-results {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--bg-surface-hover) 0%, var(--bg-surface) 100%);
+  border-bottom: 1px solid var(--border-primary);
+  flex-wrap: wrap;
+}
+
+.ml-prediction-card {
+  flex: 1;
+  min-width: 320px;
+  max-width: 450px;
+  background: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.ml-prediction-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.ml-prediction-card.signal-enter {
+  border: 2px solid var(--success);
+}
+
+.ml-prediction-card.signal-no {
+  border: 2px solid #6366f1;
+}
+
+.ml-prediction-card.signal-exit {
+  border: 2px solid var(--danger);
+}
+
+.ml-prediction-card.signal-hold {
+  border: 2px solid var(--success);
+}
+
+.ml-prediction-card.signal-error {
+  border: 2px solid var(--danger);
+}
+
+.ml-prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+}
+
+.ml-prediction-card.signal-exit .ml-prediction-header,
+.ml-prediction-card.signal-hold .ml-prediction-header {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.ml-prediction-card.signal-error .ml-prediction-header {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.ml-prediction-header h4 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ml-prediction-header .close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.ml-prediction-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.ml-prediction-content {
+  padding: 1rem 1.25rem;
+}
+
+.prediction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.prediction-row:last-child {
+  border-bottom: none;
+}
+
+.prediction-row.block-reason,
+.prediction-row.exit-reason {
+  background: linear-gradient(135deg, var(--danger-bg) 0%, var(--danger-bg) 100%);
+  margin: 0.5rem -1.25rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: none;
+}
+
+.prediction-row .label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.prediction-row .value {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+}
+
+.prediction-row .value.positive {
+  color: var(--success);
+}
+
+.prediction-row .value.negative {
+  color: var(--danger);
+}
+
+.ml-prediction-error {
+  padding: 1.25rem;
+  color: var(--danger-text);
+  font-size: 0.9375rem;
+  background: linear-gradient(135deg, var(--danger-bg) 0%, var(--danger-bg) 100%);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .ml-prediction-buttons {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .ml-prediction-btn {
+    flex: 1;
+  }
+
+  .ml-prediction-results {
+    flex-direction: column;
+    padding: 1rem 1.5rem;
+  }
+
+  .ml-prediction-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ml-prediction-results {
+    padding: 0.75rem;
+  }
+
+  .ml-prediction-header {
+    padding: 0.875rem 1rem;
+  }
+
+  .ml-prediction-header h4 {
+    font-size: 0.8125rem;
+  }
+
+  .ml-prediction-content {
+    padding: 0.875rem 1rem;
+  }
+
+  .prediction-row .label {
+    font-size: 0.75rem;
+  }
+
+  .prediction-row .value {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .manual-trading-page {
+    padding: 0;
+  }
+
+  .page-header {
+    margin-bottom: 1rem;
+    padding: 0 0.25rem;
+  }
+
+  .page-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .page-description {
+    font-size: 0.8125rem;
+  }
+
+  .chart-card {
+    border-radius: 8px;
+  }
+
+  .chart-header {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .chart-header-left h3 {
+    font-size: 1rem;
+  }
+
+  .trade-actions {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .trade-action-btn {
+    padding: 0.625rem 1rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.25px;
+    min-width: 70px;
+  }
+
+  .ml-prediction-buttons {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    margin-top: 0;
+  }
+
+  .chart-controls {
+    padding: 0.75rem;
+  }
+
+  .pl-stats {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pl-stat-item {
+    flex: 1 1 calc(50% - 0.25rem);
+    padding: 0.5rem 0.5rem;
+    min-width: 0;
+  }
+
+  .pl-stat-item.cumulative {
+    flex: 1 1 100%;
+  }
+
+  .pl-stat-label {
+    font-size: 0.5625rem;
+  }
+
+  .pl-stat-value {
+    font-size: 0.875rem;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
+
+  .console-wrapper {
+    height: 500px;
+  }
+
+  .console-wrapper .console-log {
+    height: 500px;
+  }
+
+  .trade-badge-content {
+    gap: 0.0625rem;
+  }
+
+  .trade-badge-label {
+    font-size: 0.5625rem;
+  }
+
+  .trade-badge-details {
+    font-size: 0.5625rem;
+  }
+
+  .active-trade-badge {
+    padding: 0.375rem 0.625rem;
+    gap: 0.375rem;
+  }
+
+  .trade-badge-indicator {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* KPI cards - 2 columns tight */
+  .kpi-section {
+    padding: 0.75rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.375rem;
+  }
+
+  .kpi-card {
+    padding: 0.5rem 0.375rem;
+    gap: 0.25rem;
+  }
+
+  .kpi-card:hover {
+    transform: none;
+  }
+
+  .kpi-label {
+    font-size: 0.5625rem;
+    letter-spacing: 0.25px;
+  }
+
+  .kpi-value {
+    font-size: 0.9375rem;
+  }
+
+  /* Date filter - full stack on small screens */
+  .date-filter-row {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeframe-stats-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .date-filter-controls {
+    gap: 0.5rem;
+  }
+
+  .date-range-inputs {
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: stretch;
+  }
+
+  .date-label {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .date-input {
+    flex: 1;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .date-clear-btn {
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .date-quick-filters {
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .date-quick-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  /* Form & trading card */
+  .trading-form-card {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .trading-form-card h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .input-container label {
+    font-size: 0.8125rem;
+  }
+
+  .number-input {
+    padding: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  /* Tabs */
+  .tabs-header {
+    padding: 0 0.5rem;
+  }
+
+  .tab-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .event-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    margin-left: 4px;
+  }
+
+  .tab-panel {
+    margin: 8px;
+  }
+
+  .tab-panel > .trading-activity-log {
+    height: 400px;
+  }
+
+  .tab-panel > .console-log {
+    height: 400px;
+  }
+
+  /* Timeframe cards */
+  .timeframe-stats-title {
+    font-size: 0.875rem;
+  }
+
+  .timeframe-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .timeframe-header {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .timeframe-stats {
+    padding: 0.625rem;
+    gap: 0.375rem;
+  }
+
+  .timeframe-stat-label {
+    font-size: 0.5625rem;
+  }
+
+  .timeframe-stat-value {
+    font-size: 0.8125rem;
+  }
+
+  /* ML prediction */
+  .ml-prediction-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Highlight card spans full width on mobile */
+  .kpi-card.highlight {
+    grid-column: 1 / -1;
+  }
+
+  /* Trade actions toolbar */
+  .trade-actions-toolbar {
+    gap: 0.5rem;
+  }
+
+  .trade-actions-toolbar button {
+    min-width: 0;
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Extra small screens (360px and below) */
+@media (max-width: 360px) {
+  .page-header h2 {
+    font-size: 1.125rem;
+  }
+
+  .kpi-value {
+    font-size: 0.8125rem;
+  }
+
+  .kpi-label {
+    font-size: 0.5rem;
+  }
+
+  .date-quick-btn {
+    padding: 0.25rem 0.375rem;
+    font-size: 0.625rem;
+  }
+
+  .trade-action-btn {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .chart-header-left h3 {
+    font-size: 0.9375rem;
+  }
+}

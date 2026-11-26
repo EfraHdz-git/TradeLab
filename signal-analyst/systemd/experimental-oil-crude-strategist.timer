@@ -1,0 +1,13 @@
+[Unit]
+Description=Experimental OIL_CRUDE strategist timer — every 30 min on M30+3min offset
+
+[Timer]
+# HH:03 and HH:33 — 3 min after each half-hour close. Halved from 15-min on
+# 2026-06-05 to give trades more room.
+OnCalendar=Mon..Fri *-*-* *:03,33:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-oil-crude-strategist.service
+
+[Install]
+WantedBy=timers.target

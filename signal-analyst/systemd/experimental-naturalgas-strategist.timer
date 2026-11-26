@@ -1,0 +1,18 @@
+[Unit]
+Description=Experimental NATURALGAS strategist timer — every 30 min on M30+3min offset
+
+[Timer]
+# Fire at HH:03 and HH:33 — 3 minutes after each half-hour candle close so the
+# candle fetcher has finalized the close_price before the agent reads it.
+# (Previously HH:03,18,33,48 every 15 min — halved to 30 min on 2026-06-05 to
+# give trades more room and reduce LLM cost. EXIT-mode cadence guard at 60 min
+# is unaffected — still ~60 min between exit reviews on open trades.)
+# Mon..Fri to skip weekends. Strategist's mode-aware pre-flight handles
+# window/loss-cap; EXIT-mode runs allowed outside window for open positions.
+OnCalendar=Mon..Fri *-*-* *:03,33:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-naturalgas-strategist.service
+
+[Install]
+WantedBy=timers.target

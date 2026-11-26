@@ -1,0 +1,15 @@
+[Unit]
+Description=Experimental US500 strategist timer — every 30 min on M30+3min offset
+
+[Timer]
+# HH:03 and HH:33 — 3 min after each half-hour close. Halved from 15-min on
+# 2026-06-05 to give trades more room. The strategist's own trading-window
+# guard blocks ENTRY-mode runs outside US500's 13:30-17:30 UTC window. Outside
+# that, only EXIT-mode runs proceed (to manage any open US500 position).
+OnCalendar=Mon..Fri *-*-* *:03,33:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-us500-strategist.service
+
+[Install]
+WantedBy=timers.target

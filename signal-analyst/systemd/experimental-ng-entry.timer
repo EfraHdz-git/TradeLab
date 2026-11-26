@@ -1,0 +1,17 @@
+[Unit]
+Description=Experimental NG entry agent — every 15 min during trading window
+
+[Timer]
+# Trading window: 04:00–11:00 UTC-6 = 10:00–17:30 UTC weekdays.
+# Fire at HH:03, HH:18, HH:33, HH:48 — i.e., 3 minutes AFTER each M15 close.
+# The DB row appears within seconds but the close_price keeps getting updated
+# by the candle fetcher for ~1-2 min after candle close. A 3-min offset means
+# the scout always reads a finalized close. Pre-flight in code also checks
+# weekday + open-position + daily-loss-cap.
+OnCalendar=Mon..Fri *-*-* 10..17:03,18,33,48:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-ng-entry.service
+
+[Install]
+WantedBy=timers.target

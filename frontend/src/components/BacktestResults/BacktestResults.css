@@ -1,0 +1,164 @@
+.backtest-results {
+  background: var(--bg-surface);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.backtest-results h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.no-results {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.metric-card {
+  background: var(--bg-surface-hover);
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.metric-value.success {
+  color: var(--success);
+}
+
+.metric-value.error {
+  color: var(--danger);
+}
+
+.trades-table {
+  margin-top: 30px;
+}
+
+.trades-table h4 {
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.trades-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trades-table th,
+.trades-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.trades-table th {
+  background: var(--bg-surface-hover);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.direction-buy {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.direction-sell {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.profit {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.loss {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.results-header h3 {
+  margin: 0;
+}
+
+.export-button {
+  background-color: var(--success);
+  color: var(--bg-surface);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.export-button:hover {
+  background-color: #1d7d74;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 20px;
+  padding: 20px 0;
+}
+
+.page-button {
+  padding: 8px 12px;
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.page-button:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.page-button.active {
+  background-color: var(--success);
+  color: var(--bg-surface);
+  border-color: var(--success);
+}
+
+.page-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

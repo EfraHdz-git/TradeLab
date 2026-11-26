@@ -1,0 +1,62 @@
+{
+  "timeframe": "HOUR",
+  "backtest_run_id": 1141,
+  "total_samples": 2975,
+  "train_samples": 2380,
+  "test_samples": 595,
+  "test_size": 0.2,
+  "random_state": 42,
+  "feature_names": [
+    "ema9_vs_ema21",
+    "ema21_vs_ema50",
+    "ema9_vs_ema50",
+    "price_vs_ema9",
+    "price_vs_ema21",
+    "price_vs_ema50",
+    "ema_aligned_bullish",
+    "ema_aligned_bearish",
+    "rsi_normalized",
+    "rsi_oversold",
+    "rsi_overbought",
+    "rsi_neutral",
+    "atr_normalized",
+    "high_volatility",
+    "bb_position",
+    "bb_squeeze",
+    "macd_bullish",
+    "macd_momentum",
+    "strong_trend",
+    "adx_normalized",
+    "high_volume",
+    "is_long",
+    "hour_of_day",
+    "day_of_week",
+    "is_market_open",
+    "is_morning",
+    "is_afternoon",
+    "is_weekday",
+    "reason_confirmed_bounce_long",
+    "reason_confirmed_rejection_short",
+    "reason_rsi_overbought_confirmed",
+    "reason_rsi_oversold_confirmed"
+  ],
+  "metrics": {
+    "accuracy": 0.5411764705882353,
+    "precision": 0.5721518987341773,
+    "recall": 0.6848484848484848,
+    "f1_score": 0.623448275862069,
+    "confusion_matrix": {
+      "true_negatives": 96,
+      "false_positives": 169,
+      "false_negatives": 104,
+      "true_positives": 226
+    },
+    "individual_accuracies": {
+      "random_forest": 0.5294117647058824,
+      "xgboost": 0.5529411764705883,
+      "neural_network": 0.5126050420168067
+    }
+  },
+  "trained_at": "2025-11-05T18:51:35.722460",
+  "saved_at": "2025-11-05T18:51:35.805701"
+}

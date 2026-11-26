@@ -1,0 +1,23 @@
+[Unit]
+Description=Experimental NG strategist (unified entry+exit) — one LLM call per fire, dispatches entry or exit triggers based on position state
+After=network.target mssql-server.service claude-sdk-agent.service
+Wants=claude-sdk-agent.service
+
+[Service]
+Type=oneshot
+User=tradelab
+Group=tradelab
+WorkingDirectory=/opt/tradelab/signal-analyst
+EnvironmentFile=/opt/tradelab/signal-analyst/.env
+Environment=HOME=/home/tradelab
+Environment=PATH=/opt/tradelab/signal-analyst/.venv/bin:/usr/local/bin:/usr/bin:/bin
+# Same kill switch / dry-run as the legacy agents. Flip ENABLED=0 to halt.
+Environment=EXPERIMENTAL_NG_ENABLED=1
+Environment=EXPERIMENTAL_NG_DRY_RUN=0
+# Discovery + structured output can take 5-7 min; Python timeout is 720s.
+TimeoutStartSec=15min
+ExecStart=/opt/tradelab/signal-analyst/.venv/bin/python -m src.agents.experimental_ng_strategist
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=experimental-ng-strategist

@@ -1,0 +1,38 @@
+[Unit]
+Description=Experimental NG watcher (long-running daemon) — polls watch triggers every 60s, evaluates against live M1 from Capital.com, places trades on match
+After=network.target mssql-server.service claude-sdk-agent.service
+Wants=claude-sdk-agent.service
+
+[Service]
+Type=simple
+User=tradelab
+Group=tradelab
+WorkingDirectory=/opt/tradelab/signal-analyst
+EnvironmentFile=/opt/tradelab/signal-analyst/.env
+Environment=HOME=/home/tradelab
+Environment=PATH=/opt/tradelab/signal-analyst/.venv/bin:/usr/local/bin:/usr/bin:/bin
+# Same kill switch + dry-run as the entry agent. Flip EXPERIMENTAL_NG_ENABLED
+# to 0 to instantly halt all watcher activity (the daemon's tick() pre-flight
+# will catch it on the next tick — no restart needed).
+Environment=EXPERIMENTAL_NG_ENABLED=1
+Environment=EXPERIMENTAL_NG_DRY_RUN=0
+
+# Run as a long-running daemon so the Capital.com session can be reused
+# across ticks (cuts auth calls from ~900/day to ~50/day).
+ExecStart=/opt/tradelab/signal-analyst/.venv/bin/python -m src.agents.experimental_ng_watcher
+
+# Graceful shutdown: SIGTERM lets the daemon finish its current tick + close
+# the broker session before exiting.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Resurrect on crash with a 5s backoff so we don't spin on a persistent failure.
+Restart=always
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=experimental-ng-watcher
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,334 @@
+{
+  "model_type": "event_entry_classifier",
+  "model_name": "DUS_GlobalEvent_Classifier_v0",
+  "instrument": "AUDUSD",
+  "model_file": "xgb_event_entry_audusd.pkl",
+  "model_json_file": "xgb_event_entry_audusd.json",
+  "best_config": "config_B",
+  "feature_names": [
+    "price_to_ema9",
+    "price_to_ema21",
+    "price_to_ema50",
+    "ema9_to_ema21",
+    "ema9_to_ema50",
+    "ema21_to_ema50",
+    "ema_fan_width",
+    "emas_bullish_aligned",
+    "emas_bearish_aligned",
+    "ema9_slope_atr",
+    "ema21_slope_atr",
+    "price_momentum",
+    "rsi",
+    "rsi_normalized",
+    "rsi_midpoint_dist",
+    "rsi_oversold",
+    "rsi_overbought",
+    "rsi_delta_1",
+    "rsi_delta_3",
+    "macd_histogram",
+    "macd_hist_normalized",
+    "macd_signal_diff",
+    "adx",
+    "adx_normalized",
+    "adx_strong_trend",
+    "adx_delta_3",
+    "atr_normalized",
+    "bb_width_pct",
+    "bb_position",
+    "price_to_bb_upper",
+    "price_to_bb_lower",
+    "candle_range_atr",
+    "candle_body_ratio",
+    "upper_wick_ratio",
+    "lower_wick_ratio",
+    "dist_to_swing_high",
+    "dist_to_swing_low",
+    "swing_range_atr",
+    "in_range",
+    "bars_since_swing_high",
+    "bars_since_swing_low",
+    "higher_highs",
+    "lower_lows",
+    "dist_from_session_open",
+    "session_range_position",
+    "dist_from_daily_open",
+    "hour",
+    "day_of_week",
+    "month",
+    "is_london",
+    "is_ny",
+    "is_asia",
+    "volume_ratio",
+    "volume_normalized",
+    "volume_expansion",
+    "is_ema_bounce",
+    "is_bos_breakout",
+    "is_range_breakout",
+    "is_sweep_reclaim",
+    "is_momentum_expansion",
+    "is_session_impulse",
+    "is_ema_crossover",
+    "is_long",
+    "evt_touch_depth",
+    "evt_breakout_dist",
+    "evt_sweep_depth",
+    "evt_expansion_ratio",
+    "evt_impulse_ratio",
+    "evt_ema_separation",
+    "evt_range_width",
+    "evt_ema_slope",
+    "evt_rsi_delta",
+    "realized_vol_5",
+    "realized_vol_20",
+    "atr_percentile_50",
+    "atr_expansion",
+    "vol_of_vol",
+    "squeeze_streak",
+    "vol_regime",
+    "prior_day_high_dist",
+    "prior_day_low_dist",
+    "prior_day_range_pct",
+    "opening_range_pct",
+    "range_compression",
+    "hours_since_london_open",
+    "hours_since_ny_open",
+    "is_london_ny_overlap",
+    "is_nfp_week",
+    "daily_vwap_dist",
+    "is_month_end",
+    "is_quarter_end",
+    "prior_day_close_dist",
+    "is_london_close_window",
+    "atr_ratio_20",
+    "volume_rank_20",
+    "volume_delta"
+  ],
+  "feature_count": 96,
+  "training_events": 26618,
+  "validation_events": 4462,
+  "test_events": 5544,
+  "auc": {
+    "train": 0.6379309119539005,
+    "validate": 0.602998079680191,
+    "test": 0.5805514919529681
+  },
+  "thresholds": {
+    "reject_below": 0.5,
+    "premium_above": 0.5
+  },
+  "score_buckets": {
+    "validation": {
+      "0.35-0.50": {
+        "count": 1368,
+        "coverage": 30.65889735544599,
+        "good_rate": 54.166666666666664,
+        "bad_rate": 1.0964912280701753,
+        "avg_mfe": 0.8243447679826883,
+        "avg_mae": 0.9197201419846709,
+        "mfe_mae_ratio": 0.8962995702190762,
+        "sum_pnl": 0.5136476738992435,
+        "avg_pnl": 0.00037547344583278034,
+        "profit_factor": 8.06355126270913
+      },
+      "0.50-0.65": {
+        "count": 3094,
+        "coverage": 69.34110264455401,
+        "good_rate": 68.35811247575954,
+        "bad_rate": 1.7129928894634778,
+        "avg_mfe": 1.007475762942078,
+        "avg_mae": 1.1934208251689802,
+        "mfe_mae_ratio": 0.844191538889416,
+        "sum_pnl": 1.2794283795646724,
+        "avg_pnl": 0.00041351919184378554,
+        "profit_factor": 5.878258353087395
+      }
+    },
+    "test": {
+      "0.35-0.50": {
+        "count": 1877,
+        "coverage": 33.85642135642136,
+        "good_rate": 52.95684603090037,
+        "bad_rate": 3.1433137986148108,
+        "avg_mfe": 0.8423995480885889,
+        "avg_mae": 1.0271406466873854,
+        "mfe_mae_ratio": 0.8201404070663526,
+        "sum_pnl": 0.6057640146261374,
+        "avg_pnl": 0.0003227298959116342,
+        "profit_factor": 3.065562011676643
+      },
+      "0.50-0.65": {
+        "count": 3667,
+        "coverage": 66.14357864357865,
+        "good_rate": 65.80310880829016,
+        "bad_rate": 2.2361603490591766,
+        "avg_mfe": 0.9578412908093097,
+        "avg_mae": 1.1619369040601373,
+        "mfe_mae_ratio": 0.8243487985125013,
+        "sum_pnl": 1.5266830941433889,
+        "avg_pnl": 0.00041633026837834436,
+        "profit_factor": 4.782324514360688
+      }
+    }
+  },
+  "cumulative_thresholds": {
+    "validation": {
+      "0.2": {
+        "count": 4462,
+        "coverage": 100.0,
+        "good_rate": 64.00717167189602,
+        "avg_pnl": 0.0004018547856261577,
+        "profit_factor": 6.352632002497761,
+        "lift": 1.0
+      },
+      "0.3": {
+        "count": 4462,
+        "coverage": 100.0,
+        "good_rate": 64.00717167189602,
+        "avg_pnl": 0.0004018547856261577,
+        "profit_factor": 6.352632002497761,
+        "lift": 1.0
+      },
+      "0.4": {
+        "count": 4270,
+        "coverage": 95.69699686239355,
+        "good_rate": 64.98829039812647,
+        "avg_pnl": 0.0004068568074521083,
+        "profit_factor": 6.341487766496996,
+        "lift": 1.0124473367118338
+      },
+      "0.5": {
+        "count": 3094,
+        "coverage": 69.34110264455401,
+        "good_rate": 68.35811247575954,
+        "avg_pnl": 0.00041351919184378554,
+        "profit_factor": 5.878258353087395,
+        "lift": 1.0290264210726088
+      }
+    },
+    "test": {
+      "0.2": {
+        "count": 5544,
+        "coverage": 100.0,
+        "good_rate": 61.45382395382395,
+        "avg_pnl": 0.00038464053188483517,
+        "profit_factor": 4.0598839285414865,
+        "lift": 1.0
+      },
+      "0.3": {
+        "count": 5544,
+        "coverage": 100.0,
+        "good_rate": 61.45382395382395,
+        "avg_pnl": 0.00038464053188483517,
+        "profit_factor": 4.0598839285414865,
+        "lift": 1.0
+      },
+      "0.4": {
+        "count": 5321,
+        "coverage": 95.97763347763347,
+        "good_rate": 62.431873707949634,
+        "avg_pnl": 0.0003890637095726111,
+        "profit_factor": 4.079857170927165,
+        "lift": 1.0114995101168909
+      },
+      "0.5": {
+        "count": 3667,
+        "coverage": 66.14357864357865,
+        "good_rate": 65.80310880829016,
+        "avg_pnl": 0.00041633026837834436,
+        "profit_factor": 4.782324514360688,
+        "lift": 1.0823879281214113
+      }
+    }
+  },
+  "feature_importance_top20": [
+    {
+      "feature": "hour",
+      "importance": 0.040049511939287186
+    },
+    {
+      "feature": "hours_since_ny_open",
+      "importance": 0.03513500466942787
+    },
+    {
+      "feature": "hours_since_london_open",
+      "importance": 0.034852538257837296
+    },
+    {
+      "feature": "is_ny",
+      "importance": 0.030228983610868454
+    },
+    {
+      "feature": "is_london_close_window",
+      "importance": 0.02583884820342064
+    },
+    {
+      "feature": "volume_rank_20",
+      "importance": 0.01724160835146904
+    },
+    {
+      "feature": "upper_wick_ratio",
+      "importance": 0.015549421310424805
+    },
+    {
+      "feature": "atr_ratio_20",
+      "importance": 0.015227774158120155
+    },
+    {
+      "feature": "prior_day_high_dist",
+      "importance": 0.014751613140106201
+    },
+    {
+      "feature": "volume_normalized",
+      "importance": 0.014638494700193405
+    },
+    {
+      "feature": "ema9_to_ema21",
+      "importance": 0.014587778598070145
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.014566655270755291
+    },
+    {
+      "feature": "rsi",
+      "importance": 0.014449391514062881
+    },
+    {
+      "feature": "rsi_midpoint_dist",
+      "importance": 0.014389041811227798
+    },
+    {
+      "feature": "volume_ratio",
+      "importance": 0.01437163632363081
+    },
+    {
+      "feature": "atr_expansion",
+      "importance": 0.014349855482578278
+    },
+    {
+      "feature": "bb_width_pct",
+      "importance": 0.014234518632292747
+    },
+    {
+      "feature": "volume_delta",
+      "importance": 0.01422622986137867
+    },
+    {
+      "feature": "atr_percentile_50",
+      "importance": 0.013951921835541725
+    },
+    {
+      "feature": "price_to_ema50",
+      "importance": 0.013930157758295536
+    }
+  ],
+  "base_rates": {
+    "train": 0.6177398752723721,
+    "validate": 0.6400717167189601,
+    "test": 0.6145382395382395
+  },
+  "monitor_params": {
+    "tier1_mult": 0.75,
+    "horizon_candles": 4
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "TradingSystem": {
+    "Enabled": true,
+    "Instrument": "NATURALGAS",
+    "PositionSize": 1,
+    "M15PositionSize": 1,
+    "H1MfeMlPositionSize": 1,
+    "H1MfeMlAccounts": [
+      {
+        "AccountId": "<capital-com-account-id>",
+        "PositionSize": 1,
+        "Label": "Account_H1MfeMl",
+        "Enabled": false,
+        "InitialCapital": 1000
+      }
+    ]
+  },
+  "MarketHours": {
+    "Timezone": "Central Standard Time (Mexico)",
+    "SundayOpenHour": 16,
+    "FridayCloseHour": 13,
+    "DailyMaintenanceHour": 15,
+    "SaturdayEnabled": false,
+    "Holidays": [
+      "2026-12-25"
+    ]
+  },
+  "PositionMonitor": {
+    "Enabled": true,
+    "IntervalSeconds": 15,
+    "MLReversalEnabled": true,
+    "ReversalThreshold": 0.5,
+    "DynamicStopLoss": {
+      "Enabled": true,
+      "Tier1": {
+        "ThresholdR": 0.5,
+        "ProtectedProfitR": 0.0
+      },
+      "Tier2": {
+        "IncrementR": 0.5,
+        "StopIncrementR": 0.25
+      },
+      "EmergencyStopR": 1.0
+    },
+    "InstrumentConfig": {
+      "NATURALGAS": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "US100": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "OIL_CRUDE": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0,
+        "Tier1ThresholdR": 0.5,
+        "Tier1ProtectedProfitR": 0.0,
+        "Tier2IncrementR": 0.5,
+        "Tier2StopIncrementR": 0.25
+      },
+      "GOLD": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "SILVER": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "EURUSD": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "US500": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "GBPUSD": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "COPPER": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "USDJPY": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      },
+      "AUDUSD": {
+        "RPerUnit": 1.0,
+        "PointValue": 1.0,
+        "ExitMode": "FixedTP",
+        "TakeProfitR": 1.0
+      }
+    }
+  },
+  "TradingDecision": {
+    "Enabled": true,
+    "HourlyEntry": {
+      "Enabled": false,
+      "CounterTrendFilter": true,
+      "Ema9DistanceFilter": true
+    },
+    "M15Entry": {
+      "Enabled": false,
+      "CounterTrendFilter": true,
+      "Ema9DistanceFilter": true
+    },
+    "H1MfeMlEntry": {
+      "Enabled": false,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "GasbertEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "UsoiiEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "LoiEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "GoiEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "SilvioEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "RusEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "QuiniEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "LibraEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "CoopEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "YeniEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    },
+    "DusEntry": {
+      "Enabled": true,
+      "CounterTrendFilter": false,
+      "Ema9DistanceFilter": false
+    }
+  },
+  "AnalystService": {
+    "BaseUrl": "http://localhost:5030",
+    "TimeoutSeconds": 330
+  },
+  "EventEntry": {
+    "Gasbert": {
+      "Instrument": "NATURALGAS",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_GASBERT",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "GASBERT_DualEvent_Hybrid_v0",
+      "DcaEnabled": true
+    },
+    "Usoii": {
+      "Instrument": "US100",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_USOII",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "USOII_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Loi": {
+      "Instrument": "OIL_CRUDE",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_LOI",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "LOI_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Goi": {
+      "Instrument": "GOLD",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_GOI",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "GOI_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Silvio": {
+      "Instrument": "SILVER",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_SILVIO",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "SILVIO_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Rus": {
+      "Instrument": "EURUSD",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_RUS",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "RUS_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Quini": {
+      "Instrument": "US500",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_QUINI",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "QUINI_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Libra": {
+      "Instrument": "GBPUSD",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_LIBRA",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "LIBRA_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Coop": {
+      "Instrument": "COPPER",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_COOP",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "COOP_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Yeni": {
+      "Instrument": "USDJPY",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_YENI",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "YENI_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    },
+    "Dus": {
+      "Instrument": "AUDUSD",
+      "AccountId": "<capital-com-account-id>",
+      "AccountLabel": "Account_DUS",
+      "PositionSize": 1,
+      "InitialCapital": 1000,
+      "ModelName": "DUS_GlobalEvent_Classifier_v0",
+      "DcaEnabled": true
+    }
+  },
+  "CapitalCom": {
+    "ApiKey": "<capital-com-api-key>",
+    "Identifier": "<capital-com-login-email>",
+    "Password": "<capital-com-api-password>",
+    "BaseUrl": "https://api-capital.backend-capital.com",
+    "DemoBaseUrl": "https://demo-api-capital.backend-capital.com",
+    "H1AccountId": "<capital-com-account-id>",
+    "M15AccountId": "<capital-com-account-id>",
+    "H1MfeMlAccountId": "<capital-com-account-id>",
+    "ManualAccountId": "<capital-com-account-id>"
+  },
+  "MLService": {
+    "ReversalUrl": "http://localhost:5020/api/ml/predict-reversal",
+    "HealthCheckUrl": "http://localhost:5020/api/ml/health"
+  },
+  "DCA": {
+    "Enabled": false,
+    "MaxEntries": 3,
+    "SizeSplitPct": [
+      34,
+      33,
+      33
+    ],
+    "Entry2TriggerR": 0.5,
+    "Entry3TriggerR": 1.0,
+    "HardStopR": 1.0,
+    "EarlyProfitCancelR": 0.5,
+    "MinTimeBetweenEntriesMinutes": 5,
+    "MfeFlipDuringBuildingClosesAll": true
+  },
+  "PartnerSplit": {
+    "Enabled": false,
+    "Partners": [
+      {
+        "Name": "Partner A",
+        "Pct": 50
+      },
+      {
+        "Name": "Partner B",
+        "Pct": 50
+      }
+    ]
+  }
+}

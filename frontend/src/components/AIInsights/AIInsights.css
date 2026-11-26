@@ -1,0 +1,140 @@
+.insights-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.insights-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0066cc;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-state p {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin: 10px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.loading-note {
+  font-size: 14px !important;
+  color: var(--text-muted) !important;
+  font-style: italic;
+}
+
+.error-state {
+  background: #fff3f3;
+  border: 1px solid #ffcdd2;
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+}
+
+.error-state h4 {
+  color: #d32f2f;
+  margin-top: 0;
+}
+
+.error-state p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.retry-button {
+  background-color: var(--danger);
+  color: var(--bg-surface);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.retry-button:hover {
+  background-color: #d32f2f;
+}
+
+.insights-content {
+  max-width: none;
+}
+
+.insights-text {
+  line-height: 1.8;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.insights-text p {
+  margin: 10px 0;
+}
+
+.insight-section-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 30px 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.numbered-item {
+  margin-left: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.bullet-item {
+  margin-left: 40px;
+  color: var(--text-secondary);
+}
+
+.bullet-item::before {
+  content: "• ";
+  color: #0066cc;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.bold-text {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 15px 0 10px 0;
+}
+
+.line-break {
+  height: 10px;
+}
+
+.no-data {
+  padding: 60px 40px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

@@ -1,0 +1,549 @@
+.historical-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+}
+
+.historical-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.historical-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.historical-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.historical-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.historical-filter-buttons .filter-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
+  padding: 0.375rem 0.875rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.historical-filter-buttons .filter-btn:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.historical-filter-buttons .filter-btn.active {
+  background: var(--accent);
+  color: var(--bg-surface);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.historical-filter-dates {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.historical-filter-dates .filter-date-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.6875rem;
+  color: var(--text-tertiary, var(--text-secondary));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  gap: 0.125rem;
+}
+
+.historical-filter-dates .filter-date-input {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.8125rem;
+  font-family: inherit;
+}
+
+/* Advisor history — markdown render inside expanded row */
+.advisor-history-markdown {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  padding: 0.875rem 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  max-height: 600px;
+  overflow-y: auto;
+}
+.advisor-history-markdown h2 {
+  font-size: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.375rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border-primary);
+  padding-bottom: 0.25rem;
+}
+.advisor-history-markdown h2:first-child { margin-top: 0; }
+.advisor-history-markdown h3 {
+  font-size: 0.9375rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+.advisor-history-markdown p {
+  margin: 0.375rem 0;
+}
+.advisor-history-markdown ul,
+.advisor-history-markdown ol {
+  padding-left: 1.25rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.advisor-history-markdown li { margin: 0.125rem 0; }
+.advisor-history-markdown table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.8125rem;
+  width: 100%;
+}
+.advisor-history-markdown th,
+.advisor-history-markdown td {
+  border: 1px solid var(--border-primary);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+}
+.advisor-history-markdown th { background: var(--bg-surface); }
+.advisor-history-markdown blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.125rem 0.625rem;
+  margin: 0.5rem 0;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-style: italic;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.8125rem;
+}
+.advisor-history-markdown code {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-primary);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-family: monospace;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .historical-page {
+    padding: 1rem 0.75rem;
+  }
+  .advisor-history-markdown {
+    max-height: 500px;
+    font-size: 0.8125rem;
+  }
+
+  .historical-header {
+    flex-wrap: wrap;
+  }
+
+  .historical-title {
+    font-size: 1.25rem;
+  }
+
+  .historical-filter {
+    padding: 0.625rem;
+  }
+
+  .historical-filter-buttons {
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .historical-filter-buttons .filter-btn {
+    flex: 1 1 calc(50% - 0.2rem);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .historical-filter-dates {
+    width: 100%;
+  }
+
+  .historical-filter-dates .filter-date-label {
+    flex: 1 1 0;
+  }
+
+  .historical-filter-dates .filter-date-input {
+    width: 100%;
+  }
+}
+
+/* ─── Watch triggers panel ──────────────────────────────────────────────────── */
+.triggers-filter-buttons {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.triggers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.trigger-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.trigger-card.trigger-status-active   { border-left-color: #5b8def; }
+.trigger-card.trigger-status-matched  { border-left-color: #2ed573; }
+.trigger-card.trigger-status-expired  { border-left-color: #95a5a6; opacity: 0.7; }
+.trigger-card.trigger-status-cancelled,
+.trigger-card.trigger-status-replaced { border-left-color: #f1c40f; opacity: 0.7; }
+
+.trigger-card-header {
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+.trigger-card-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.trigger-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trigger-name {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.trigger-side-tag {
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+.trigger-side-tag.trigger-side-buy {
+  background: rgba(46, 213, 115, 0.15);
+  color: #2ed573;
+}
+.trigger-side-tag.trigger-side-sell {
+  background: rgba(239, 83, 80, 0.15);
+  color: #ef5350;
+}
+
+.trigger-kind-tag {
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid;
+}
+.trigger-kind-entry {
+  color: #5b8def;
+  border-color: rgba(91, 141, 239, 0.4);
+  background: rgba(91, 141, 239, 0.10);
+}
+.trigger-kind-exit {
+  color: #f39c12;
+  border-color: rgba(243, 156, 18, 0.4);
+  background: rgba(243, 156, 18, 0.10);
+}
+
+.trigger-close-reason {
+  background: rgba(243, 156, 18, 0.12);
+  color: #f39c12;
+  font-family: monospace;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+.trigger-setup-chip {
+  background: rgba(91, 141, 239, 0.15);
+  color: #5b8def;
+  font-family: monospace;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+.trigger-status-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  margin-left: auto;
+}
+.trigger-status-chip.trigger-status-active   { background: rgba(91, 141, 239, 0.18); color: #5b8def; }
+.trigger-status-chip.trigger-status-matched  { background: rgba(46, 213, 115, 0.18); color: #2ed573; }
+.trigger-status-chip.trigger-status-expired  { background: rgba(149, 165, 166, 0.18); color: #95a5a6; }
+.trigger-status-chip.trigger-status-cancelled,
+.trigger-status-chip.trigger-status-replaced { background: rgba(241, 196, 15, 0.18); color: #f1c40f; }
+
+.trigger-card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.trigger-meta {
+  color: rgba(255, 255, 255, 0.65);
+}
+.trigger-meta-dim {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.75rem;
+}
+
+.trigger-card-chevron {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: monospace;
+}
+
+.trigger-card-body {
+  padding: 0 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.trigger-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.trigger-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 0.7rem;
+}
+
+.trigger-conditions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.trigger-condition-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: monospace;
+}
+
+.trigger-condition-marker {
+  display: inline-block;
+  width: 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+.trigger-condition-marker.ok      { color: #2ed573; }
+.trigger-condition-marker.fail    { color: #ef5350; }
+.trigger-condition-marker.pending { color: rgba(255, 255, 255, 0.4); }
+
+.trigger-condition-debug {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.trigger-reasoning {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  border-left: 2px solid rgba(91, 141, 239, 0.4);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Watch action badge for the scheduled-runs table */
+.agent-action-watch {
+  background: rgba(91, 141, 239, 0.18);
+  color: #5b8def;
+}
+
+/* Exit-reviews panel decision colors (card border-left + chip) */
+.trigger-card.exit-decision-hold  { border-left-color: #95a5a6; }
+.trigger-card.exit-decision-armed { border-left-color: #5b8def; }
+.trigger-card.exit-decision-close { border-left-color: #ef5350; }
+
+.exit-decision-chip {
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid;
+}
+.exit-decision-chip.exit-decision-hold {
+  color: #95a5a6;
+  border-color: rgba(149, 165, 166, 0.4);
+  background: rgba(149, 165, 166, 0.10);
+}
+.exit-decision-chip.exit-decision-armed {
+  color: #5b8def;
+  border-color: rgba(91, 141, 239, 0.4);
+  background: rgba(91, 141, 239, 0.10);
+}
+.exit-decision-chip.exit-decision-close {
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.4);
+  background: rgba(239, 83, 80, 0.10);
+}
+
+.pl-positive { color: #2ed573; }
+.pl-negative { color: #ef5350; }
+
+/* ─── KPI cards bar for Exit Reviews ───────────────────────────────────── */
+.exit-stats-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.exit-stats-scope {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.exit-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+}
+.exit-stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+}
+.exit-stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.25rem;
+}
+.exit-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #fff;
+  line-height: 1.1;
+}
+.exit-stat-sub {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.25rem;
+}
+.exit-stat-sub-open {
+  color: #5b8def;
+}
+.exit-stat-sub-divider, .exit-stat-divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Per-instrument breakdown strip + badge ─────────────────────────────── */
+.exit-stats-per-instrument {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
+.exit-stats-instrument-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.instrument-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(91, 141, 239, 0.18);
+  color: #5b8def;
+  border: 1px solid rgba(91, 141, 239, 0.35);
+}
+
+/* Plain-English condition list inside Triggers tab cards */
+.trigger-plain-lead {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+.trigger-plain-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.trigger-plain-list li {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.45;
+  margin-bottom: 0.2rem;
+}

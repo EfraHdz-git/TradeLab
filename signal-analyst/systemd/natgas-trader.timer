@@ -1,0 +1,20 @@
+[Unit]
+Description=Fire NatGasAgent at 4H NATURALGAS candle closes inside the user's window
+
+[Timer]
+# User trading window: 5am–12pm UTC-6 = 11:00–18:00 UTC.
+# Session-aligned NG 4H closes that land inside that window (DST):
+#   14:00 UTC (= 08:00 UTC-6)  → fire at 14:03
+#   18:00 UTC (= 12:00 UTC-6)  → fire at 18:03
+# Two ticks per day. The orchestrator also enforces this window as a
+# pre-flight guard (belt + suspenders), so even if the timer drifts the agent
+# won't run off-window.
+#
+# DST ends 2026-11-02: shift hours by +1 → 15,19:03:00 UTC.
+OnCalendar=*-*-* 14,18:03:00 UTC
+Persistent=true
+AccuracySec=30s
+Unit=natgas-trader.service
+
+[Install]
+WantedBy=timers.target

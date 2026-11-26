@@ -1,0 +1,20 @@
+[Unit]
+Description=Experimental NG strategist (unified) — every 15 min on M15+3min offset
+
+[Timer]
+# Fire at HH:03, HH:18, HH:33, HH:48 — 3 minutes AFTER each M15 close so
+# the candle fetcher has finalized the close_price before the agent reads it.
+#
+# Fires 24/5 because an OPEN trade needs EXIT management even outside the
+# entry window (trades can be held overnight up to the 6h hard cap). The
+# strategist's mode-aware pre-flight skips ENTRY-mode work outside the
+# trading window while still allowing EXIT-mode runs.
+#
+# Mon..Fri to skip weekends (broker is closed Sat/Sun anyway).
+OnCalendar=Mon..Fri *-*-* *:03,18,33,48:00 UTC
+Persistent=true
+AccuracySec=15s
+Unit=experimental-ng-strategist.service
+
+[Install]
+WantedBy=timers.target
