@@ -155,4 +155,4 @@ Deployed on a single EC2 host, configured for 11 instruments on hourly candles. 
 
 Built by Efraim Hernandez · https://efraprojects.com
 
-Principal architect for applied AI with 17+ years of enterprise experience, building applied AI systems end to end: data, models, agents and the production software around them.
+Principal software architect for applied AI with 17+ years of enterprise experience, building applied AI systems end to end: data, models, agents and the production software around them.
