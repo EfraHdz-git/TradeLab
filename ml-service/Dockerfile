@@ -12,7 +12,7 @@ COPY app ./app
 COPY run.py .
 # Trained models are private artifacts: mounted read-only at /models on the box.
 ENV MODEL_DIR=/models ML_SERVICE_PORT=5020
-RUN useradd -u 10001 -m app
+RUN useradd -u 10001 -m app && mkdir -p /models && chown app /models
 USER app
 EXPOSE 5020
 CMD ["python", "run.py"]
