@@ -2,152 +2,95 @@
   max-width: 100%;
 }
 
-.page-header {
-  margin-bottom: 2rem;
+.load-backtest-page .page-header {
+  margin-bottom: 20px;
 }
 
-.page-header h2 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.75rem;
-  font-weight: 700;
+.load-backtest-page .page-header h1 {
   color: var(--text-primary);
+  margin-bottom: 4px;
 }
 
-.page-description {
-  margin: 0;
+.load-backtest-page .page-description {
   color: var(--text-secondary);
-  font-size: 0.9375rem;
+}
+
+/* Containers */
+.backtest-selector-card,
+.results-section {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  min-width: 0;
 }
 
 .backtest-selector-card {
-  background: var(--bg-surface);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
-  margin-bottom: 2rem;
+  padding: 20px;
 }
 
 .selector-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 8px;
+  max-width: 640px;
 }
 
 .action-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
-.delete-btn {
-  background: #ff6b6b !important;
-  color: white !important;
-}
-
-.delete-btn:hover:not(:disabled) {
-  background: #ee5a52 !important;
-}
-
-.edit-name-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.edit-name-container label {
-  font-weight: 500;
-  color: var(--text-primary);
-  font-size: 0.9375rem;
-}
-
-.edit-name-input {
-  padding: 0.75rem;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  transition: all 0.2s ease;
-}
-
-.edit-name-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
-}
-
-.results-section {
-  background: var(--bg-surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-
+/* Tabs */
 .results-tabs-header {
   display: flex;
-  gap: 0.5rem;
-  background: var(--bg-page);
-  padding: 1rem;
+  gap: 4px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--border-primary);
+  overflow-x: auto;
 }
 
 .results-tab-button {
   background: transparent;
   color: var(--text-secondary);
-  padding: 0.625rem 1.25rem;
-  border-radius: 8px;
+  padding: 12px 12px 8px;
   border: none;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  border-bottom: 4px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .results-tab-button:hover {
-  background: rgba(108, 92, 231, 0.1);
   color: var(--accent);
 }
 
 .results-tab-button.active {
   color: var(--accent);
-  background: var(--bg-surface);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--accent);
 }
 
 .results-tab-content {
-  padding: 2rem;
+  padding: 20px;
+  min-width: 0;
 }
 
-@media (max-width: 768px) {
-  .page-header h2 {
-    font-size: 1.5rem;
-  }
-
+@media (max-width: 480px) {
   .backtest-selector-card {
-    padding: 1.5rem;
+    padding: 16px;
   }
 
-  .action-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .action-buttons button {
-    width: 100%;
+  .action-buttons .btn {
+    flex: 1;
   }
 
   .results-tabs-header {
-    flex-wrap: wrap;
-    padding: 0.75rem;
-  }
-
-  .results-tab-button {
-    font-size: 0.875rem;
-    padding: 0.5rem 1rem;
+    padding: 0 8px;
   }
 
   .results-tab-content {
-    padding: 1rem;
+    padding: 16px;
   }
 }

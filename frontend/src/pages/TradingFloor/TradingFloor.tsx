@@ -6,6 +6,8 @@ import { TradeDialogData } from './types/tradingFloor.types';
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from './constants/officeLayout';
 import PixiOffice from './components/PixiOffice';
 import TradeDialog from './components/TradeDialog';
+import MusicIcon from './components/MusicIcon';
+import Icon from '../../components/common/Icon';
 import './TradingFloor.css';
 
 const TradingFloor: React.FC = () => {
@@ -65,12 +67,15 @@ const TradingFloor: React.FC = () => {
       ref={pageRef}
       className={`trading-floor-page ${isFullscreen ? 'is-fullscreen' : ''}`}
     >
-      {/* Status bar — hidden in fullscreen */}
+      {/* Status bar, hidden in fullscreen */}
       {!isFullscreen && (
         <div className="floor-status-bar">
           <div className="floor-status-left">
-            <span className={`floor-status-dot ${isConnected ? 'connected' : 'disconnected'}`} />
-            <span className="floor-status-title">TRADING FLOOR</span>
+            <h1 className="floor-status-title">Trading floor</h1>
+            <span className={`status-indicator ${isConnected ? 'success' : 'error'}`}>
+              <Icon name={isConnected ? 'status-positive' : 'status-negative'} />
+              {isConnected ? 'Connected' : 'Disconnected'}
+            </span>
           </div>
           {snapshot && (
             <div className="floor-status-right">
@@ -90,7 +95,7 @@ const TradingFloor: React.FC = () => {
         className="floor-canvas-wrapper"
         style={{ width: scaledW, height: scaledH }}
       >
-        {/* Scaling layer — 0x0 layout box so parent overflow:hidden clips correctly */}
+        {/* Scaling layer: 0x0 layout box so parent overflow:hidden clips correctly */}
         <div
           style={{
             width: 0,
@@ -120,8 +125,9 @@ const TradingFloor: React.FC = () => {
           className="floor-music-btn"
           onClick={handleMusicToggle}
           title={musicOn ? 'Mute music' : 'Play music'}
+          aria-label={musicOn ? 'Mute music' : 'Play music'}
         >
-          {musicOn ? '\u266B' : '\u266A'}
+          <MusicIcon muted={!musicOn} />
         </button>
 
         {/* Fullscreen toggle button */}
@@ -129,31 +135,32 @@ const TradingFloor: React.FC = () => {
           className="floor-fullscreen-btn"
           onClick={toggleFullscreen}
           title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
         >
-          {isFullscreen ? '\u2716' : '\u26F6'}
+          <Icon name={isFullscreen ? 'minimize' : 'maximize'} />
         </button>
       </div>
 
-      {/* Legend — hidden in fullscreen */}
+      {/* Legend, hidden in fullscreen */}
       {!isFullscreen && (
         <div className="floor-legend">
           <div className="floor-legend-item">
             <span className="legend-dot idle" /> Idle
           </div>
           <div className="floor-legend-item">
-            <span className="legend-dot alert" /> New Trade
+            <span className="legend-dot alert" /> New trade
           </div>
           <div className="floor-legend-item">
-            <span className="legend-dot profit" /> In Profit
+            <span className="legend-dot profit" /> In profit
           </div>
           <div className="floor-legend-item">
-            <span className="legend-dot celebrating" /> Big Profit
+            <span className="legend-dot celebrating" /> Big profit
           </div>
           <div className="floor-legend-item">
             <span className="legend-dot stressed" /> Losing
           </div>
           <div className="floor-legend-item">
-            <span className="legend-dot slumped" /> Stopped Out
+            <span className="legend-dot slumped" /> Stopped out
           </div>
         </div>
       )}

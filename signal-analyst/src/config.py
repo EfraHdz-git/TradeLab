@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     # Claude Agent SDK
     model: str = "claude-sonnet-4-6"
     max_agent_turns: int = 15
-    # 90s accommodates 3-6 tool calls (a chart screenshot can take ~10s). Shorter runs are cheaper; 90s is the ceiling.
+    # 90s accommodates 3-6 tool calls (chart screenshot can take ~10s; natgas_central
+    # scrape takes 15-25s on cache miss). Shorter runs are cheaper; 90s is the ceiling.
     analyst_timeout_seconds: int = 90
     # Discovery agent (NatGasAgent) does a broader scan: 5 playbooks, pattern-detection,
     # S/R, swings, aggregated 4H/1D/1W indicator series. Fires multiple times per day.
@@ -39,6 +40,11 @@ class Settings(BaseSettings):
     # News APIs
     eia_api_key: str = ""
     finnhub_api_key: str = ""
+
+    # Natural Gas Central (paywalled, NG only)
+    natgas_central_email: str = ""
+    natgas_central_password: str = ""
+    natgas_central_url: str = "https://natgascentral.com/dailyreports/"
 
     # Safety
     # fail_open_on_analyst_error: if the agent crashes/times out, should we default

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Dropdown from '../common/Dropdown';
 import Button from '../common/Button';
+import Icon from '../common/Icon';
 import { Instrument, Resolution } from '../../types';
 import './TradeModal.css';
 
@@ -68,6 +69,8 @@ const TradeModal: React.FC<TradeModalProps> = ({
 
   if (!isOpen) return null;
 
+  const actionLabel = type === 'BUY' ? 'Buy' : type === 'SELL' ? 'Sell' : 'Exit';
+
   const handleSubmit = () => {
     onSubmit({
       instrument: type === 'EXIT' ? (selectedTrade?.instrument || '') : instrument,
@@ -90,8 +93,10 @@ const TradeModal: React.FC<TradeModalProps> = ({
     <div className="trade-modal-overlay" onClick={onClose}>
       <div className="trade-modal" onClick={(e) => e.stopPropagation()}>
         <div className="trade-modal-header">
-          <h2>{type} Trade</h2>
-          <button className="close-button" onClick={onClose}>✕</button>
+          <h2>{actionLabel} trade</h2>
+          <button className="close-button" onClick={onClose} aria-label="Close">
+            <Icon name="close" />
+          </button>
         </div>
 
         <div className="trade-modal-body">
@@ -105,7 +110,7 @@ const TradeModal: React.FC<TradeModalProps> = ({
                   value: i.epic,
                   label: `${i.name} (${i.epic})`
                 }))}
-                placeholder="Select Instrument"
+                placeholder="Select instrument"
               />
 
               <Dropdown
@@ -116,7 +121,7 @@ const TradeModal: React.FC<TradeModalProps> = ({
                   value: r.value,
                   label: r.label
                 }))}
-                placeholder="Select Resolution"
+                placeholder="Select resolution"
               />
 
               <div className="input-container">
@@ -132,11 +137,11 @@ const TradeModal: React.FC<TradeModalProps> = ({
               </div>
 
               <Dropdown
-                label="Entry Reason"
+                label="Entry reason"
                 value={entryReason}
                 onChange={setEntryReason}
                 options={entryReasons}
-                placeholder="Select Entry Reason"
+                placeholder="Select entry reason"
               />
             </>
           )}
@@ -144,60 +149,60 @@ const TradeModal: React.FC<TradeModalProps> = ({
           {type === 'EXIT' && (
             <>
               <Dropdown
-                label="Select Trade to Close"
+                label="Trade to close"
                 value={selectedTradeId}
                 onChange={setSelectedTradeId}
                 options={openTrades.map(t => ({
                   value: t.tradingview_trade_id,
                   label: `${t.instrument} ${t.timeframe} - ${t.direction} @ $${t.entry_price.toFixed(4)} (Size: ${t.size})`
                 }))}
-                placeholder={openTrades.length === 0 ? "No open trades" : "Select Trade"}
+                placeholder={openTrades.length === 0 ? "No open trades" : "Select trade"}
               />
 
               {selectedTrade && (
                 <div className="trade-details-card">
-                  <h4>Trade Details</h4>
+                  <h4>Trade details</h4>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Instrument:</span>
+                    <span className="detail-label">Instrument</span>
                     <span className="detail-value">{selectedTrade.instrument}</span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Timeframe:</span>
+                    <span className="detail-label">Timeframe</span>
                     <span className="detail-value">{selectedTrade.timeframe}</span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Direction:</span>
+                    <span className="detail-label">Direction</span>
                     <span className={`detail-value direction-${selectedTrade.direction.toLowerCase()}`}>
                       {selectedTrade.direction}
                     </span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Entry Price:</span>
+                    <span className="detail-label">Entry price</span>
                     <span className="detail-value">${selectedTrade.entry_price.toFixed(4)}</span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Size:</span>
+                    <span className="detail-label">Size</span>
                     <span className="detail-value">{selectedTrade.size}</span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Entry Time:</span>
+                    <span className="detail-label">Entry time</span>
                     <span className="detail-value">
                       {new Date(selectedTrade.entry_time).toLocaleString()}
                     </span>
                   </div>
                   <div className="trade-detail-row">
-                    <span className="detail-label">Entry Reason:</span>
+                    <span className="detail-label">Entry reason</span>
                     <span className="detail-value">{selectedTrade.entry_reason}</span>
                   </div>
                 </div>
               )}
 
               <Dropdown
-                label="Exit Reason"
+                label="Exit reason"
                 value={exitReason}
                 onChange={setExitReason}
                 options={exitReasons}
-                placeholder="Select Exit Reason"
+                placeholder="Select exit reason"
               />
             </>
           )}
@@ -213,7 +218,7 @@ const TradeModal: React.FC<TradeModalProps> = ({
             loading={loading}
             disabled={!isFormValid() || loading}
           >
-            {type} Trade
+            {actionLabel} trade
           </Button>
         </div>
       </div>

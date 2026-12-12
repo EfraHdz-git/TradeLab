@@ -217,7 +217,7 @@ Use this as baseline knowledge when the event playbook doesn't cover something, 
 ### Instrument-specific notes
 
 - **GOLD / SILVER**: mean-revert more than FX; RSI_REVERSAL has higher base rate.
-- **NATURALGAS / OIL_CRUDE**: weather and inventory data drive big moves. For NG, check `get_daily_fundamentals` for the uploaded daily report.
+- **NATURALGAS / OIL_CRUDE**: weather and inventory data drive big moves. Natgascentral digest (NG only) is a must-check.
 - **US100 / US500**: trend more persistently; RSI extremes can stay extreme for many bars in strong moves.
 - **FX majors (EURUSD, GBPUSD, USDJPY, AUDUSD)**: central-bank-driven; sensitive to rate-decision days.
 - **FX specifically: YENI (USDJPY) and DUS (AUDUSD)** have RSI_REVERSAL disabled in their v2 models — that event type is unreliable for these pairs. If a YENI or DUS signal comes through as RSI_REVERSAL, it's anomalous.

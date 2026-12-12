@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import { AnalysisEvent } from '../../types';
+import Icon, { IconName } from '../common/Icon';
+import { stripEmoji } from '../ConsoleLog/ConsoleLog';
 import './TradingActivityLog.css';
 
 interface TradingActivityLogProps {
@@ -119,29 +121,30 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
     return cycles.slice(-maxEvents);
   }, [events, maxEvents]);
 
-  const getCycleStatus = (cycle: AnalysisCycle): { icon: string; label: string; className: string } => {
+  // icon + indicator color (.status-indicator.<tone>) + label + card modifier class
+  const getCycleStatus = (cycle: AnalysisCycle): { icon: IconName; tone: string; label: string; className: string } => {
     if (cycle.error) {
-      return { icon: '⚠️', label: 'ERROR', className: 'status-error' };
+      return { icon: 'status-warning', tone: 'warning', label: 'Error', className: 'status-error' };
     }
     if (cycle.trade) {
-      return { icon: '💼', label: 'TRADE PLACED', className: 'status-trade' };
+      return { icon: 'status-positive', tone: 'success', label: 'Trade placed', className: 'status-trade' };
     }
     if (cycle.mlValidation?.approved === false) {
-      return { icon: '❌', label: 'ML REJECTED', className: 'status-rejected' };
+      return { icon: 'status-negative', tone: 'error', label: 'ML rejected', className: 'status-rejected' };
     }
     if (cycle.mlValidation?.approved === true) {
-      return { icon: '✅', label: 'ML APPROVED', className: 'status-approved' };
+      return { icon: 'status-positive', tone: 'success', label: 'ML approved', className: 'status-approved' };
     }
     if (cycle.signal) {
-      return { icon: '🎯', label: 'SIGNAL DETECTED', className: 'status-signal' };
+      return { icon: 'status-info', tone: 'info', label: 'Signal detected', className: 'status-signal' };
     }
-    return { icon: '📊', label: 'NO SIGNAL', className: 'status-no-signal' };
+    return { icon: 'status-pending', tone: 'stopped', label: 'No signal', className: 'status-no-signal' };
   };
 
   return (
     <div className="trading-activity-log" ref={containerRef}>
       <div className="log-header">
-        <h3>Live Trading Analysis</h3>
+        <h3>Live trading analysis</h3>
         <div className="console-header-right">
           <span className="event-count">{analysisCycles.length} cycles</span>
           {onClear && analysisCycles.length > 0 && (
@@ -167,10 +170,10 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
                   className={`cycle-card ${status.className}`}
                 >
                   <div className="cycle-header">
-                    <div className="cycle-status">
-                      <span className="status-icon">{status.icon}</span>
+                    <span className={`cycle-status status-indicator ${status.tone}`}>
+                      <Icon name={status.icon} />
                       <span className="status-label">{status.label}</span>
-                    </div>
+                    </span>
                     <div className="cycle-meta">
                       <span className="cycle-time">{formatTime(cycle.timestamp)}</span>
                     </div>
@@ -178,22 +181,22 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
 
                   <div className="cycle-info">
                     <div className="info-row">
-                      <span className="info-label">Instrument:</span>
+                      <span className="info-label">Instrument</span>
                       <span className="info-value highlight">{cycle.instrument}</span>
                     </div>
                     <div className="info-row">
-                      <span className="info-label">Resolution:</span>
+                      <span className="info-label">Resolution</span>
                       <span className="info-value">{cycle.resolution}</span>
                     </div>
                     {cycle.candleTime && (
                       <div className="info-row">
-                        <span className="info-label">Candle Time:</span>
+                        <span className="info-label">Candle time</span>
                         <span className="info-value">{new Date(cycle.candleTime).toLocaleString()}</span>
                       </div>
                     )}
                     {cycle.strategy && (
                       <div className="info-row">
-                        <span className="info-label">Strategy:</span>
+                        <span className="info-label">Strategy</span>
                         <span className="info-value">{cycle.strategy}</span>
                       </div>
                     )}
@@ -203,16 +206,17 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
                     <div className="cycle-section signal-section">
                       <div className="section-title">Signal</div>
                       <div className="signal-badge">{cycle.signal.type}</div>
-                      <div className="signal-reason">{cycle.signal.reason}</div>
+                      <div className="signal-reason">{stripEmoji(cycle.signal.reason)}</div>
                     </div>
                   )}
 
                   {cycle.mlValidation && (
                     <div className="cycle-section ml-section">
-                      <div className="section-title">ML Validation</div>
+                      <div className="section-title">ML validation</div>
                       <div className="ml-result">
-                        <span className={`ml-verdict ${cycle.mlValidation.approved ? 'approved' : 'rejected'}`}>
-                          {cycle.mlValidation.approved ? '✅ Approved' : '❌ Rejected'}
+                        <span className={`ml-verdict status-indicator ${cycle.mlValidation.approved ? 'approved success' : 'rejected error'}`}>
+                          <Icon name={cycle.mlValidation.approved ? 'status-positive' : 'status-negative'} />
+                          {cycle.mlValidation.approved ? 'Approved' : 'Rejected'}
                         </span>
                         {cycle.mlValidation.confidence !== undefined && (
                           <span className="ml-confidence">
@@ -225,9 +229,10 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
                           {cycle.mlValidation.models.map((model, idx) => (
                             <span
                               key={idx}
-                              className={`model-vote ${model.prediction ? 'vote-yes' : 'vote-no'}`}
+                              className={`model-vote status-indicator ${model.prediction ? 'vote-yes success' : 'vote-no error'}`}
                             >
-                              {model.model}: {model.prediction ? '✓' : '✗'}
+                              <Icon name={model.prediction ? 'check' : 'close'} title={model.prediction ? 'Yes' : 'No'} />
+                              {model.model}
                             </span>
                           ))}
                         </div>
@@ -237,10 +242,10 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
 
                   {cycle.trade && (
                     <div className="cycle-section trade-section">
-                      <div className="section-title">Trade Executed</div>
+                      <div className="section-title">Trade executed</div>
                       <div className="trade-details">
                         <span className={`trade-direction ${cycle.trade.direction.toLowerCase()}`}>
-                          {cycle.trade.direction}
+                          {cycle.trade.direction === 'BUY' ? 'Buy' : 'Sell'}
                         </span>
                         <span className="trade-info">
                           Entry: <strong>${cycle.trade.entryPrice.toFixed(2)}</strong>
@@ -255,7 +260,7 @@ const TradingActivityLog: React.FC<TradingActivityLogProps> = ({ events, maxEven
                   {cycle.error && (
                     <div className="cycle-section error-section">
                       <div className="section-title">Error</div>
-                      <div className="error-message">{cycle.error}</div>
+                      <div className="error-message">{stripEmoji(cycle.error)}</div>
                     </div>
                   )}
                 </div>

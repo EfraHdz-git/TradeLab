@@ -17,6 +17,7 @@ EC2 SQL Server through an SSH tunnel, and smoke-test against real data.
    ```
 3. **Copy `.env.example` → `.env`** and fill in:
    - `EIA_API_KEY`
+   - `NATGAS_CENTRAL_EMAIL` / `NATGAS_CENTRAL_PASSWORD` (optional — tool skips if unset)
    - `DB_*` for SSH-tunnel access (see next section)
 4. **ODBC Driver** — Microsoft ODBC Driver 17 or 18 for SQL Server. Check:
    ```
@@ -28,12 +29,12 @@ EC2 SQL Server through an SSH tunnel, and smoke-test against real data.
 **1. Open SSH tunnel** (use `127.0.0.1` explicitly — `localhost` in the forward
 spec breaks on some Windows configs):
 ```
-ssh -i "<path-to-your-ssh-key>.pem" ^
+ssh -i "C:/Users/EfraimHernandez/Documents/Temp Claude Scripts/codetrend-key.pem" ^
     -N -L 14330:127.0.0.1:1433 ^
     -o StrictHostKeyChecking=no ^
     -o ServerAliveInterval=30 ^
     -o ExitOnForwardFailure=yes ^
-    <ssh-user>@<db-host>
+    the app box (via SSM)
 ```
 
 Leave this terminal running.
@@ -59,7 +60,7 @@ Expected: HTTP 200, real verdict with `fail_open: false`, latency 45–120s.
 # Local dev via SSH tunnel
 DB_SERVER=127.0.0.1,14330
 DB_NAME=trading
-DB_USER=<sql-user>
+DB_USER=sa
 DB_PASSWORD=<sql-password>
 DB_DRIVER=ODBC Driver 17 for SQL Server
 DB_TRUST_CERT=true
@@ -97,6 +98,7 @@ Expected: 18 tests pass (schema round-trip, verdict extraction, FF/EIA parsers, 
 ```
 python tests\try_db_tools.py        :: 5 DB tools vs. live SQL (needs tunnel)
 python tests\try_http_tools.py      :: 4 HTTP tools (FF / GDELT / EIA)
+python tests\try_natgas_central.py  :: natgas_central scraper (needs creds)
 ```
 
 ## What's different on EC2 (production)

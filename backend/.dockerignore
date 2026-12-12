@@ -1,0 +1,7 @@
+bin/
+obj/
+publish*/
+*.old
+appsettings.json
+appsettings.Production.json
+tradingsettings.json

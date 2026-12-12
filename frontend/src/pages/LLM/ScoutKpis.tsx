@@ -3,6 +3,7 @@ import {
   scoutApi, ScoutTradeStats,
   ScoutInstrument, INSTRUMENTS, INSTRUMENT_DISPLAY,
 } from '../../services/api';
+import Icon from '../../components/common/Icon';
 
 export type Scope = 'today' | 'week' | 'all';
 export type InstrumentFilter = ScoutInstrument | 'ALL';
@@ -39,7 +40,7 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
   return (
     <div className="exit-stats-bar">
       <div className="exit-stats-scope">
-        <span className="trigger-meta trigger-meta-dim">Scope:</span>
+        <span className="trigger-meta">Scope</span>
         {(['today', 'week', 'all'] as Scope[]).map(s => (
           <button
             key={s}
@@ -50,7 +51,7 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
             {s.charAt(0).toUpperCase() + s.slice(1)}
           </button>
         ))}
-        <span className="trigger-meta trigger-meta-dim" style={{ marginLeft: '1rem' }}>Instrument:</span>
+        <span className="trigger-meta" style={{ marginLeft: 16 }}>Instrument</span>
         {(['ALL', ...INSTRUMENTS] as InstrumentFilter[]).map(inst => (
           <button
             key={inst}
@@ -62,11 +63,16 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
           </button>
         ))}
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          {loading ? 'Loading...' : <span className="llm-refresh-label"><Icon name="refresh" />Refresh</span>}
         </button>
       </div>
 
-      {error && <div className="advisor-error"><strong>Error:</strong> {error}</div>}
+      {error && (
+        <div className="advisor-error">
+          <Icon name="status-negative" />
+          <span><strong>Error:</strong> {error}</span>
+        </div>
+      )}
 
       {stats && (
         <div className="exit-stats-cards">
@@ -80,13 +86,13 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
               {stats.rejected_count > 0 && (
                 <>
                   <span className="exit-stat-sub-divider"> · </span>
-                  <span style={{ color: '#f1c40f' }}>{stats.rejected_count} rejected</span>
+                  <span className="llm-warning-text">{stats.rejected_count} rejected</span>
                 </>
               )}
             </div>
           </div>
           <div className="exit-stat-card">
-            <div className="exit-stat-label">Wins / Losses</div>
+            <div className="exit-stat-label">Wins / losses</div>
             <div className="exit-stat-value">
               <span className="pl-positive">{stats.wins}</span>
               <span className="exit-stat-divider"> / </span>
@@ -102,18 +108,18 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
               {stats.realized_pl >= 0 ? '+' : ''}{stats.realized_pl.toFixed(2)}
             </div>
             <div className="exit-stat-sub">
-              {stats.avg_pl != null ? `avg ${stats.avg_pl >= 0 ? '+' : ''}${stats.avg_pl.toFixed(2)}/trade` : '—'}
+              {stats.avg_pl != null ? `avg ${stats.avg_pl >= 0 ? '+' : ''}${stats.avg_pl.toFixed(2)}/trade` : '-'}
             </div>
           </div>
           <div className="exit-stat-card">
-            <div className="exit-stat-label">Best / Worst</div>
+            <div className="exit-stat-label">Best / worst</div>
             <div className="exit-stat-value">
               <span className="pl-positive">
-                {stats.best_pl != null ? `${stats.best_pl >= 0 ? '+' : ''}${stats.best_pl.toFixed(0)}` : '—'}
+                {stats.best_pl != null ? `${stats.best_pl >= 0 ? '+' : ''}${stats.best_pl.toFixed(0)}` : '-'}
               </span>
               <span className="exit-stat-divider"> / </span>
               <span className="pl-negative">
-                {stats.worst_pl != null ? `${stats.worst_pl >= 0 ? '+' : ''}${stats.worst_pl.toFixed(0)}` : '—'}
+                {stats.worst_pl != null ? `${stats.worst_pl >= 0 ? '+' : ''}${stats.worst_pl.toFixed(0)}` : '-'}
               </span>
             </div>
             <div className="exit-stat-sub">per-trade range</div>
@@ -128,7 +134,7 @@ const ScoutKpis: React.FC<Props> = ({ scope, setScope, instrumentFilter, setInst
             if (!row) return null;
             return (
               <div key={inst} className="exit-stats-instrument-row">
-                <span className="instrument-badge">{INSTRUMENT_DISPLAY[inst]}</span>
+                <strong>{INSTRUMENT_DISPLAY[inst]}</strong>
                 <span className="trigger-meta">{row.total_trades} trades</span>
                 {row.closed_count > 0 && (
                   <>

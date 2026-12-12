@@ -223,6 +223,7 @@ before `CreatePositionAsync`) in:
 | 2 | .NET | Wire `IAnalystReviewer` and call it between ML and CreatePositionAsync, but log verdict only — do NOT act on it. Run for 1-2 days; compare analyst verdict history vs actual trade outcomes. |
 | 3 | .NET | Flip to actually honor the BLOCK verdict. Monitor closely. |
 | 4 | Python | Replace tool stubs with real DB/news implementations one at a time (fetch_historical_candles first, then forex_factory, GDELT, EIA). |
+| 5 | Python | Wire natgas_central digest (Playwright credentialed scrape). |
 | 6 | Python | Add outcome-backfill job: nightly SQL that joins closed trades → analyst_reviews → writes `trade_outcome` + `pnl_usd`. Makes `recall_similar_past_reviews` useful. |
 
 ## 6. Environment

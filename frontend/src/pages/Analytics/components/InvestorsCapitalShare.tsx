@@ -11,7 +11,7 @@ const InvestorsCapitalShare: React.FC<Props> = ({ shares }) => {
 
   return (
     <div className="analytics-section">
-      <h3 className="analytics-section-title">Investors Capital Share</h3>
+      <h3 className="analytics-section-title">Investors capital share</h3>
       <div className="analytics-table-wrapper">
         <table className="analytics-table">
           <thead>
@@ -27,7 +27,7 @@ const InvestorsCapitalShare: React.FC<Props> = ({ shares }) => {
                 <td className="text-left">
                   <div className="investor-name">{s.name}</div>
                   <div className="investor-subtitle">
-                    {fmt(s.ownershipPct, 1)}% — Invested: ${fmt(s.netInvested, 0)}
+                    {fmt(s.ownershipPct, 1)}% · Invested ${fmt(s.netInvested, 0)}
                   </div>
                 </td>
                 <td className={`text-right nowrap font-bold ${s.profitLoss >= 0 ? 'positive' : 'negative'}`}>

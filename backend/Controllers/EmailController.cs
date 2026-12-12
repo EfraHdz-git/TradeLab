@@ -193,7 +193,7 @@ public class EmailController : ControllerBase
     {
         try
         {
-            var toEmail = to ?? "owner@example.com";
+            var toEmail = to ?? "admin@codetrend.com";
             await _marketCloseService.SendTestWeeklyEmailAsync(toEmail);
 
             return Ok(new

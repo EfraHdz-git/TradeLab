@@ -16,7 +16,7 @@ const ModelPerformanceTable: React.FC<Props> = ({ statsMap, selectedModel, onSel
   if (activeModels.length === 0) {
     return (
       <div className="analytics-section">
-        <h3 className="analytics-section-title">Model Performance</h3>
+        <h3 className="analytics-section-title">Model performance</h3>
         <p className="analytics-empty">No model trades found.</p>
       </div>
     );
@@ -31,18 +31,18 @@ const ModelPerformanceTable: React.FC<Props> = ({ statsMap, selectedModel, onSel
 
   return (
     <div className="analytics-section">
-      <h3 className="analytics-section-title">Model Performance</h3>
+      <h3 className="analytics-section-title">Model performance</h3>
       <div className="analytics-table-wrapper">
         <table className="analytics-table">
           <thead>
             <tr>
               <th className="text-left">Model</th>
-              <th className="text-center hide-mobile">Size</th>
-              <th className="text-center">Record</th>
-              <th className="text-center hide-mobile">Win Rate</th>
-              <th className="text-center hide-mobile">PF</th>
-              <th className="text-right hide-mobile">Gross Wins</th>
-              <th className="text-right hide-mobile">Gross Losses</th>
+              <th className="text-right hide-mobile">Size</th>
+              <th className="text-right">Record</th>
+              <th className="text-right hide-mobile">Win rate</th>
+              <th className="text-right hide-mobile">PF</th>
+              <th className="text-right hide-mobile">Gross wins</th>
+              <th className="text-right hide-mobile">Gross losses</th>
               <th className="text-right">Net P/L</th>
             </tr>
           </thead>
@@ -57,12 +57,12 @@ const ModelPerformanceTable: React.FC<Props> = ({ statsMap, selectedModel, onSel
                   onClick={() => onSelectModel(k)}
                 >
                   <td className="text-left model-name">{MODEL_LABELS[k] || k}</td>
-                  <td className="text-center hide-mobile">{modelSizes[k] || '-'}</td>
-                  <td className="text-center nowrap">{s.wins}W/{s.losses}L</td>
-                  <td className={`text-center hide-mobile ${s.winRate >= 50 ? 'positive' : 'negative'}`}>
+                  <td className="text-right hide-mobile">{modelSizes[k] || '-'}</td>
+                  <td className="text-right nowrap">{s.wins}W/{s.losses}L</td>
+                  <td className={`text-right hide-mobile ${s.winRate >= 50 ? 'positive' : 'negative'}`}>
                     {fmt(s.winRate, 1)}%
                   </td>
-                  <td className={`text-center hide-mobile ${s.profitFactor >= 1 ? 'positive' : 'negative'}`}>
+                  <td className={`text-right hide-mobile ${s.profitFactor >= 1 ? 'positive' : 'negative'}`}>
                     {fmt(s.profitFactor)}
                   </td>
                   <td className="text-right nowrap hide-mobile positive">
@@ -78,13 +78,13 @@ const ModelPerformanceTable: React.FC<Props> = ({ statsMap, selectedModel, onSel
               );
             })}
             <tr className="total-row">
-              <td className="text-left">TOTAL</td>
-              <td className="text-center hide-mobile"></td>
-              <td className="text-center nowrap">{totalWins}W/{totalLosses}L</td>
-              <td className={`text-center hide-mobile ${totalTrades > 0 && (totalWins / totalTrades) * 100 >= 50 ? 'positive' : 'negative'}`}>
+              <td className="text-left">Total</td>
+              <td className="text-right hide-mobile"></td>
+              <td className="text-right nowrap">{totalWins}W/{totalLosses}L</td>
+              <td className={`text-right hide-mobile ${totalTrades > 0 && (totalWins / totalTrades) * 100 >= 50 ? 'positive' : 'negative'}`}>
                 {totalTrades > 0 ? fmt((totalWins / totalTrades) * 100, 1) : '0.0'}%
               </td>
-              <td className="text-center hide-mobile">-</td>
+              <td className="text-right hide-mobile">-</td>
               <td className="text-right nowrap hide-mobile positive">
                 {formatCurrency(totalGrossWins)}
               </td>

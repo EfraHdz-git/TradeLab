@@ -13,7 +13,7 @@ import { getCurrentTradingDay } from '../../utils/marketHours';
 import { parseUTC } from '../../utils/formatters';
 import './LiveMonitor.css';
 
-const MANUAL_ACCOUNT_ID = process.env.REACT_APP_MANUAL_ACCOUNT_ID ?? '';
+const MANUAL_ACCOUNT_ID = '299087495130306062';
 
 function groupPositions(positions: MonitorPosition[]): { singles: MonitorPosition[]; dcaGroups: DcaGroupCard[] } {
   const singles: MonitorPosition[] = [];
@@ -200,10 +200,10 @@ const LiveMonitor: React.FC = () => {
 
       <div className="monitor-tabs">
         <button className={`monitor-tab ${activeTab === 'trades' ? 'tab-active' : ''}`} onClick={() => setActiveTab('trades')}>
-          Today's Trades {todaysTrades.length > 0 && <span className="tab-count">{todaysTrades.length}</span>}
+          Today's trades {todaysTrades.length > 0 && <span className="tab-count">{todaysTrades.length}</span>}
         </button>
         <button className={`monitor-tab ${activeTab === 'blocked' ? 'tab-active' : ''}`} onClick={() => setActiveTab('blocked')}>
-          Blocked {(snapshot?.blockedSignals?.length ?? 0) > 0 && <span className="tab-count tab-count-blocked">{snapshot?.blockedSignals?.length}</span>}
+          Blocked {(snapshot?.blockedSignals?.length ?? 0) > 0 && <span className="tab-count">{snapshot?.blockedSignals?.length}</span>}
         </button>
         <button
           className={`monitor-tab ${activeTab === 'reviews' ? 'tab-active' : ''}`}
@@ -212,7 +212,7 @@ const LiveMonitor: React.FC = () => {
             if (reviews.length === 0) fetchReviews();
           }}
         >
-          Analyst Reviews {reviews.length > 0 && <span className="tab-count tab-count-reviews">{reviews.length}</span>}
+          Analyst reviews {reviews.length > 0 && <span className="tab-count">{reviews.length}</span>}
         </button>
         <button
           className={`monitor-tab ${activeTab === 'agent' ? 'tab-active' : ''}`}
@@ -221,7 +221,7 @@ const LiveMonitor: React.FC = () => {
             if (agentSignals.length === 0) fetchAgentSignals();
           }}
         >
-          Discovery Agent {agentSignals.length > 0 && <span className="tab-count tab-count-agent">{agentSignals.length}</span>}
+          Discovery agent {agentSignals.length > 0 && <span className="tab-count">{agentSignals.length}</span>}
         </button>
       </div>
 

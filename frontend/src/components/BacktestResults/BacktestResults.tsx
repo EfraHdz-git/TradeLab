@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { TradeDetail, BacktestRunResult } from '../../types';
+import '../common/Button.css';
+import '../TradeHistory/TradeHistory.css';
 import './BacktestResults.css';
 
 interface BacktestResultsProps {
@@ -14,7 +16,7 @@ const BacktestResults: React.FC<BacktestResultsProps> = ({ results, trades }) =>
   if (!results) {
     return (
       <div className="backtest-results">
-        <h3>Backtest Results</h3>
+        <h2>Backtest results</h2>
         <div className="no-results">
           No results available. Run a backtest to see results.
         </div>
@@ -119,20 +121,20 @@ const BacktestResults: React.FC<BacktestResultsProps> = ({ results, trades }) =>
   return (
     <div className="backtest-results">
       <div className="results-header">
-        <h3>Backtest Results - ID #{backtestId}</h3>
-        <button onClick={exportToExcel} className="export-button">
+        <h2>Backtest results <span className="history-count">ID #{backtestId}</span></h2>
+        <button onClick={exportToExcel} className="btn btn-secondary export-button">
           Export to Excel
         </button>
       </div>
 
       <div className="metrics-grid">
         <div className="metric-card">
-          <div className="metric-label">Total Trades</div>
+          <div className="metric-label">Total trades</div>
           <div className="metric-value">{totalTrades}</div>
         </div>
 
         <div className="metric-card">
-          <div className="metric-label">Win Rate</div>
+          <div className="metric-label">Win rate</div>
           <div className="metric-value success">
             {winRate.toFixed(2)}%
           </div>
@@ -146,27 +148,28 @@ const BacktestResults: React.FC<BacktestResultsProps> = ({ results, trades }) =>
         </div>
 
         <div className="metric-card">
-          <div className="metric-label">Sharpe Ratio</div>
+          <div className="metric-label">Sharpe ratio</div>
           <div className="metric-value">{sharpeRatio ? sharpeRatio.toFixed(2) : 'N/A'}</div>
         </div>
       </div>
 
       <div className="trades-table">
-        <h4>Trade History ({trades.length} trades)</h4>
+        <h3>Trade history <span className="history-count">({trades.length} trades)</span></h3>
+        <div className="table-wrapper">
         <table>
           <thead>
             <tr>
               <th>#</th>
               <th>Direction</th>
-              <th>Entry Time</th>
-              <th>Entry Price</th>
-              <th>Entry Reason</th>
-              <th>Exit Time</th>
-              <th>Exit Price</th>
-              <th>Exit Reason</th>
+              <th>Entry time</th>
+              <th>Entry price</th>
+              <th>Entry reason</th>
+              <th>Exit time</th>
+              <th>Exit price</th>
+              <th>Exit reason</th>
               <th>P/L</th>
-              <th>Max Profit</th>
-              <th>Max Drawdown</th>
+              <th>Max profit</th>
+              <th>Max drawdown</th>
             </tr>
           </thead>
           <tbody>
@@ -209,6 +212,7 @@ const BacktestResults: React.FC<BacktestResultsProps> = ({ results, trades }) =>
             })}
           </tbody>
         </table>
+        </div>
 
         {totalPages > 1 && (
           <div className="pagination">

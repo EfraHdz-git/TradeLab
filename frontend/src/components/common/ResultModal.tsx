@@ -1,4 +1,6 @@
 import React from 'react';
+import Icon, { IconName } from './Icon';
+import './Button.css';
 import './ResultModal.css';
 
 interface ResultModalProps {
@@ -8,6 +10,12 @@ interface ResultModalProps {
   variant?: 'success' | 'error' | 'warning';
   children: React.ReactNode;
 }
+
+const VARIANT_ICON: Record<'success' | 'error' | 'warning', IconName> = {
+  success: 'status-positive',
+  error: 'status-negative',
+  warning: 'status-warning',
+};
 
 const ResultModal: React.FC<ResultModalProps> = ({
   isOpen,
@@ -20,16 +28,21 @@ const ResultModal: React.FC<ResultModalProps> = ({
 
   return (
     <div className="result-modal-overlay" onClick={onClose}>
-      <div className="result-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="result-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className={`result-modal-header ${variant}`}>
-          <h3>{title}</h3>
-          <button className="close-btn" onClick={onClose}>&times;</button>
+          <h2>
+            <Icon name={VARIANT_ICON[variant]} className={`result-modal-icon ${variant}`} />
+            <span>{title}</span>
+          </h2>
+          <button className="result-modal-close" onClick={onClose} aria-label="Close">
+            <Icon name="close" />
+          </button>
         </div>
         <div className="result-modal-body">
           {children}
         </div>
         <div className="result-modal-footer">
-          <button className={`modal-btn ${variant}`} onClick={onClose}>
+          <button className="btn btn-primary" onClick={onClose}>
             Close
           </button>
         </div>

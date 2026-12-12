@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { authService } from '../../services/authService';
 import { useTheme } from '../../context/ThemeContext';
+import Icon from '../common/Icon';
 import './Navbar.css';
 
-const Navbar: React.FC = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+interface NavbarProps {
+  onToggleSideNav: () => void;
+}
+
+// Top navigation bar: dark in both themes, like the AWS console header.
+const Navbar: React.FC<NavbarProps> = ({ onToggleSideNav }) => {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
-
-  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     authService.logout();
@@ -17,67 +20,32 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="navbar">
-      <div className="navbar-container">
-        <div className="navbar-top">
-          <div className="navbar-brand">
-            <h1>TradeLab</h1>
-            <span className="navbar-subtitle">Strategy Backtesting Platform</span>
-          </div>
-          <div className="navbar-top-actions">
-            <button className="nav-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-              {theme === 'dark' ? '☀️' : '🌙'}
-            </button>
-            <button className="nav-btn logout-btn" onClick={handleLogout}>
-              Logout
-            </button>
-            <button
-              className={`hamburger ${menuOpen ? 'open' : ''}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle navigation"
-            >
-              <span className="hamburger-line" />
-              <span className="hamburger-line" />
-              <span className="hamburger-line" />
-            </button>
-          </div>
-        </div>
-        <nav className={`navbar-nav ${menuOpen ? 'nav-open' : ''}`}>
-          <NavLink to="/" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Load Backtest
-          </NavLink>
-          <NavLink to="/run-backtest" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Run Backtest
-          </NavLink>
-          <NavLink to="/fetch-data" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Fetch Data
-          </NavLink>
-          <NavLink to="/manual-trading" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Manual Trading
-          </NavLink>
-          <NavLink to="/monitor" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Monitor
-          </NavLink>
-          <NavLink to="/historical" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Historical
-          </NavLink>
-          <NavLink to="/advisor" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Advisor
-          </NavLink>
-          <NavLink to="/llm" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            LLM
-          </NavLink>
-          <NavLink to="/analytics" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Analytics
-          </NavLink>
-          <NavLink to="/fund" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Fund
-          </NavLink>
-          <NavLink to="/trading-floor" className={({ isActive }) => `nav-btn ${isActive ? 'active' : ''}`} onClick={closeMenu}>
-            Floor
-          </NavLink>
-        </nav>
-      </div>
+    <header className="topnav">
+      <button className="topnav-icon-btn" onClick={onToggleSideNav} aria-label="Toggle navigation">
+        <Icon name="menu" />
+      </button>
+      <Link to="/monitor" className="topnav-brand">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+          strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <polyline points="1.5 11.5 5.5 7 8.5 9.5 14.5 3.5" />
+          <polyline points="10.5 3.5 14.5 3.5 14.5 7.5" />
+        </svg>
+        <span>TradeLab</span>
+      </Link>
+      <div className="topnav-spacer" />
+      <button
+        className="topnav-icon-btn"
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      >
+        <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+      </button>
+      <span className="topnav-divider" />
+      <button className="topnav-text-btn" onClick={handleLogout}>
+        <Icon name="user" />
+        <span>Sign out</span>
+      </button>
     </header>
   );
 };

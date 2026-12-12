@@ -2,6 +2,7 @@ import React from 'react';
 import { MonitorPosition } from '../../../types/monitor.types';
 import RProgressBar from './RProgressBar';
 import DcaProgressBar from './DcaProgressBar';
+import StatusText, { toLabel } from './StatusText';
 
 interface PositionCardProps {
   position: MonitorPosition;
@@ -14,11 +15,11 @@ const PositionCard: React.FC<PositionCardProps> = ({ position }) => {
   const isDca = position.dcaStatus != null;
   const isDcaBuilding = isDca && position.dcaStatus === 'BUILDING';
 
-  const tierLabel = position.tier === 0 ? 'No Tier' : position.tier === 1 ? 'Tier 1' : `Tier ${position.tier}`;
-  const tierClass = position.tier === 0 ? 'tier-none' : position.tier === 1 ? 'tier-1' : 'tier-2';
+  const tierLabel = position.tier === 0 ? 'No tier' : position.tier === 1 ? 'Tier 1' : `Tier ${position.tier}`;
+  const tierStatus = position.tier === 0 ? 'stopped' : position.tier === 1 ? 'warning' : 'success';
 
   return (
-    <div className={`position-card ${isProfit ? 'card-profit' : 'card-loss'}`}>
+    <div className="position-card">
       <div className="card-header">
         <div className="card-model">
           {position.model}
@@ -30,12 +31,12 @@ const PositionCard: React.FC<PositionCardProps> = ({ position }) => {
         </div>
         <div className="card-header-right">
           {isDca && (
-            <span className={`dca-status-badge ${isDcaBuilding ? 'dca-building' : 'dca-active'}`}>
-              {position.dcaStatus}
-            </span>
+            <StatusText type={isDcaBuilding ? 'warning' : 'success'}>
+              {toLabel(position.dcaStatus ?? '')}
+            </StatusText>
           )}
           <span className={`direction-badge ${isBuy ? 'dir-buy' : 'dir-sell'}`}>
-            {position.direction}
+            {toLabel(position.direction)}
           </span>
         </div>
       </div>
@@ -72,12 +73,12 @@ const PositionCard: React.FC<PositionCardProps> = ({ position }) => {
 
       <div className="card-details">
         <div className="detail-row">
-          <span className={`tier-badge ${tierClass}`}>{tierLabel}</span>
+          <StatusText type={tierStatus}>{tierLabel}</StatusText>
           <span className="detail-value">R = ${position.rValue.toFixed(0)}</span>
         </div>
         {isDcaBuilding && position.dcaStopProximityR != null && (
           <div className="detail-row">
-            <span className="detail-label">To Stop</span>
+            <span className="detail-label">To stop</span>
             <span className="detail-value dca-stop-proximity">{position.dcaStopProximityR.toFixed(2)}R</span>
           </div>
         )}

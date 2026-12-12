@@ -33,5 +33,5 @@ export const MODEL_LABELS: Record<string, string> = {
   'MANUAL': 'MANUAL',
 };
 
-export const MANUAL_ACCOUNT_ID = process.env.REACT_APP_MANUAL_ACCOUNT_ID ?? '';
-export const UNIFIED_ACCOUNT_ID = process.env.REACT_APP_UNIFIED_ACCOUNT_ID ?? '';
+export const MANUAL_ACCOUNT_ID = '299087495130306062';
+export const UNIFIED_ACCOUNT_ID = '299082010457069070';

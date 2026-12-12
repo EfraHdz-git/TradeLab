@@ -3,6 +3,7 @@ import { lookupsApi, backtestApi } from '../../services/api';
 import { Strategy, Instrument, Resolution, Backtest } from '../../types';
 import Dropdown from '../common/Dropdown';
 import Button from '../common/Button';
+import Icon from '../common/Icon';
 import './StrategySelector.css';
 
 interface StrategySelectorProps {
@@ -146,33 +147,33 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
 
   return (
     <div className="strategy-selector">
-      <h2>Strategy Configuration</h2>
+      <h2>Strategy configuration</h2>
 
       <div className="selector-tabs-header">
         <button
           className={`selector-tab-button ${activeTab === 'run' ? 'active' : ''}`}
           onClick={() => setActiveTab('run')}
         >
-          Run Backtest
+          Run backtest
         </button>
         <button
           className={`selector-tab-button ${activeTab === 'load' ? 'active' : ''}`}
           onClick={() => setActiveTab('load')}
         >
-          Load Backtest
+          Load backtest
         </button>
         <button
           className={`selector-tab-button ${activeTab === 'fetch' ? 'active' : ''}`}
           onClick={() => setActiveTab('fetch')}
         >
-          Fetch Data
+          Fetch data
         </button>
       </div>
 
       <div className="selector-tab-content">
         {activeTab === 'fetch' && (
           <div className="config-section">
-            <h3>Fetch Historical Data</h3>
+            <h3>Fetch historical data</h3>
         <div className="form-grid">
           <Dropdown
             label="Instrument"
@@ -182,7 +183,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
               value: i.epic,
               label: `${i.name} (${i.epic})`
             }))}
-            placeholder="Select Instrument"
+            placeholder="Select instrument"
           />
 
           <Dropdown
@@ -193,11 +194,11 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
               value: r.value,
               label: r.label
             }))}
-            placeholder="Select Resolution"
+            placeholder="Select resolution"
           />
 
           <div className="date-input-container">
-            <label>From Date</label>
+            <label>From date</label>
             <input
               type="date"
               value={fetchFromDate}
@@ -207,7 +208,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
           </div>
 
           <div className="date-input-container">
-            <label>To Date</label>
+            <label>To date</label>
             <input
               type="date"
               value={fetchToDate}
@@ -224,12 +225,13 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
           disabled={fetchLoading || !fetchInstrument || !fetchResolution}
           variant="secondary"
         >
-          Fetch Data
+          Fetch data
         </Button>
 
         {fetchMessage && (
           <div className={`fetch-message ${fetchMessage.startsWith('Success') ? 'success' : 'error'}`}>
-            {fetchMessage}
+            <Icon name={fetchMessage.startsWith('Success') ? 'status-positive' : 'status-negative'} />
+            <span>{fetchMessage}</span>
           </div>
         )}
           </div>
@@ -237,7 +239,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
 
         {activeTab === 'run' && (
           <div className="config-section">
-            <h3>Run New Backtest</h3>
+            <h3>Run new backtest</h3>
         <div className="form-grid">
           <Dropdown
             label="Strategy"
@@ -247,7 +249,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
               value: s.strategy_id,
               label: s.strategy_name
             }))}
-            placeholder="Select Strategy"
+            placeholder="Select strategy"
           />
 
           <Dropdown
@@ -258,7 +260,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
               value: i.epic,
               label: `${i.name} (${i.epic})`
             }))}
-            placeholder="Select Instrument"
+            placeholder="Select instrument"
           />
 
           <Dropdown
@@ -269,11 +271,11 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
               value: r.value,
               label: r.label
             }))}
-            placeholder="Select Resolution"
+            placeholder="Select resolution"
           />
 
           <div className="date-input-container">
-            <label>From Date</label>
+            <label>From date</label>
             <input
               type="date"
               value={fromDate}
@@ -283,7 +285,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
           </div>
 
           <div className="date-input-container">
-            <label>To Date</label>
+            <label>To date</label>
             <input
               type="date"
               value={toDate}
@@ -299,20 +301,20 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
           loading={loading}
           disabled={loading || !selectedStrategy || !selectedInstrument || !selectedResolution}
         >
-          Run Backtest
+          Run backtest
         </Button>
           </div>
         )}
 
         {activeTab === 'load' && (
           <div className="config-section">
-            <h3>Load Existing Backtest</h3>
+            <h3>Load existing backtest</h3>
         <Dropdown
-          label="Select Backtest"
+          label="Backtest"
           value={selectedBacktest}
           onChange={setSelectedBacktest}
           options={backtestOptions}
-          placeholder="Select Existing Backtest"
+          placeholder="Select existing backtest"
         />
         <Button
           onClick={handleSelectBacktest}
@@ -320,7 +322,7 @@ const StrategySelector: React.FC<StrategySelectorProps> = ({
           loading={loading}
           disabled={loading || !selectedBacktest}
         >
-          Load Backtest
+          Load backtest
         </Button>
           </div>
         )}

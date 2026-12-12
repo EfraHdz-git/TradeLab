@@ -26,9 +26,9 @@ const STEPS = [
     tags: ['Python', 'XGBoost', 'Out-of-sample eval'],
   },
   {
-    title: 'Claude analyst (optional gate)',
-    text: 'A Claude Agent SDK agent (Claude on Amazon Bedrock) with 21 read-only tools served through an in-process MCP server: market structure, volume profile, news (Finnhub, GDELT), economic calendar, EIA and COT reports, plus RAG over its own past reviews. Hard rules run first; it returns ALLOW or BLOCK with reasoning and fails open.',
-    tags: ['Claude Agent SDK', 'MCP', 'Amazon Bedrock'],
+    title: 'Claude analyst',
+    text: 'Claude Haiku 4.5, a foundation model on Amazon Bedrock, with 21 read-only tools served through an in-process MCP server: market structure, volume profile, news (Finnhub, GDELT), economic calendar, EIA and COT reports, plus RAG over its own past reviews. Hard rules run first; it returns ALLOW or BLOCK with reasoning, and no trade is placed without a review.',
+    tags: ['Amazon Bedrock', 'Claude Haiku 4.5', 'MCP'],
   },
   {
     title: 'Execution and risk',
@@ -58,8 +58,8 @@ const LoginPipeline: React.FC = () => (
     <dl className="login-pipeline-stats">
       {STATS.map((s) => (
         <div key={s.label}>
-          <dt>{s.value}</dt>
-          <dd>{s.label}</dd>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
         </div>
       ))}
     </dl>
@@ -70,9 +70,7 @@ const LoginPipeline: React.FC = () => (
           <div>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
-            <div className="login-pipeline-tags">
-              {step.tags.map((t) => <span key={t}>{t}</span>)}
-            </div>
+            <p className="login-pipeline-tags">{step.tags.join(' · ')}</p>
           </div>
         </li>
       ))}

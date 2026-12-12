@@ -1,6 +1,7 @@
 import React from 'react';
 import { MODEL_DISPLAY_NAMES } from '../../../config/analytics';
 import { formatTimeUTC6, formatDateTimeUTC6 } from '../../../utils/formatters';
+import StatusText, { Direction } from './StatusText';
 
 interface TodayTrade {
   trade_id: number;
@@ -20,7 +21,7 @@ interface TodayTrade {
 interface Props {
   trades: TodayTrade[];
   showDate?: boolean;  // Historical page shows MM/DD HH:MM; live monitor only HH:MM
-  title?: string;      // Override the default "Today's Closed Trades" header
+  title?: string;      // Override the default "Today's closed trades" header
 }
 
 const INSTRUMENT_MODEL_MAP: Record<string, string> = {
@@ -64,21 +65,21 @@ const resolveModel = (trade: TodayTrade): string => {
 const simplifyReason = (reason: string): string => {
   if (!reason) return '-';
   const r = reason.toUpperCase();
-  if (r.includes('EMERGENCY') || r.includes('STOP-LOSS') || r.includes('STOP_LOSS')) return 'Emergency Stop';
-  if (r.includes('TIER_2') || r.includes('TIER 2')) return 'Tier 2 Stop';
-  if (r.includes('TIER_1') || r.includes('TIER 1')) return 'Tier 1 Stop';
-  if (r.includes('TAKE_PROFIT') || r.includes('TAKE PROFIT')) return 'Take Profit';
-  if (r.includes('TRAILING') || r.includes('TRAIL')) return 'Trailing Stop';
+  if (r.includes('EMERGENCY') || r.includes('STOP-LOSS') || r.includes('STOP_LOSS')) return 'Emergency stop';
+  if (r.includes('TIER_2') || r.includes('TIER 2')) return 'Tier 2 stop';
+  if (r.includes('TIER_1') || r.includes('TIER 1')) return 'Tier 1 stop';
+  if (r.includes('TAKE_PROFIT') || r.includes('TAKE PROFIT')) return 'Take profit';
+  if (r.includes('TRAILING') || r.includes('TRAIL')) return 'Trailing stop';
   if (r.includes('REVERSAL')) return 'Reversal';
   if (r.includes('TIMEOUT') || r.includes('TIME_LIMIT')) return 'Timeout';
-  if (r.includes('MANUAL')) return 'Manual Close';
-  if (r.includes('DCA') && r.includes('HARD')) return 'DCA Hard Stop';
-  if (r.includes('ORPHAN')) return 'Orphan Close';
+  if (r.includes('MANUAL')) return 'Manual close';
+  if (r.includes('DCA') && r.includes('HARD')) return 'DCA hard stop';
+  if (r.includes('ORPHAN')) return 'Orphan close';
   return reason.split(':')[0].replace(/_/g, ' ').trim().substring(0, 20);
 };
 
 const TodaysTrades: React.FC<Props> = ({ trades, showDate = false, title }) => {
-  const heading = title ?? "Today's Closed Trades";
+  const heading = title ?? "Today's closed trades";
   if (trades.length === 0) {
     return (
       <div className="todays-trades-section">
@@ -99,9 +100,9 @@ const TodaysTrades: React.FC<Props> = ({ trades, showDate = false, title }) => {
       <div className="todays-trades-header">
         <h3 className="todays-trades-title">{heading}</h3>
         <div className="todays-trades-summary-row">
-          <span className="todays-stat-pill">{trades.length} trades</span>
-          <span className="todays-stat-pill todays-wins">{wins}W</span>
-          <span className="todays-stat-pill todays-losses">{losses}L</span>
+          <span className="todays-stats">
+            {trades.length} trades · <span className="pl-positive">{wins} won</span> · <span className="pl-negative">{losses} lost</span>
+          </span>
           <span className={`todays-total-pl ${totalPL >= 0 ? 'pl-positive' : 'pl-negative'}`}>
             {totalPL >= 0 ? '+' : ''}${totalPL.toFixed(2)} MXN
           </span>
@@ -111,14 +112,14 @@ const TodaysTrades: React.FC<Props> = ({ trades, showDate = false, title }) => {
         <table className="todays-trades-table">
           <thead>
             <tr>
-              <th></th>
+              <th aria-label="Result"></th>
               <th>Time</th>
               <th>Model</th>
               <th>Dir</th>
-              <th className="hide-mobile">Entry</th>
-              <th className="hide-mobile">Exit</th>
-              <th className="hide-mobile">Size</th>
-              <th>P/L</th>
+              <th className="hide-mobile num">Entry</th>
+              <th className="hide-mobile num">Exit</th>
+              <th className="hide-mobile num">Size</th>
+              <th className="num">P/L</th>
               <th>Reason</th>
             </tr>
           </thead>
@@ -128,21 +129,15 @@ const TodaysTrades: React.FC<Props> = ({ trades, showDate = false, title }) => {
               return (
                 <tr key={t.trade_id} className={isWin ? 'row-win' : 'row-loss'}>
                   <td className="td-result-icon">
-                    <span className={isWin ? 'result-badge result-win' : 'result-badge result-lose'}>
-                      {isWin ? 'W' : 'L'}
-                    </span>
+                    <StatusText type={isWin ? 'success' : 'error'} title={isWin ? 'Win' : 'Loss'}>{null}</StatusText>
                   </td>
                   <td className="td-mono">{showDate ? formatDateTimeUTC6(t.exit_time) : formatTimeUTC6(t.exit_time)}</td>
                   <td className="td-model">{resolveModel(t)}</td>
-                  <td>
-                    <span className={`dir-tag ${t.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                      {t.direction}
-                    </span>
-                  </td>
-                  <td className="td-mono hide-mobile">{t.entry_price}</td>
-                  <td className="td-mono hide-mobile">{t.exit_price}</td>
-                  <td className="td-mono hide-mobile">{t.size}</td>
-                  <td className={`td-mono td-pl ${isWin ? 'pl-positive' : 'pl-negative'}`}>
+                  <td><Direction value={t.direction} /></td>
+                  <td className="td-mono hide-mobile num">{t.entry_price}</td>
+                  <td className="td-mono hide-mobile num">{t.exit_price}</td>
+                  <td className="td-mono hide-mobile num">{t.size}</td>
+                  <td className={`td-mono td-pl num ${isWin ? 'pl-positive' : 'pl-negative'}`}>
                     {isWin ? '+' : ''}${t.profit_loss?.toFixed(2)}
                   </td>
                   <td className="td-reason">{simplifyReason(t.exit_reason)}</td>

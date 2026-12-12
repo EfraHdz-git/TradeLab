@@ -10,6 +10,7 @@ import {
   createSeriesMarkers,
 } from 'lightweight-charts';
 import { scoutApi, StructureBar, StructurePayload, StructureZone } from '../../services/api';
+import Icon, { IconName } from '../../components/common/Icon';
 
 type Resolution = 'HOUR_4' | 'DAY' | 'WEEK';
 
@@ -19,13 +20,37 @@ const RESOLUTION_LABELS: Record<Resolution, string> = {
   WEEK: '1W',
 };
 
-const TREND_BADGE_COLOR: Record<string, string> = {
-  UPTREND_INTACT: '#2ed573',
-  UPTREND_QUESTIONED: '#f1c40f',
-  DOWNTREND_INTACT: '#ff4757',
-  DOWNTREND_QUESTIONED: '#f1c40f',
-  RANGE: '#95a5a6',
-  UNCLEAR: '#95a5a6',
+// Trend state shown as a status indicator (icon + colored text), not a badge.
+const TREND_STATUS: Record<string, { cls: string; icon: IconName }> = {
+  UPTREND_INTACT: { cls: 'success', icon: 'status-positive' },
+  UPTREND_QUESTIONED: { cls: 'warning', icon: 'status-warning' },
+  DOWNTREND_INTACT: { cls: 'error', icon: 'status-negative' },
+  DOWNTREND_QUESTIONED: { cls: 'warning', icon: 'status-warning' },
+  RANGE: { cls: 'stopped', icon: 'status-pending' },
+  UNCLEAR: { cls: 'stopped', icon: 'status-pending' },
+};
+const sentenceCase = (s: string) => {
+  const t = s.replace(/_/g, ' ').toLowerCase();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+// Chart chrome follows the theme tokens; series colors below are a deliberate data palette.
+const cssVar = (name: string, fallback: string): string =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+const chartThemeOptions = () => {
+  const grid = cssVar('--border-secondary', '#ebebf0');
+  const border = cssVar('--border-primary', '#c6c6cd');
+  return {
+    layout: {
+      background: { color: cssVar('--bg-surface', '#ffffff') },
+      textColor: cssVar('--text-secondary', '#656871'),
+      fontFamily: cssVar('--font-sans', 'sans-serif'),
+    },
+    grid: { vertLines: { color: grid }, horzLines: { color: grid } },
+    rightPriceScale: { borderColor: border },
+    timeScale: { borderColor: border },
+  };
 };
 
 const ZONE_COLOR: Record<'DEMAND' | 'SUPPLY' | 'FLIP', string> = {
@@ -37,10 +62,12 @@ const ZONE_COLOR: Record<'DEMAND' | 'SUPPLY' | 'FLIP', string> = {
 type EmaPeriod = 8 | 20 | 50;
 const EMA_PERIODS: EmaPeriod[] = [8, 20, 50];
 const EMA_COLOR: Record<EmaPeriod, string> = {
-  8: '#ffffff',
-  20: '#ffeb3b',
+  8: '#0f141a', // replaced at runtime by --text-primary so it reads in both themes
+  20: '#e0a100',
   50: '#ff4757',
 };
+const emaColor = (p: EmaPeriod): string =>
+  p === 8 ? cssVar('--text-primary', EMA_COLOR[8]) : EMA_COLOR[p];
 
 function computeEma(bars: StructureBar[], period: number): { time: number; value: number }[] {
   if (bars.length === 0) return [];
@@ -68,7 +95,7 @@ const StructureChart: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Visibility toggles — default to a minimal view (EMAs + next retest only)
+  // Visibility toggles: default to a minimal view (EMAs + next retest only)
   const [showHH, setShowHH] = useState(false);
   const [showHL, setShowHL] = useState(false);
   const [showLH, setShowLH] = useState(false);
@@ -101,17 +128,20 @@ const StructureChart: React.FC = () => {
   useEffect(() => {
     if (!containerRef.current || !payload || payload.bars.length === 0) return;
 
+    const theme = chartThemeOptions();
     const chart = createChart(containerRef.current, {
       autoSize: true,
-      layout: { background: { color: '#0e0f12' }, textColor: '#bbb' },
-      grid: {
-        vertLines: { color: 'rgba(255, 255, 255, 0.04)' },
-        horzLines: { color: 'rgba(255, 255, 255, 0.04)' },
-      },
-      rightPriceScale: { borderColor: 'rgba(255, 255, 255, 0.1)' },
-      timeScale: { borderColor: 'rgba(255, 255, 255, 0.1)', timeVisible: true },
+      ...theme,
+      timeScale: { ...theme.timeScale, timeVisible: true },
     });
     chartRef.current = chart;
+
+    // Re-theme when the user toggles light/dark
+    const observer = new MutationObserver(() => {
+      chart.applyOptions(chartThemeOptions());
+      emaSeriesRef.current[8]?.applyOptions({ color: emaColor(8) });
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const candleSeries = chart.addSeries(CandlestickSeries, {
       upColor: '#26a69a',
@@ -129,6 +159,7 @@ const StructureChart: React.FC = () => {
     chart.timeScale().fitContent();
 
     return () => {
+      observer.disconnect();
       chart.remove();
       chartRef.current = null;
       candleSeriesRef.current = null;
@@ -233,7 +264,7 @@ const StructureChart: React.FC = () => {
 
       if (wantVisible && !existing) {
         const series = chart.addSeries(LineSeries, {
-          color: EMA_COLOR[period],
+          color: emaColor(period),
           lineWidth: 2,
           priceLineVisible: false,
           lastValueVisible: false,
@@ -266,49 +297,54 @@ const StructureChart: React.FC = () => {
     >
       <span className={`structure-tag ${tagClass}`}>{tagLabel}</span>
       <span className="legend-toggle-text">{children}</span>
-      <span className="legend-toggle-state">{on ? '✓' : '○'}</span>
+      <span className="legend-toggle-state" aria-hidden="true">{on && <Icon name="check" size={12} />}</span>
     </button>
   );
 
   return (
     <div className="structure-tab">
       <div className="structure-controls">
-        <span className="advisor-label">Timeframe:</span>
-        {(Object.keys(RESOLUTION_LABELS) as Resolution[]).map(r => (
-          <button
-            key={r}
-            type="button"
-            className={`structure-tf-btn ${resolution === r ? 'active' : ''}`}
-            onClick={() => setResolution(r)}
-            disabled={loading}
-          >
-            {RESOLUTION_LABELS[r]}
-          </button>
-        ))}
+        <div className="structure-tf-group">
+          <span className="advisor-label">Timeframe</span>
+          {(Object.keys(RESOLUTION_LABELS) as Resolution[]).map(r => (
+            <button
+              key={r}
+              type="button"
+              className={`structure-tf-btn ${resolution === r ? 'active' : ''}`}
+              onClick={() => setResolution(r)}
+              disabled={loading}
+              aria-pressed={resolution === r}
+            >
+              {RESOLUTION_LABELS[r]}
+            </button>
+          ))}
+        </div>
         {payload && (
-          <span
-            className="structure-trend-badge"
-            style={{
-              background: `${TREND_BADGE_COLOR[payload.trend_state] || '#95a5a6'}22`,
-              color: TREND_BADGE_COLOR[payload.trend_state] || '#95a5a6',
-              borderColor: TREND_BADGE_COLOR[payload.trend_state] || '#95a5a6',
-            }}
-          >
-            {payload.trend_state.replace(/_/g, ' ')}
-          </span>
-        )}
-        {payload && (
-          <span className="structure-price-chip">
-            Current: <strong>${payload.current_price.toFixed(4)}</strong>
+          <span className="structure-price">
+            Current <strong>${payload.current_price.toFixed(4)}</strong>
             {payload.atr_14 != null && (
-              <span style={{ opacity: 0.6, marginLeft: 8 }}>ATR(14) {payload.atr_14.toFixed(4)}</span>
+              <> · ATR(14) <strong>{payload.atr_14.toFixed(4)}</strong></>
             )}
           </span>
         )}
+        {payload && (() => {
+          const st = TREND_STATUS[payload.trend_state] || { cls: 'stopped', icon: 'status-pending' as IconName };
+          return (
+            <span className={`structure-trend status-indicator ${st.cls}`}>
+              <Icon name={st.icon} />
+              {sentenceCase(payload.trend_state)}
+            </span>
+          );
+        })()}
       </div>
 
       {loading && <p className="advisor-hint">Loading structure…</p>}
-      {error && <div className="advisor-error"><strong>Error:</strong> {error}</div>}
+      {error && (
+        <div className="advisor-error">
+          <Icon name="status-negative" />
+          <span><strong>Error:</strong> {error}</span>
+        </div>
+      )}
 
       <div className="structure-main">
         <div ref={containerRef} className="structure-chart-container" />
@@ -316,47 +352,47 @@ const StructureChart: React.FC = () => {
         {payload && (
           <section className="structure-panel structure-legend structure-legend-sidebar">
             <h3 className="structure-panel-title">Legend &amp; layers</h3>
-            <p className="advisor-hint" style={{ marginBottom: 8 }}>
+            <p className="advisor-hint" style={{ margin: '0 0 8px' }}>
               Click any row to show or hide that layer on the chart.
             </p>
 
             <div className="legend-group-label">Swings</div>
             <ToggleRow on={showHH} onToggle={() => setShowHH(v => !v)} tagClass="HH" tagLabel="HH">
-              Higher high — uptrend continues
+              Higher high: uptrend continues
             </ToggleRow>
             <ToggleRow on={showHL} onToggle={() => setShowHL(v => !v)} tagClass="HL" tagLabel="HL">
-              Higher low — uptrend pullback held above prior low
+              Higher low: uptrend pullback held above prior low
             </ToggleRow>
             <ToggleRow on={showLH} onToggle={() => setShowLH(v => !v)} tagClass="LH" tagLabel="LH">
-              Lower high — bearish signal inside uptrend context
+              Lower high: bearish signal inside uptrend context
             </ToggleRow>
             <ToggleRow on={showLL} onToggle={() => setShowLL(v => !v)} tagClass="LL" tagLabel="LL">
-              Lower low — downtrend continues
+              Lower low: downtrend continues
             </ToggleRow>
 
             <div className="legend-group-label">Zones</div>
-            <ToggleRow on={showDemand} onToggle={() => setShowDemand(v => !v)} tagClass="DEMAND" tagLabel="DEMAND">
+            <ToggleRow on={showDemand} onToggle={() => setShowDemand(v => !v)} tagClass="DEMAND" tagLabel="Demand">
               Buyers repeatedly stepped in (green lines)
             </ToggleRow>
-            <ToggleRow on={showSupply} onToggle={() => setShowSupply(v => !v)} tagClass="SUPPLY" tagLabel="SUPPLY">
+            <ToggleRow on={showSupply} onToggle={() => setShowSupply(v => !v)} tagClass="SUPPLY" tagLabel="Supply">
               Sellers repeatedly rejected (red lines)
             </ToggleRow>
-            <ToggleRow on={showFlip} onToggle={() => setShowFlip(v => !v)} tagClass="FLIP" tagLabel="FLIP">
-              Role-swap zone — acted as both support and resistance
+            <ToggleRow on={showFlip} onToggle={() => setShowFlip(v => !v)} tagClass="FLIP" tagLabel="Flip">
+              Role-swap zone: acted as both support and resistance
             </ToggleRow>
-            <ToggleRow on={showRetest} onToggle={() => setShowRetest(v => !v)} tagClass="RETEST" tagLabel="RETEST">
+            <ToggleRow on={showRetest} onToggle={() => setShowRetest(v => !v)} tagClass="RETEST" tagLabel="Retest">
               Next expected retest (dashed blue)
             </ToggleRow>
 
             <div className="legend-group-label">Moving averages</div>
             <ToggleRow on={showEma8} onToggle={() => setShowEma8(v => !v)} tagClass="EMA8" tagLabel="EMA 8">
-              Fast EMA — short-term momentum
+              Fast EMA: short-term momentum
             </ToggleRow>
             <ToggleRow on={showEma20} onToggle={() => setShowEma20(v => !v)} tagClass="EMA20" tagLabel="EMA 20">
-              Mid EMA — trend pullback reference
+              Mid EMA: trend pullback reference
             </ToggleRow>
             <ToggleRow on={showEma50} onToggle={() => setShowEma50(v => !v)} tagClass="EMA50" tagLabel="EMA 50">
-              Slow EMA — broader trend backbone
+              Slow EMA: broader trend backbone
             </ToggleRow>
           </section>
         )}
@@ -377,7 +413,7 @@ const StructureChart: React.FC = () => {
                     <span className={`structure-tag ${s.label}`}>{s.label}</span>
                     <strong>${s.price.toFixed(4)}</strong>
                     <span className="structure-meta">
-                      ({s.bar_index_from_latest} bars ago{cmp ? ` — ${cmp}` : ''})
+                      ({s.bar_index_from_latest} bars ago{cmp ? `, ${cmp}` : ''})
                     </span>
                   </li>
                 );
@@ -398,7 +434,7 @@ const StructureChart: React.FC = () => {
                     <span className={`structure-tag ${s.label}`}>{s.label}</span>
                     <strong>${s.price.toFixed(4)}</strong>
                     <span className="structure-meta">
-                      ({s.bar_index_from_latest} bars ago{cmp ? ` — ${cmp}` : ''})
+                      ({s.bar_index_from_latest} bars ago{cmp ? `, ${cmp}` : ''})
                     </span>
                   </li>
                 );
@@ -407,14 +443,14 @@ const StructureChart: React.FC = () => {
           </section>
 
           <section className="structure-panel">
-            <h3 className="structure-panel-title">DEMAND zones nearby</h3>
+            <h3 className="structure-panel-title">Demand zones nearby</h3>
             <ul className="structure-list">
               {payload.zones
                 .filter((z: StructureZone) => z.zone_type === 'DEMAND')
                 .slice(0, 4)
                 .map((z, i) => (
                   <li key={`d_${i}`}>
-                    <span className="structure-tag DEMAND">DEMAND</span>
+                    <span className="structure-tag DEMAND">Demand</span>
                     <strong>${z.zone_low.toFixed(4)} – ${z.zone_high.toFixed(4)}</strong>
                     <span className="structure-meta">
                       ({z.touches} touches, last {z.newest_touch_age_bars} bars ago)
@@ -428,14 +464,14 @@ const StructureChart: React.FC = () => {
           </section>
 
           <section className="structure-panel">
-            <h3 className="structure-panel-title">SUPPLY zones nearby</h3>
+            <h3 className="structure-panel-title">Supply zones nearby</h3>
             <ul className="structure-list">
               {payload.zones
                 .filter((z: StructureZone) => z.zone_type === 'SUPPLY')
                 .slice(0, 4)
                 .map((z, i) => (
                   <li key={`s_${i}`}>
-                    <span className="structure-tag SUPPLY">SUPPLY</span>
+                    <span className="structure-tag SUPPLY">Supply</span>
                     <strong>${z.zone_low.toFixed(4)} – ${z.zone_high.toFixed(4)}</strong>
                     <span className="structure-meta">
                       ({z.touches} touches, last {z.newest_touch_age_bars} bars ago)
@@ -453,7 +489,7 @@ const StructureChart: React.FC = () => {
               <h3 className="structure-panel-title">Next expected retest (dashed blue on chart)</h3>
               <p className="advisor-hint" style={{ margin: 0 }}>
                 <strong>${payload.next_retest_zone.zone_low.toFixed(4)} – ${payload.next_retest_zone.zone_high.toFixed(4)}</strong>
-                {' — '}
+                {': '}
                 {payload.next_retest_zone.interpretation}
               </p>
             </section>

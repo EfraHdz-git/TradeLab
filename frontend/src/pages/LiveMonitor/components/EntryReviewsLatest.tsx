@@ -5,6 +5,8 @@ import {
   ScoutInstrument, INSTRUMENTS, INSTRUMENT_DISPLAY,
 } from '../../../services/api';
 import { formatDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import { Direction, Chevron, toLabel } from './StatusText';
 
 const actionClass = (a: string): string => {
   switch (a) {
@@ -50,7 +52,7 @@ const EntryReviewsLatest: React.FC = () => {
           <span className="agent-stat-total">Latest entry review per instrument</span>
         </span>
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          <Icon name="refresh" />{loading ? 'Refreshing' : 'Refresh'}
         </button>
       </div>
 
@@ -64,12 +66,12 @@ const EntryReviewsLatest: React.FC = () => {
               <div key={inst} className="trigger-card">
                 <div className="trigger-card-header" style={{ cursor: 'default' }}>
                   <div className="trigger-card-title-row">
-                    <span className="instrument-badge">{INSTRUMENT_DISPLAY[inst]}</span>
+                    <span className="trigger-instrument">{INSTRUMENT_DISPLAY[inst]}</span>
                     <strong className="trigger-name">No entry review yet</strong>
                   </div>
                   <div className="trigger-card-meta-row">
                     <span className="trigger-meta trigger-meta-dim">
-                      Strategist hasn't fired in ENTRY mode for {inst} yet — waiting on next 15-min tick.
+                      Strategist hasn't fired in entry mode for {inst} yet. Waiting on the next 15-min tick.
                     </span>
                   </div>
                 </div>
@@ -86,15 +88,11 @@ const EntryReviewsLatest: React.FC = () => {
                 role="button"
               >
                 <div className="trigger-card-title-row">
-                  <span className="instrument-badge">{INSTRUMENT_DISPLAY[inst]}</span>
+                  <span className="trigger-instrument">{INSTRUMENT_DISPLAY[inst]}</span>
                   <span className={`exit-decision-chip ${actionClass(r.action)}`}>
-                    {r.action}
+                    {toLabel(r.action)}
                   </span>
-                  {r.direction && (
-                    <span className={`dir-tag ${r.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                      {r.direction}
-                    </span>
-                  )}
+                  {r.direction && <Direction value={r.direction} />}
                   <strong className="trigger-name">
                     {r.setup_type ?? 'No setup'}
                   </strong>
@@ -115,7 +113,7 @@ const EntryReviewsLatest: React.FC = () => {
                   <span className="trigger-meta trigger-meta-dim">
                     {formatDateTimeUTC6(r.ran_at)}
                   </span>
-                  <span className="trigger-card-chevron">{expanded ? '▾' : '▸'}</span>
+                  <span className="trigger-card-chevron"><Chevron expanded={expanded} /></span>
                 </div>
               </div>
 
@@ -123,7 +121,7 @@ const EntryReviewsLatest: React.FC = () => {
                 <div className="trigger-card-body">
                   {r.plain_english_summary && (
                     <div className="trigger-section">
-                      <div className="trigger-section-title">Plain English</div>
+                      <div className="trigger-section-title">Plain English summary</div>
                       <div className="advisor-markdown">
                         <ReactMarkdown>{r.plain_english_summary}</ReactMarkdown>
                       </div>

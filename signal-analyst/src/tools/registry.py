@@ -5,6 +5,9 @@ Two consumers:
   - NatGasAgent discovery (src/agents/natgas_trader.py) — uses ALL_TOOLS PLUS
     5 pattern-detection/action tools (19 total).
 
+natgas_central_daily_digest is imported but NOT registered — Playwright stall
+under the agent's concurrent event loop drags the whole session past its wall
+timeout. See memory/project_natgas_playwright_stall.md for the investigation.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from .forex_factory_calendar import forex_factory_calendar
 from .finnhub_news_search import finnhub_news_search
 from .eia_next_release import eia_next_release
 from .eia_latest_report import eia_latest_report
+from .natgas_central_daily_digest import natgas_central_daily_digest  # noqa: F401
 from .get_event_playbook import get_event_playbook
 from .get_daily_fundamentals import get_daily_fundamentals
 from .get_weather_demand_forecast import get_weather_demand_forecast

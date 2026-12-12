@@ -2,312 +2,141 @@
   max-width: 100%;
 }
 
-.page-header {
-  margin-bottom: 2rem;
+.run-backtest-page .page-header {
+  margin-bottom: 20px;
 }
 
-.page-header h2 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.75rem;
+.run-backtest-page .page-header h1 {
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.run-backtest-page .page-description {
+  color: var(--text-secondary);
+}
+
+/* Container */
+.backtest-config-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.backtest-config-card .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 20px;
+  margin-bottom: 8px;
+}
+
+.backtest-config-card .date-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.backtest-config-card .date-input-container label {
   font-weight: 700;
   color: var(--text-primary);
 }
 
-.page-description {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.9375rem;
-}
-
-.backtest-config-card {
-  background: var(--bg-surface);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
-  margin-bottom: 2rem;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.date-input-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.date-input-container label {
-  font-weight: 500;
+.backtest-config-card .date-input {
+  height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
   color: var(--text-primary);
-  font-size: 0.9375rem;
 }
 
-.date-input {
-  padding: 0.75rem;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  transition: all 0.2s ease;
-}
-
-.date-input:focus {
-  outline: none;
+.backtest-config-card .date-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
 }
 
-.ml-checkbox-container {
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  background: linear-gradient(135deg, var(--accent-bg) 0%, #ede9fe 100%);
-  border-radius: 8px;
-  border: 1px solid #e5deff;
-}
-
-.strategy-section-header {
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--accent);
-}
-
-.strategy-section-header h3 {
-  margin: 0 0 0.25rem 0;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--accent);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-.strategy-section-header p {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
-.checkbox-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.ml-checkbox {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  cursor: pointer;
-  accent-color: var(--accent);
-  flex-shrink: 0;
-}
-
-.checkbox-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  color: var(--text-primary);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-.checkbox-description {
-  font-size: 0.8125rem;
-  color: var(--accent);
-  font-weight: 400;
-  font-style: italic;
-}
-
-.results-section {
-  background: var(--bg-surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-
-.results-tabs-header {
-  display: flex;
-  gap: 0.5rem;
-  background: var(--bg-page);
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-primary);
-}
-
-.results-tab-button {
-  background: transparent;
-  color: var(--text-secondary);
-  padding: 0.625rem 1.25rem;
-  border-radius: 8px;
-  border: none;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-.results-tab-button:hover {
-  background: rgba(108, 92, 231, 0.1);
-  color: var(--accent);
-}
-
-.results-tab-button.active {
-  color: var(--accent);
-  background: var(--bg-surface);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
-}
-
-.results-tab-content {
-  padding: 2rem;
-}
-
-@media (max-width: 768px) {
-  .page-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .backtest-config-card {
-    padding: 1.5rem;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .results-tabs-header {
-    flex-wrap: wrap;
-    padding: 0.75rem;
-  }
-
-  .results-tab-button {
-    font-size: 0.875rem;
-    padding: 0.5rem 1rem;
-  }
-
-  .results-tab-content {
-    padding: 1rem;
-  }
-}
-
-/* Backtest Summary Styles */
+/* Result summary inside ResultModal: key-value pairs */
 .backtest-summary {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 16px;
 }
 
-.summary-cards-grid {
+.backtest-summary .summary-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px 24px;
 }
 
-.summary-card {
-  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-hover) 100%);
-  border-radius: 8px;
-  padding: 1.25rem 1rem;
-  border: 1px solid var(--border-primary);
+.backtest-summary .summary-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: all 0.2s ease;
+  gap: 2px;
+  min-width: 0;
 }
 
-.summary-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-.summary-label {
-  font-weight: 500;
+.backtest-summary .summary-label {
+  font-weight: 700;
   color: var(--text-secondary);
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.5rem;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.summary-value {
+.backtest-summary .summary-value {
+  font-size: 18px;
+  line-height: 22px;
   font-weight: 700;
   color: var(--text-primary);
-  font-size: 1.75rem;
-  line-height: 1;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.summary-value.success-text {
-  color: var(--success);
+.backtest-summary .summary-value.success-text { color: var(--success-text); }
+.backtest-summary .summary-value.error-text { color: var(--danger-text); }
+
+.backtest-summary .ml-status-section {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-secondary);
 }
 
-.summary-value.error-text {
-  color: var(--danger);
-}
-
-.ml-status-section {
-  margin-top: 0.5rem;
-}
-
-.ml-status-card {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 1px solid #bae6fd;
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.ml-status-card .summary-label {
-  color: #0369a1;
-}
-
-.ml-status-card .summary-value {
-  color: #0c4a6e;
-  font-size: 1rem;
+.backtest-summary .ml-status-card .summary-value {
+  font-size: 14px;
+  line-height: 20px;
   text-transform: capitalize;
 }
 
+/* Flash alerts */
+.ml-warning-box,
+.run-backtest-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid;
+  color: var(--text-primary);
+}
+
 .ml-warning-box {
-  padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, var(--warning-bg) 0%, #fde68a 100%);
-  border: 1px solid #fbbf24;
-  border-radius: 8px;
-  color: var(--warning-text);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  background: var(--warning-bg);
+  border-color: var(--warning);
 }
 
-.ml-warning-box strong {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #78350f;
-  font-size: 0.9375rem;
+.ml-warning-box .icon { color: var(--warning-text); margin-top: 2px; }
+
+.run-backtest-error {
+  background: var(--danger-bg);
+  border-color: var(--danger);
 }
 
-.error-message {
-  padding: 1.25rem;
-  background: linear-gradient(135deg, var(--danger-bg) 0%, #fecaca 100%);
-  border: 1px solid var(--danger);
-  border-radius: 8px;
-  color: var(--danger-text);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
+.run-backtest-error .icon { color: var(--danger-text); margin-top: 2px; }
 
-@media (max-width: 768px) {
-  .summary-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 480px) {
+  .backtest-config-card {
+    padding: 16px;
   }
 
-  .summary-value {
-    font-size: 1.5rem;
+  .backtest-summary .summary-cards-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }

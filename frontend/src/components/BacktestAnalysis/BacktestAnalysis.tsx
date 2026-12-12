@@ -11,7 +11,7 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
   if (!analysisData) {
     return (
       <div className="backtest-analysis">
-        <h3>Backtest Analysis</h3>
+        <h2>Backtest analysis</h2>
         <div className="no-data">
           No analysis data available. Run or load a backtest to see analysis.
         </div>
@@ -54,29 +54,29 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
   const mlAnalysis = analysisData?.ml_analysis;
 
   return (
-    <>
+    <div className="backtest-analysis">
       <div className="analysis-header">
-        <h3>Backtest Analysis{dateRange}</h3>
+        <h2>Backtest analysis{dateRange}</h2>
       </div>
 
       {/* Overview Metrics */}
       <section className="analysis-section">
-        <h4>Performance Overview</h4>
+        <h3>Performance overview</h3>
         <div className="metrics-grid">
           <div className="metric-card">
-            <div className="metric-label">Total Trades</div>
+            <div className="metric-label">Total trades</div>
             <div className="metric-value">{totalTrades}</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Win Rate</div>
+            <div className="metric-label">Win rate</div>
             <div className="metric-value success">{winRate.toFixed(2)}%</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Winning Trades</div>
+            <div className="metric-label">Winning trades</div>
             <div className="metric-value success">{winningTrades}</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Losing Trades</div>
+            <div className="metric-label">Losing trades</div>
             <div className="metric-value error">{losingTrades}</div>
           </div>
           <div className="metric-card">
@@ -87,27 +87,27 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
           </div>
           {mlAnalysis && (
             <div className="metric-card">
-              <div className="metric-label">Avg ML Confidence</div>
+              <div className="metric-label">Avg ML confidence</div>
               <div className="metric-value">{(mlAnalysis.approved_trades.avg_confidence * 100).toFixed(1)}%</div>
             </div>
           )}
         </div>
       </section>
 
-      {/* Hold Time Analysis */}
+      {/* Hold time analysis */}
       <section className="analysis-section">
-        <h4>Hold Time Analysis</h4>
+        <h3>Hold time analysis</h3>
         <div className="metrics-grid">
           <div className="metric-card">
-            <div className="metric-label">Avg Winner Hold Time</div>
+            <div className="metric-label">Avg winner hold time</div>
             <div className="metric-value success">{avgWinnerHoldTime.toFixed(2)} hrs</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Avg Loser Hold Time</div>
+            <div className="metric-label">Avg loser hold time</div>
             <div className="metric-value error">{avgLoserHoldTime.toFixed(2)} hrs</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Hold Time Difference</div>
+            <div className="metric-label">Hold time difference</div>
             <div className="metric-value">
               {Math.abs(avgLoserHoldTime - avgWinnerHoldTime).toFixed(2)} hrs
             </div>
@@ -122,18 +122,18 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
 
       {/* RSI Analysis */}
       <section className="analysis-section">
-        <h4>RSI at Entry Analysis</h4>
+        <h3>RSI at entry analysis</h3>
         <div className="metrics-grid">
           <div className="metric-card">
-            <div className="metric-label">Avg RSI - Winners</div>
+            <div className="metric-label">Avg RSI, winners</div>
             <div className="metric-value success">{avgWinnerRSI.toFixed(2)}</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Avg RSI - Losers</div>
+            <div className="metric-label">Avg RSI, losers</div>
             <div className="metric-value error">{avgLoserRSI.toFixed(2)}</div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">RSI Difference</div>
+            <div className="metric-label">RSI difference</div>
             <div className="metric-value">
               {Math.abs(avgWinnerRSI - avgLoserRSI).toFixed(2)}
             </div>
@@ -141,12 +141,12 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
         </div>
       </section>
 
-      {/* Profit Pattern Analysis */}
+      {/* Profit pattern analysis */}
       <section className="analysis-section">
-        <h4>Profit Pattern Analysis</h4>
+        <h3>Profit pattern analysis</h3>
         <div className="pattern-grid">
           <div className="pattern-card">
-            <div className="pattern-title">Green to Red</div>
+            <div className="pattern-title">Green to red</div>
             <div className="pattern-subtitle">Started winning, ended losing</div>
             <div className="pattern-stats">
               <div className="stat-item">
@@ -154,22 +154,22 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
                 <span className="stat-value">{greenToRed.count || 0}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">% of Losers:</span>
+                <span className="stat-label">% of losers:</span>
                 <span className="stat-value">{(greenToRed.percentage_of_losers || 0).toFixed(1)}%</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Max Profit Given Back:</span>
+                <span className="stat-label">Avg max profit given back:</span>
                 <span className="stat-value error">${(greenToRed.avg_max_profit_given_back || 0).toFixed(2)}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Hold Time:</span>
+                <span className="stat-label">Avg hold time:</span>
                 <span className="stat-value">{(greenToRed.avg_hold_hours || 0).toFixed(1)} hrs</span>
               </div>
             </div>
           </div>
 
           <div className="pattern-card">
-            <div className="pattern-title">Always Red</div>
+            <div className="pattern-title">Always red</div>
             <div className="pattern-subtitle">Never went profitable</div>
             <div className="pattern-stats">
               <div className="stat-item">
@@ -177,22 +177,22 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
                 <span className="stat-value">{alwaysRed.count || 0}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">% of Losers:</span>
+                <span className="stat-label">% of losers:</span>
                 <span className="stat-value">{(alwaysRed.percentage_of_losers || 0).toFixed(1)}%</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Loss:</span>
+                <span className="stat-label">Avg loss:</span>
                 <span className="stat-value error">${(alwaysRed.avg_loss || 0).toFixed(2)}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Hold Time:</span>
+                <span className="stat-label">Avg hold time:</span>
                 <span className="stat-value">{(alwaysRed.avg_hold_hours || 0).toFixed(1)} hrs</span>
               </div>
             </div>
           </div>
 
           <div className="pattern-card">
-            <div className="pattern-title">Red to Green</div>
+            <div className="pattern-title">Red to green</div>
             <div className="pattern-subtitle">Started losing, ended winning</div>
             <div className="pattern-stats">
               <div className="stat-item">
@@ -200,22 +200,22 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
                 <span className="stat-value">{redToGreen.count || 0}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">% of Winners:</span>
+                <span className="stat-label">% of winners:</span>
                 <span className="stat-value">{(redToGreen.percentage_of_winners || 0).toFixed(1)}%</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Max Drawdown Recovered:</span>
+                <span className="stat-label">Avg max drawdown recovered:</span>
                 <span className="stat-value success">${Math.abs(redToGreen.avg_max_drawdown_recovered || 0).toFixed(2)}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Hold Time:</span>
+                <span className="stat-label">Avg hold time:</span>
                 <span className="stat-value">{(redToGreen.avg_hold_hours || 0).toFixed(1)} hrs</span>
               </div>
             </div>
           </div>
 
           <div className="pattern-card">
-            <div className="pattern-title">Always Green</div>
+            <div className="pattern-title">Always green</div>
             <div className="pattern-subtitle">Never went negative</div>
             <div className="pattern-stats">
               <div className="stat-item">
@@ -223,15 +223,15 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
                 <span className="stat-value">{alwaysGreen.count || 0}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">% of Winners:</span>
+                <span className="stat-label">% of winners:</span>
                 <span className="stat-value">{(alwaysGreen.percentage_of_winners || 0).toFixed(1)}%</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Profit:</span>
+                <span className="stat-label">Avg profit:</span>
                 <span className="stat-value success">${(alwaysGreen.avg_profit || 0).toFixed(2)}</span>
               </div>
               <div className="stat-item">
-                <span className="stat-label">Avg Hold Time:</span>
+                <span className="stat-label">Avg hold time:</span>
                 <span className="stat-value">{(alwaysGreen.avg_hold_hours || 0).toFixed(1)} hrs</span>
               </div>
             </div>
@@ -241,16 +241,16 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
 
       {/* By Direction */}
       <section className="analysis-section">
-        <h4>Performance by Direction</h4>
+        <h3>Performance by direction</h3>
         <div className="table-container">
           <table className="analysis-table">
             <thead>
               <tr>
                 <th>Direction</th>
                 <th>Count</th>
-                <th>Win Rate</th>
+                <th>Win rate</th>
                 <th>Avg P/L</th>
-                <th>Total Profit</th>
+                <th>Total profit</th>
               </tr>
             </thead>
             <tbody>
@@ -283,16 +283,16 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
 
       {/* By Entry Reason */}
       <section className="analysis-section">
-        <h4>Performance by Entry Reason</h4>
+        <h3>Performance by entry reason</h3>
         <div className="table-container">
           <table className="analysis-table">
             <thead>
               <tr>
-                <th>Entry Reason</th>
+                <th>Entry reason</th>
                 <th>Count</th>
-                <th>Win Rate</th>
+                <th>Win rate</th>
                 <th>Avg P/L</th>
-                <th>Total Profit</th>
+                <th>Total profit</th>
               </tr>
             </thead>
             <tbody>
@@ -323,16 +323,16 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
 
       {/* By Exit Reason */}
       <section className="analysis-section">
-        <h4>Performance by Exit Reason</h4>
+        <h3>Performance by exit reason</h3>
         <div className="table-container">
           <table className="analysis-table">
             <thead>
               <tr>
-                <th>Exit Reason</th>
+                <th>Exit reason</th>
                 <th>Count</th>
-                <th>Win Rate</th>
+                <th>Win rate</th>
                 <th>Avg P/L</th>
-                <th>Total Profit</th>
+                <th>Total profit</th>
               </tr>
             </thead>
             <tbody>
@@ -360,7 +360,7 @@ const BacktestAnalysis: React.FC<BacktestAnalysisProps> = ({ analysisData, trade
           </table>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

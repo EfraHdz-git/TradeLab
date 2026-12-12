@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout/Layout';
 import AuthGuard from './components/AuthGuard/AuthGuard';
@@ -31,7 +31,8 @@ function App() {
           <AuthGuard>
             <Layout>
               <Routes>
-                <Route path="/" element={<LoadBacktest />} />
+                <Route path="/" element={<Navigate to="/monitor" replace />} />
+                <Route path="/backtests" element={<LoadBacktest />} />
                 <Route path="/run-backtest" element={<RunBacktest />} />
                 <Route path="/fetch-data" element={<FetchData />} />
                 <Route path="/manual-trading" element={<ManualTrading />} />

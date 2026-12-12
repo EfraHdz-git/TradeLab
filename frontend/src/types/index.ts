@@ -103,8 +103,8 @@ export interface TradeDetail {
 
 // Trading Account IDs — all strategies use unified CODETREND_1HMFEML account
 export const TRADING_ACCOUNTS = {
-  CODETREND_1HMFEML: process.env.REACT_APP_UNIFIED_ACCOUNT_ID ?? '',
-  MANUAL: process.env.REACT_APP_MANUAL_ACCOUNT_ID ?? '',
+  CODETREND_1HMFEML: '299082010457069070',
+  MANUAL: '299087495130306062',
 } as const;
 
 export type TradingAccountId = typeof TRADING_ACCOUNTS[keyof typeof TRADING_ACCOUNTS];

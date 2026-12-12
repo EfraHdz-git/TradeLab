@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { ScoutScheduledRun } from '../../../services/api';
 import { formatTimeUTC6, formatDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import StatusText, { StatusType, Direction, Chevron, EMPTY, toLabel } from './StatusText';
 
 interface Props {
   runs: ScoutScheduledRun[];
@@ -10,14 +12,13 @@ interface Props {
   showDate?: boolean;
 }
 
-const actionClass = (a: string): string => {
+const actionStatus = (a: string): StatusType => {
   switch (a) {
-    case 'WATCH': return 'agent-action-watch';
-    case 'TRADE': return 'agent-action-placed';
-    case 'PASS': return 'agent-action-pass';
-    case 'SKIPPED': return 'agent-action-blocked';
-    case 'AGENT_ERROR': return 'agent-action-blocked';
-    default: return '';
+    case 'WATCH': return 'info';
+    case 'TRADE': return 'success';
+    case 'SKIPPED': return 'warning';
+    case 'AGENT_ERROR': return 'error';
+    default: return 'stopped';
   }
 };
 
@@ -37,10 +38,10 @@ const ScoutScheduledRuns: React.FC<Props> = ({ runs, loading, onRefresh, showDat
     return (
       <div className="agent-signals-section">
         <div className="agent-signals-header">
-          <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+          <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
         </div>
         <p className="agent-signals-empty">
-          No scheduled scout runs yet. The experimental NG scout fires hourly :05 from 10:00–17:00 UTC weekdays.
+          No scheduled scout runs yet. The experimental NG scout fires hourly at :05 from 10:00 to 17:00 UTC on weekdays.
         </p>
       </div>
     );
@@ -57,23 +58,23 @@ const ScoutScheduledRuns: React.FC<Props> = ({ runs, loading, onRefresh, showDat
         <span className="agent-signals-stats">
           <span className="agent-stat-total">{runs.length} runs</span>
           <span className="agent-stat-divider">·</span>
-          <span className="agent-stat-trade">{tradeCount} TRADE</span>
+          <span className="agent-stat-trade">{tradeCount} trade</span>
           <span className="agent-stat-divider">·</span>
-          <span style={{ color: '#95a5a6' }}>{passCount} PASS</span>
+          <span className="agent-stat-total">{passCount} pass</span>
           {skippedCount > 0 && (
             <>
               <span className="agent-stat-divider">·</span>
-              <span style={{ color: '#f1c40f' }}>{skippedCount} SKIPPED</span>
+              <span className="agent-stat-warning">{skippedCount} skipped</span>
             </>
           )}
           {errorCount > 0 && (
             <>
               <span className="agent-stat-divider">·</span>
-              <span style={{ color: '#ef5350' }}>{errorCount} ERROR</span>
+              <span className="agent-stat-error">{errorCount} error</span>
             </>
           )}
         </span>
-        <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+        <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
       </div>
       <div className="agent-signals-table-wrap">
         <table className="agent-signals-table">
@@ -100,39 +101,33 @@ const ScoutScheduledRuns: React.FC<Props> = ({ runs, loading, onRefresh, showDat
                     className={`review-row ${expanded ? 'review-row-expanded' : ''}`}
                     onClick={() => toggle(r.run_id)}
                   >
-                    <td className="td-chevron">{expanded ? '▾' : '▸'}</td>
+                    <td className="td-chevron"><Chevron expanded={expanded} /></td>
                     <td className="td-time">
                       {showDate ? formatDateTimeUTC6(r.ran_at) : formatTimeUTC6(r.ran_at)}
                     </td>
                     <td>
-                      <span className={`agent-action-badge ${actionClass(r.action)}`}>
-                        {r.action}
-                      </span>
+                      <StatusText type={actionStatus(r.action)}>{toLabel(r.action)}</StatusText>
                     </td>
-                    <td>
-                      {r.direction
-                        ? <span className={`dir-tag ${r.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>{r.direction}</span>
-                        : <span className="dim">—</span>}
-                    </td>
-                    <td className="td-mono">{r.setup_type ?? '—'}</td>
+                    <td><Direction value={r.direction} /></td>
+                    <td className="td-mono">{r.setup_type ?? EMPTY}</td>
                     <td className="td-mono hide-mobile">
-                      {r.confidence != null ? `${Math.round(r.confidence * 100)}%` : '—'}
+                      {r.confidence != null ? `${Math.round(r.confidence * 100)}%` : EMPTY}
                     </td>
                     <td className="td-mono hide-mobile">
-                      {r.entry_price != null ? r.entry_price.toFixed(4) : '—'}
+                      {r.entry_price != null ? r.entry_price.toFixed(4) : EMPTY}
                     </td>
                     <td className="hide-mobile">
                       {r.trade_id
-                        ? <span className="agent-action-badge agent-action-placed">PLACED</span>
+                        ? <StatusText type="success">Placed</StatusText>
                         : r.placement_status === 'confidence_floor'
                           ? <span className="dim">conf floor</span>
                           : r.placement_status === 'missing_fields'
                             ? <span className="dim">incomplete</span>
-                            : <span className="dim">—</span>}
+                            : <span className="dim">{EMPTY}</span>}
                     </td>
-                    <td className="td-mono hide-mobile">{r.tools_used ?? '—'}</td>
+                    <td className="td-mono hide-mobile">{r.tools_used ?? EMPTY}</td>
                     <td className="td-mono hide-mobile">
-                      {r.latency_ms != null ? `${(r.latency_ms / 1000).toFixed(0)}s` : '—'}
+                      {r.latency_ms != null ? `${(r.latency_ms / 1000).toFixed(0)}s` : EMPTY}
                     </td>
                   </tr>
                   {expanded && (

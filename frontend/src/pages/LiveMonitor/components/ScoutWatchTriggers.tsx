@@ -4,6 +4,8 @@ import {
   ScoutInstrument, INSTRUMENTS, INSTRUMENT_DISPLAY,
 } from '../../../services/api';
 import { formatDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import { Direction, Chevron, toLabel } from './StatusText';
 
 /** Render one condition as a plain-English sentence (no jargon). */
 function describeCondition(c: ScoutTriggerCondition): string {
@@ -114,7 +116,7 @@ const ScoutWatchTriggers: React.FC = () => {
           </span>
         </span>
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          <Icon name="refresh" />{loading ? 'Refreshing' : 'Refresh'}
         </button>
       </div>
 
@@ -133,8 +135,8 @@ const ScoutWatchTriggers: React.FC = () => {
           if (!trigger) return null;
           const expanded = expandedId === trigger.trigger_id;
           const lead = kind === 'ENTRY'
-            ? `Will ${trigger.side ?? '?'} ${instrument} when ALL of:`
-            : `Will close ${instrument} trade when ALL of:`;
+            ? `Will ${(trigger.side ?? '?').toLowerCase()} ${instrument} when all of:`
+            : `Will close ${instrument} trade when all of:`;
 
           return (
             <div key={trigger.trigger_id} className="trigger-card trigger-status-active">
@@ -144,15 +146,11 @@ const ScoutWatchTriggers: React.FC = () => {
                 role="button"
               >
                 <div className="trigger-card-title-row">
-                  <span className="instrument-badge">{INSTRUMENT_DISPLAY[instrument]}</span>
+                  <span className="trigger-instrument">{INSTRUMENT_DISPLAY[instrument]}</span>
                   <span className={`exit-decision-chip ${kind === 'ENTRY' ? 'exit-decision-armed' : 'exit-decision-hold'}`}>
-                    {kind}
+                    {toLabel(kind)}
                   </span>
-                  {trigger.side && (
-                    <span className={`dir-tag ${trigger.side === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                      {trigger.side}
-                    </span>
-                  )}
+                  {trigger.side && <Direction value={trigger.side} />}
                   <strong className="trigger-name">
                     {trigger.name || trigger.setup_type || 'trigger'}
                   </strong>
@@ -167,7 +165,7 @@ const ScoutWatchTriggers: React.FC = () => {
                   <span className="trigger-meta trigger-meta-dim">
                     created {formatDateTimeUTC6(trigger.created_at)}
                   </span>
-                  <span className="trigger-card-chevron">{expanded ? '▾' : '▸'}</span>
+                  <span className="trigger-card-chevron"><Chevron expanded={expanded} /></span>
                 </div>
               </div>
 

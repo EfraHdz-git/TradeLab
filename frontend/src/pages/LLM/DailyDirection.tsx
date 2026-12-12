@@ -3,6 +3,7 @@ import {
   scoutApi, BiasState,
   ScoutInstrument, INSTRUMENTS, INSTRUMENT_DISPLAY,
 } from '../../services/api';
+import Icon from '../../components/common/Icon';
 
 type Direction = 'BUY' | 'SELL' | 'NONE';
 
@@ -15,7 +16,7 @@ const dirClass = (d: Direction): string => {
 };
 
 const hoursAgoLabel = (h: number | null): string => {
-  if (h == null) return '—';
+  if (h == null) return '-';
   if (h < 1) return `${Math.round(h * 60)}m ago`;
   return `${h.toFixed(1)}h ago`;
 };
@@ -54,7 +55,7 @@ const DailyDirection: React.FC = () => {
         instrument, direction, set_by: 'frontend', notes,
       });
       if (result.cancelled_stale_triggers > 0) {
-        // Surface this — the user should know we cleared stale triggers
+        // Surface this: the user should know we cleared stale triggers
         // alert isn't ideal but keeps the change minimal; can swap for a toast later
         console.info(
           `${instrument}: cancelled ${result.cancelled_stale_triggers} stale entry trigger(s) ` +
@@ -75,19 +76,24 @@ const DailyDirection: React.FC = () => {
     <div className="daily-direction-section">
       <div className="daily-direction-header">
         <div>
-          <h2 className="daily-direction-title">Daily Direction</h2>
+          <h2 className="daily-direction-title">Daily direction</h2>
           <p className="daily-direction-subtitle">
             Set the day's bias per instrument. The strategist only emits triggers matching the
-            chosen direction; <strong>NONE</strong> pauses entries. Bias expires 24h after set.
+            chosen direction; <strong>Off</strong> pauses entries. Bias expires 24h after set.
             EXIT mode on open trades is unaffected.
           </p>
         </div>
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          {loading ? 'Loading...' : <span className="llm-refresh-label"><Icon name="refresh" />Refresh</span>}
         </button>
       </div>
 
-      {error && <div className="advisor-error"><strong>Error:</strong> {error}</div>}
+      {error && (
+        <div className="advisor-error">
+          <Icon name="status-negative" />
+          <span><strong>Error:</strong> {error}</span>
+        </div>
+      )}
 
       <div className="bias-grid">
         {INSTRUMENTS.map(inst => {
@@ -98,8 +104,8 @@ const DailyDirection: React.FC = () => {
           return (
             <div key={inst} className={`bias-card ${dirClass(dir)}`}>
               <div className="bias-card-header">
-                <span className="instrument-badge">{INSTRUMENT_DISPLAY[inst]}</span>
-                <span className={`bias-current ${dirClass(dir)}`}>{dir}</span>
+                <h3 className="bias-instrument">{INSTRUMENT_DISPLAY[inst]}</h3>
+                <span className={`bias-current ${dirClass(dir)}`}>{dir === 'NONE' ? 'Off' : dir === 'BUY' ? 'Buy' : 'Sell'}</span>
               </div>
               <div className="bias-card-meta">
                 {b && b.set_at ? (
@@ -108,7 +114,7 @@ const DailyDirection: React.FC = () => {
                     {b.notes && <div className="bias-notes">"{b.notes}"</div>}
                   </>
                 ) : (
-                  <div className="bias-card-meta-dim">No bias set — entries paused</div>
+                  <div className="bias-card-meta-dim">No bias set, entries paused</div>
                 )}
               </div>
               <div className="bias-card-actions">
@@ -118,7 +124,7 @@ const DailyDirection: React.FC = () => {
                   disabled={isPending}
                   title="Only BUY entries allowed"
                 >
-                  BUY
+                  Buy
                 </button>
                 <button
                   className={`bias-btn bias-btn-sell ${dir === 'SELL' ? 'active' : ''}`}
@@ -126,7 +132,7 @@ const DailyDirection: React.FC = () => {
                   disabled={isPending}
                   title="Only SELL entries allowed"
                 >
-                  SELL
+                  Sell
                 </button>
                 <button
                   className={`bias-btn bias-btn-off ${dir === 'NONE' ? 'active' : ''}`}
@@ -134,7 +140,7 @@ const DailyDirection: React.FC = () => {
                   disabled={isPending}
                   title="Pause new entries"
                 >
-                  OFF
+                  Off
                 </button>
               </div>
               <div className="bias-card-notes-input">
@@ -155,7 +161,7 @@ const DailyDirection: React.FC = () => {
                     onClick={() => { setNoteEditing(inst); setNoteDraft(''); }}
                     disabled={isPending}
                   >
-                    + add note
+                    Add note
                   </button>
                 )}
               </div>

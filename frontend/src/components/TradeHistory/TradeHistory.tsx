@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TradeDetail } from '../../types';
+import '../common/Button.css';
 import './TradeHistory.css';
 
 interface TradeHistoryProps {
@@ -15,7 +16,7 @@ const TradeHistory: React.FC<TradeHistoryProps> = ({ trades, backtestId, dateRan
   if (trades.length === 0) {
     return (
       <div className="trade-history">
-        <h3>Trade History</h3>
+        <h2>Trade history</h2>
         <div className="no-results">
           No trades available. Run or load a backtest to see trades.
         </div>
@@ -93,10 +94,10 @@ const TradeHistory: React.FC<TradeHistoryProps> = ({ trades, backtestId, dateRan
   };
 
   return (
-    <>
+    <div className="trade-history">
       <div className="history-header">
-        <h3>Trade History ({trades.length} trades){dateRange}</h3>
-        <button onClick={exportToExcel} className="export-button">
+        <h2>Trade history <span className="history-count">({trades.length} trades){dateRange}</span></h2>
+        <button onClick={exportToExcel} className="btn btn-secondary export-button">
           Export to Excel
         </button>
       </div>
@@ -106,16 +107,16 @@ const TradeHistory: React.FC<TradeHistoryProps> = ({ trades, backtestId, dateRan
             <thead>
             <tr>
               <th>Direction</th>
-              <th>Entry Time</th>
-              <th>Entry Price</th>
-              <th>Entry Reason</th>
-              <th>Exit Time</th>
-              <th>Exit Price</th>
-              <th>Exit Reason</th>
+              <th>Entry time</th>
+              <th>Entry price</th>
+              <th>Entry reason</th>
+              <th>Exit time</th>
+              <th>Exit price</th>
+              <th>Exit reason</th>
               <th>P/L</th>
-              <th>Max Profit</th>
-              <th>Max Drawdown</th>
-              <th>ML Approved</th>
+              <th>Max profit</th>
+              <th>Max drawdown</th>
+              <th>ML approved</th>
             </tr>
           </thead>
           <tbody>
@@ -191,7 +192,7 @@ const TradeHistory: React.FC<TradeHistoryProps> = ({ trades, backtestId, dateRan
             </button>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

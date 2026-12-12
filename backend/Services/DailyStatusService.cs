@@ -353,8 +353,8 @@ public class DailyStatusService : BackgroundService
             var awsAccessKeyId = _configuration["AWS:AccessKeyId"];
             var awsSecretAccessKey = _configuration["AWS:SecretAccessKey"];
             var awsRegion = _configuration["AWS:Region"] ?? "us-east-2";
-            var fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@example.com";
-            var toEmail = _configuration["AWS:SES:ToEmail"] ?? "owner@example.com";
+            var fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@codetrend.mx";
+            var toEmail = _configuration["AWS:SES:ToEmail"] ?? "admin@codetrend.com";
 
             // Create AWS credentials from configuration
             var credentials = new Amazon.Runtime.BasicAWSCredentials(awsAccessKeyId, awsSecretAccessKey);

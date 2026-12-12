@@ -4,6 +4,7 @@ import { Instrument, Resolution, ConsoleLogMessage, TRADING_ACCOUNTS } from '../
 import ResultModal from '../../components/common/ResultModal';
 import TradeModal from '../../components/TradeModal/TradeModal';
 import ConsoleLog from '../../components/ConsoleLog/ConsoleLog';
+import Icon from '../../components/common/Icon';
 import { sseService } from '../../services/sseService';
 import './ManualTrading.css';
 
@@ -36,17 +37,17 @@ const ManualTrading: React.FC = () => {
   const [consoleLogs, setConsoleLogs] = useState<ConsoleLogMessage[]>([]);
 
   const entryReasons = [
-    { value: 'confirmed_bounce_long', label: 'Confirmed Bounce Long' },
-    { value: 'rsi_oversold_confirmed', label: 'RSI Oversold Confirmed' },
-    { value: 'confirmed_rejection_short', label: 'Confirmed Rejection Short' },
-    { value: 'rsi_overbought_confirmed', label: 'RSI Overbought Confirmed' },
+    { value: 'confirmed_bounce_long', label: 'Confirmed bounce long' },
+    { value: 'rsi_oversold_confirmed', label: 'RSI oversold confirmed' },
+    { value: 'confirmed_rejection_short', label: 'Confirmed rejection short' },
+    { value: 'rsi_overbought_confirmed', label: 'RSI overbought confirmed' },
   ];
 
   const exitReasons = [
-    { value: 'manual_close', label: 'Manual Close' },
-    { value: 'quick_profit', label: 'Quick Profit' },
-    { value: 'breakeven_stop', label: 'Breakeven Stop' },
-    { value: 'max_loss_hit', label: 'Max Loss Hit' },
+    { value: 'manual_close', label: 'Manual close' },
+    { value: 'quick_profit', label: 'Quick profit' },
+    { value: 'breakeven_stop', label: 'Breakeven stop' },
+    { value: 'max_loss_hit', label: 'Max loss hit' },
   ];
 
   const [openTrades, setOpenTrades] = useState<any[]>([]);
@@ -160,7 +161,7 @@ const ManualTrading: React.FC = () => {
     direction: 'LONG' | 'SHORT'
   ) => {
     if (!instrument || !resolution || !reason) {
-      setModalTitle('Validation Error');
+      setModalTitle('Validation error');
       setModalVariant('error');
       setModalContent(<div className="error-message">Please select instrument, resolution, and entry reason</div>);
       setShowModal(true);
@@ -198,14 +199,14 @@ const ManualTrading: React.FC = () => {
         setEntryPrice(latestPrice);
         setEntryTime(currentTime);
 
-        setModalTitle('Trade Opened Successfully');
+        setModalTitle('Trade opened');
         setModalVariant('success');
         setModalContent(
           <div className="success-message">
             <p><strong>Direction:</strong> {direction}</p>
             <p><strong>Instrument:</strong> {instrument}</p>
             <p><strong>Size:</strong> {tradeSize}</p>
-            <p><strong>Entry Reason:</strong> {reason}</p>
+            <p><strong>Entry reason:</strong> {reason}</p>
             {response.message && <p>{response.message}</p>}
           </div>
         );
@@ -215,7 +216,7 @@ const ManualTrading: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Error opening trade:', error);
-      setModalTitle('Trade Failed');
+      setModalTitle('Trade failed');
       setModalVariant('error');
       setModalContent(<div className="error-message">{error.response?.data?.message || error.message || 'Failed to open trade'}</div>);
       setShowModal(true);
@@ -228,7 +229,7 @@ const ManualTrading: React.FC = () => {
     const exitReasonToUse = reason || exitReason;
 
     if (!currentTradeId || !exitReasonToUse) {
-      setModalTitle('Validation Error');
+      setModalTitle('Validation error');
       setModalVariant('error');
       setModalContent(<div className="error-message">No open trade or exit reason not selected</div>);
       setShowModal(true);
@@ -280,7 +281,7 @@ const ManualTrading: React.FC = () => {
         setActiveTradeResolution('');
         setIsActiveTradeManual(false);
         setExitReason('');
-        setModalTitle('Trade Closed');
+        setModalTitle('Trade closed');
         setModalVariant(response.status === 'warning' ? 'warning' : 'success');
         setModalContent(<div className="success-message">{response.message}</div>);
         setShowModal(true);
@@ -289,7 +290,7 @@ const ManualTrading: React.FC = () => {
       }
     } catch (error: any) {
       console.error('Error closing trade:', error);
-      setModalTitle('Close Trade Failed');
+      setModalTitle('Close trade failed');
       setModalVariant('error');
       setModalContent(<div className="error-message">{error.response?.data?.message || error.message || 'Failed to close trade'}</div>);
       setShowModal(true);
@@ -378,7 +379,7 @@ const ManualTrading: React.FC = () => {
   return (
     <div className="manual-trading-page">
       <div className="page-header">
-        <h2>Manual Trading</h2>
+        <h2>Manual trading</h2>
         <p className="page-description">Place and manage manual trades</p>
       </div>
 
@@ -388,13 +389,13 @@ const ManualTrading: React.FC = () => {
             <h3>Console</h3>
             {currentTradeId && (
               <div className="active-trade-badge">
-                <div className="trade-badge-indicator"></div>
-                <div className="trade-badge-content">
-                  <span className="trade-badge-label">Active Trade</span>
-                  <span className="trade-badge-details">
-                    #{currentTradeId} • ${entryPrice?.toFixed(4)} • {new Date(entryTime! * 1000).toLocaleTimeString()}
-                  </span>
-                </div>
+                <span className="status-indicator success trade-badge-label">
+                  <Icon name="status-positive" />
+                  Active trade
+                </span>
+                <span className="trade-badge-details">
+                  #{currentTradeId} · ${entryPrice?.toFixed(4)} · {new Date(entryTime! * 1000).toLocaleTimeString()}
+                </span>
               </div>
             )}
           </div>
@@ -426,7 +427,7 @@ const ManualTrading: React.FC = () => {
                   className={`trade-action-btn ml-prediction-btn ${mlLoading ? 'disabled' : ''}`}
                   onClick={handleGetH1MfePrediction}
                   disabled={mlLoading}
-                  title="Check H1 MFE ML Entry Prediction"
+                  title="Check H1 MFE ML entry prediction"
                 >
                   {mlLoading ? '...' : 'H1 MFE'}
                 </button>
@@ -434,7 +435,7 @@ const ManualTrading: React.FC = () => {
                   className={`trade-action-btn ml-prediction-btn ${mlLoading ? 'disabled' : ''}`}
                   onClick={handleGetReversalPrediction}
                   disabled={mlLoading}
-                  title="Check M15 Reversal Prediction"
+                  title="Check M15 reversal prediction"
                 >
                   {mlLoading ? '...' : 'Reversal'}
                 </button>
@@ -449,51 +450,51 @@ const ManualTrading: React.FC = () => {
             {h1MfePrediction && (
               <div className={`ml-prediction-card ${h1MfePrediction.success ? (h1MfePrediction.wouldEnter ? 'signal-enter' : 'signal-no') : 'signal-error'}`}>
                 <div className="ml-prediction-header">
-                  <h4>H1 MFE ML Entry</h4>
-                  <button className="close-btn" onClick={() => setH1MfePrediction(null)}>&times;</button>
+                  <h4>H1 MFE ML entry</h4>
+                  <button className="close-btn" onClick={() => setH1MfePrediction(null)} aria-label="Dismiss"><Icon name="close" /></button>
                 </div>
                 {h1MfePrediction.success ? (
                   <div className="ml-prediction-content">
                     <div className="prediction-row">
-                      <span className="label">Should Enter:</span>
+                      <span className="label">Should enter</span>
                       <span className={`value ${h1MfePrediction.prediction?.shouldEnter ? 'positive' : 'negative'}`}>
-                        {h1MfePrediction.prediction?.shouldEnter ? 'YES' : 'NO'}
+                        {h1MfePrediction.prediction?.shouldEnter ? 'Yes' : 'No'}
                       </span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Direction:</span>
+                      <span className="label">Direction</span>
                       <span className={`value ${h1MfePrediction.prediction?.direction === 'BUY' ? 'positive' : 'negative'}`}>
                         {h1MfePrediction.prediction?.direction || 'N/A'}
                       </span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Confidence:</span>
+                      <span className="label">Confidence</span>
                       <span className="value">{((h1MfePrediction.prediction?.confidence || 0) * 100).toFixed(1)}%</span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Expected MFE:</span>
+                      <span className="label">Expected MFE</span>
                       <span className="value">${h1MfePrediction.prediction?.expectedMfeDollars?.toFixed(2) || '0.00'}</span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">ADX:</span>
+                      <span className="label">ADX</span>
                       <span className={`value ${h1MfePrediction.filters?.adxPassed ? 'positive' : 'negative'}`}>
                         {h1MfePrediction.filters?.adxValue?.toFixed(1) || 'N/A'}
                       </span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Would Enter:</span>
+                      <span className="label">Would enter</span>
                       <span className={`value ${h1MfePrediction.wouldEnter ? 'positive' : 'negative'}`}>
-                        {h1MfePrediction.wouldEnter ? 'YES' : 'NO'}
+                        {h1MfePrediction.wouldEnter ? 'Yes' : 'No'}
                       </span>
                     </div>
                     {h1MfePrediction.blockReason && (
                       <div className="prediction-row block-reason">
-                        <span className="label">Block Reason:</span>
+                        <span className="label">Block reason</span>
                         <span className="value negative">{h1MfePrediction.blockReason}</span>
                       </div>
                     )}
                     <div className="prediction-row">
-                      <span className="label">Price:</span>
+                      <span className="label">Price</span>
                       <span className="value">${h1MfePrediction.indicators?.price?.toFixed(4) || 'N/A'}</span>
                     </div>
                   </div>
@@ -506,42 +507,42 @@ const ManualTrading: React.FC = () => {
             {reversalPrediction && (
               <div className={`ml-prediction-card ${reversalPrediction.success ? (reversalPrediction.wouldExit ? 'signal-exit' : 'signal-hold') : 'signal-error'}`}>
                 <div className="ml-prediction-header">
-                  <h4>M15 Reversal</h4>
-                  <button className="close-btn" onClick={() => setReversalPrediction(null)}>&times;</button>
+                  <h4>M15 reversal</h4>
+                  <button className="close-btn" onClick={() => setReversalPrediction(null)} aria-label="Dismiss"><Icon name="close" /></button>
                 </div>
                 {reversalPrediction.success ? (
                   <div className="ml-prediction-content">
                     <div className="prediction-row">
-                      <span className="label">Reversal Prob:</span>
+                      <span className="label">Reversal probability</span>
                       <span className={`value ${reversalPrediction.prediction?.probabilityReversal >= 0.5 ? 'negative' : 'positive'}`}>
                         {((reversalPrediction.prediction?.probabilityReversal || 0) * 100).toFixed(1)}%
                       </span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Threshold:</span>
+                      <span className="label">Threshold</span>
                       <span className="value">{((reversalPrediction.prediction?.threshold || 0) * 100).toFixed(0)}%</span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Would Exit:</span>
+                      <span className="label">Would exit</span>
                       <span className={`value ${reversalPrediction.wouldExit ? 'negative' : 'positive'}`}>
-                        {reversalPrediction.wouldExit ? 'YES (EXIT)' : 'NO (HOLD)'}
+                        {reversalPrediction.wouldExit ? 'Yes, exit' : 'No, hold'}
                       </span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">Current Price:</span>
+                      <span className="label">Current price</span>
                       <span className="value">${reversalPrediction.indicators?.price?.toFixed(4) || 'N/A'}</span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">RSI:</span>
+                      <span className="label">RSI</span>
                       <span className="value">{reversalPrediction.indicators?.rsi?.toFixed(1) || 'N/A'}</span>
                     </div>
                     <div className="prediction-row">
-                      <span className="label">ADX:</span>
+                      <span className="label">ADX</span>
                       <span className="value">{reversalPrediction.indicators?.adx?.toFixed(1) || 'N/A'}</span>
                     </div>
                     {reversalPrediction.exitReason && (
                       <div className="prediction-row exit-reason">
-                        <span className="label">Exit Reason:</span>
+                        <span className="label">Exit reason</span>
                         <span className="value negative">{reversalPrediction.exitReason}</span>
                       </div>
                     )}

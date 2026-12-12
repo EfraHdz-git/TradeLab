@@ -5,6 +5,8 @@ import {
   ScoutInstrument, INSTRUMENT_DISPLAY,
 } from '../../../services/api';
 import { formatDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import { Chevron, toLabel } from './StatusText';
 
 const decisionClass = (d: string): string => {
   switch (d) {
@@ -75,7 +77,7 @@ const ScoutExitReviews: React.FC<Props> = ({
           </span>
         </span>
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          <Icon name="refresh" />{loading ? 'Refreshing' : 'Refresh'}
         </button>
       </div>
 
@@ -84,7 +86,7 @@ const ScoutExitReviews: React.FC<Props> = ({
       {reviewsPerInstrument.length === 0 && !loading && (
         <p className="agent-signals-empty">
           No exit-strategist reviews for this filter. The strategist writes a review every fire
-          when a position is open. This view shows the LATEST review per instrument.
+          when a position is open. This view shows the latest review per instrument.
         </p>
       )}
 
@@ -100,10 +102,10 @@ const ScoutExitReviews: React.FC<Props> = ({
               >
                 <div className="trigger-card-title-row">
                   <span className={`exit-decision-chip ${decisionClass(r.decision)}`}>
-                    {r.decision}
+                    {toLabel(r.decision)}
                   </span>
                   {r.instrument && (
-                    <span className="instrument-badge" title={r.instrument}>
+                    <span className="trigger-instrument" title={r.instrument}>
                       {INSTRUMENT_DISPLAY[r.instrument]}
                     </span>
                   )}
@@ -119,7 +121,7 @@ const ScoutExitReviews: React.FC<Props> = ({
                     </span>
                   )}
                   {r.fail_open && (
-                    <span className="trigger-meta" style={{ color: '#f1c40f' }}>fail-open</span>
+                    <span className="trigger-meta agent-stat-warning">Fail-open</span>
                   )}
                 </div>
                 <div className="trigger-card-meta-row">
@@ -135,7 +137,7 @@ const ScoutExitReviews: React.FC<Props> = ({
                   <span className="trigger-meta trigger-meta-dim">
                     {formatDateTimeUTC6(r.reviewed_at)}
                   </span>
-                  <span className="trigger-card-chevron">{expanded ? '▾' : '▸'}</span>
+                  <span className="trigger-card-chevron"><Chevron expanded={expanded} /></span>
                 </div>
               </div>
 
@@ -143,7 +145,7 @@ const ScoutExitReviews: React.FC<Props> = ({
                 <div className="trigger-card-body">
                   {r.plain_english_summary && (
                     <div className="trigger-section">
-                      <div className="trigger-section-title">Plain English</div>
+                      <div className="trigger-section-title">Plain English summary</div>
                       <div className="advisor-markdown">
                         <ReactMarkdown>{r.plain_english_summary}</ReactMarkdown>
                       </div>

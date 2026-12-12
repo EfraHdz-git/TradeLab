@@ -35,7 +35,7 @@ public class FundService
         // Cumulative P/L = ML trades historical + ALL experimental trades.
         // Matches MarketCloseService's all-time calc so the API and the weekly
         // investor email agree on fund value / NAV / per-investor balance.
-        var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? string.Empty;
+        var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? "299087495130306062";
         var mlCumulativePL = await connection.ExecuteScalarAsync<decimal?>(@"
             SELECT ISNULL(SUM(profit_loss), 0)
             FROM trades

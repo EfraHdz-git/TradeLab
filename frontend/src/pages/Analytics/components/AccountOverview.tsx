@@ -10,21 +10,21 @@ interface Props {
 const AccountOverview: React.FC<Props> = ({ data, allTimeBalance }) => {
   return (
     <div className="analytics-section">
-      <h3 className="analytics-section-title">Account Overview</h3>
+      <h3 className="analytics-section-title">Account overview</h3>
       <div className="account-overview-stack">
         <div className="overview-row">
-          <span className="overview-label">Total Invested</span>
+          <span className="overview-label">Total invested</span>
           <span className="overview-value">${fmt(data.initialCapital, 0)}</span>
         </div>
         <div className="overview-row">
-          <span className="overview-label">Current Balance</span>
+          <span className="overview-label">Current balance</span>
           <span className={`overview-value ${allTimeBalance >= data.initialCapital ? 'positive' : 'negative'}`}>
             ${fmt(allTimeBalance)}
           </span>
         </div>
         {data.navPerUnit !== undefined && (
           <div className="overview-row">
-            <span className="overview-label">NAV per Unit</span>
+            <span className="overview-label">NAV per unit</span>
             <span className={`overview-value ${data.navPerUnit >= 1 ? 'positive' : 'negative'}`}>
               ${data.navPerUnit.toFixed(6)}
             </span>
@@ -37,7 +37,7 @@ const AccountOverview: React.FC<Props> = ({ data, allTimeBalance }) => {
           </span>
         </div>
         <div className="overview-row">
-          <span className="overview-label">Period Return</span>
+          <span className="overview-label">Period return</span>
           <span className={`overview-value ${data.returnPct >= 0 ? 'positive' : 'negative'}`}>
             {data.returnPct >= 0 ? '+' : ''}{fmt(data.returnPct)}%
           </span>
@@ -45,7 +45,7 @@ const AccountOverview: React.FC<Props> = ({ data, allTimeBalance }) => {
         <div className="overview-row">
           <span className="overview-label">Record</span>
           <span className="overview-value">
-            {data.totalTrades} trades — {data.wins}W/{data.losses}L — {fmt(data.winRate, 1)}% WR
+            {data.totalTrades} trades · {data.wins}W/{data.losses}L · {fmt(data.winRate, 1)}% WR
           </span>
         </div>
       </div>

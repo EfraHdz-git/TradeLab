@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { AnalystReview } from '../../../types/monitor.types';
 import { formatTimeUTC6, formatDateTimeUTC6, formatFullDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import StatusText, { StatusType, OutcomeStatus, Direction, Chevron, EMPTY, toLabel } from './StatusText';
 
 interface Props {
   reviews: AnalystReview[];
@@ -9,21 +11,11 @@ interface Props {
   showDate?: boolean;  // Historical page shows MM/DD HH:MM; live monitor only HH:MM
 }
 
-const verdictClass = (verdict: string, failOpen: boolean): string => {
-  if (failOpen) return 'verdict-failclose';
-  if (verdict === 'BLOCK') return 'verdict-block';
-  if (verdict === 'ALLOW') return 'verdict-allow';
-  return 'verdict-other';
-};
-
-const outcomeClass = (outcome: string | null): string => {
-  if (!outcome) return 'outcome-pending';
-  if (outcome === 'WIN') return 'outcome-win';
-  if (outcome === 'LOSS') return 'outcome-loss';
-  if (outcome === 'BREAKEVEN') return 'outcome-be';
-  if (outcome === 'BLOCKED') return 'outcome-blocked';
-  if (outcome === 'NO_TRADE') return 'outcome-notrade';
-  return 'outcome-other';
+const verdictStatus = (verdict: string, failOpen: boolean): StatusType => {
+  if (failOpen) return 'warning';
+  if (verdict === 'BLOCK') return 'error';
+  if (verdict === 'ALLOW') return 'success';
+  return 'stopped';
 };
 
 const AnalystReviews: React.FC<Props> = ({ reviews, loading, onRefresh, showDate = false }) => {
@@ -43,7 +35,7 @@ const AnalystReviews: React.FC<Props> = ({ reviews, loading, onRefresh, showDate
     return (
       <div className="analyst-reviews-section">
         <div className="analyst-reviews-header">
-          <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+          <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
         </div>
         <p className="analyst-reviews-empty">No analyst reviews yet</p>
       </div>
@@ -54,7 +46,7 @@ const AnalystReviews: React.FC<Props> = ({ reviews, loading, onRefresh, showDate
     <div className="analyst-reviews-section">
       <div className="analyst-reviews-header">
         <span className="reviews-count">{reviews.length} reviews</span>
-        <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+        <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
       </div>
       <div className="analyst-reviews-table-wrap">
         <table className="analyst-reviews-table">
@@ -66,11 +58,11 @@ const AnalystReviews: React.FC<Props> = ({ reviews, loading, onRefresh, showDate
               <th>Instrument</th>
               <th>Dir</th>
               <th>Verdict</th>
-              <th className="hide-mobile">Conf</th>
-              <th className="hide-mobile">Tools</th>
-              <th className="hide-mobile">Lat</th>
+              <th className="hide-mobile num">Conf</th>
+              <th className="hide-mobile num">Tools</th>
+              <th className="hide-mobile num">Lat</th>
               <th>Outcome</th>
-              <th className="hide-mobile">P/L</th>
+              <th className="hide-mobile num">P/L</th>
             </tr>
           </thead>
           <tbody>
@@ -83,34 +75,26 @@ const AnalystReviews: React.FC<Props> = ({ reviews, loading, onRefresh, showDate
                     className={`review-row ${expanded ? 'review-row-expanded' : ''}`}
                     onClick={() => toggle(r.reviewId)}
                   >
-                    <td className="td-chevron">{expanded ? '▾' : '▸'}</td>
+                    <td className="td-chevron"><Chevron expanded={expanded} /></td>
                     <td className="td-time">{time}</td>
                     <td className="td-model">{r.strategy}</td>
                     <td className="td-mono">{r.instrument}</td>
+                    <td><Direction value={r.direction} /></td>
                     <td>
-                      <span className={`dir-tag ${r.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                        {r.direction}
-                      </span>
+                      <StatusText type={verdictStatus(r.verdict, r.failOpen)}>
+                        {r.failOpen ? 'Fail-close' : toLabel(r.verdict)}
+                      </StatusText>
                     </td>
-                    <td>
-                      <span className={`verdict-badge ${verdictClass(r.verdict, r.failOpen)}`}>
-                        {r.failOpen ? 'FAIL-CLOSE' : r.verdict}
-                      </span>
+                    <td className="td-mono hide-mobile num">
+                      {r.confidence != null ? `${Math.round(r.confidence * 100)}%` : EMPTY}
                     </td>
-                    <td className="td-mono hide-mobile">
-                      {r.confidence != null ? `${Math.round(r.confidence * 100)}%` : '—'}
+                    <td className="td-mono hide-mobile num">{r.toolsUsed ?? EMPTY}</td>
+                    <td className="td-mono hide-mobile num">
+                      {r.latencyMs != null ? `${(r.latencyMs / 1000).toFixed(1)}s` : EMPTY}
                     </td>
-                    <td className="td-mono hide-mobile">{r.toolsUsed ?? '—'}</td>
-                    <td className="td-mono hide-mobile">
-                      {r.latencyMs != null ? `${(r.latencyMs / 1000).toFixed(1)}s` : '—'}
-                    </td>
-                    <td>
-                      <span className={`outcome-badge ${outcomeClass(r.tradeOutcome)}`}>
-                        {r.tradeOutcome ?? 'PENDING'}
-                      </span>
-                    </td>
-                    <td className={`td-mono td-pl hide-mobile ${r.pnlUsd != null && r.pnlUsd < 0 ? 'pl-neg' : r.pnlUsd != null && r.pnlUsd > 0 ? 'pl-pos' : ''}`}>
-                      {r.pnlUsd != null ? `$${r.pnlUsd.toFixed(2)}` : '—'}
+                    <td><OutcomeStatus outcome={r.tradeOutcome} /></td>
+                    <td className={`td-mono td-pl hide-mobile num ${r.pnlUsd != null && r.pnlUsd < 0 ? 'pl-neg' : r.pnlUsd != null && r.pnlUsd > 0 ? 'pl-pos' : ''}`}>
+                      {r.pnlUsd != null ? `$${r.pnlUsd.toFixed(2)}` : EMPTY}
                     </td>
                   </tr>
                   {expanded && (

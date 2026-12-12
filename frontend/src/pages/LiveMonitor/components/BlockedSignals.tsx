@@ -1,19 +1,12 @@
 import React from 'react';
 import { BlockedSignal } from '../../../types/monitor.types';
 import { formatTimeUTC6, formatDateTimeUTC6 } from '../../../utils/formatters';
+import { Direction } from './StatusText';
 
 interface Props {
   signals: BlockedSignal[];
   showDate?: boolean;
 }
-
-const reasonClass = (reason: string): string => {
-  const r = reason.toLowerCase();
-  if (r.includes('counter')) return 'reason-counter';
-  if (r.includes('ema9') || r.includes('distance')) return 'reason-distance';
-  if (r.includes('cooldown')) return 'reason-cooldown';
-  return 'reason-other';
-};
 
 const BlockedSignals: React.FC<Props> = ({ signals, showDate = false }) => {
   if (signals.length === 0) {
@@ -37,7 +30,7 @@ const BlockedSignals: React.FC<Props> = ({ signals, showDate = false }) => {
               <th>Model</th>
               <th>Dir</th>
               <th>Event</th>
-              <th>Score</th>
+              <th className="num">Score</th>
               <th>Reason</th>
             </tr>
           </thead>
@@ -48,14 +41,10 @@ const BlockedSignals: React.FC<Props> = ({ signals, showDate = false }) => {
                 <tr key={i}>
                   <td className="td-mono">{time}</td>
                   <td className="td-model">{s.model}</td>
-                  <td>
-                    <span className={`dir-tag ${s.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                      {s.direction}
-                    </span>
-                  </td>
+                  <td><Direction value={s.direction} /></td>
                   <td className="td-event">{s.eventType}</td>
-                  <td className="td-mono">{s.score.toFixed(2)}</td>
-                  <td><span className={`reason-badge ${reasonClass(s.reason)}`}>{s.reason}</span></td>
+                  <td className="td-mono num">{s.score.toFixed(2)}</td>
+                  <td className="td-reason">{s.reason}</td>
                 </tr>
               );
             })}

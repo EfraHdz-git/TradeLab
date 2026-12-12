@@ -148,7 +148,7 @@ public class MarketCloseService : BackgroundService
             var allWeekTrades = weekTrades.ToList();
 
             // Filter to system trades only (exclude manual account)
-            var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? string.Empty;
+            var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? "299087495130306062";
             var systemTrades = allWeekTrades
                 .Where(t => !string.IsNullOrEmpty((string)(t.account_id ?? "")) && (string)(t.account_id ?? "") != manualAccountId)
                 .ToList();
@@ -895,8 +895,8 @@ public class MarketCloseService : BackgroundService
             var awsAccessKeyId = _configuration["AWS:AccessKeyId"];
             var awsSecretAccessKey = _configuration["AWS:SecretAccessKey"];
             var awsRegion = _configuration["AWS:Region"] ?? "us-east-2";
-            var fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@example.com";
-            var toEmail = _configuration["AWS:SES:ToEmail"] ?? "owner@example.com";
+            var fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@codetrend.mx";
+            var toEmail = _configuration["AWS:SES:ToEmail"] ?? "admin@codetrend.com";
             var ccEmails = _configuration["AWS:SES:CcEmails"] ?? "";
 
             List<string> toAddresses;
@@ -1059,7 +1059,7 @@ public class MarketCloseService : BackgroundService
             new { MondayDate = mondayDate, FridayDate = fridayDate });
 
         var allWeekTrades = weekTrades.ToList();
-        var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? string.Empty;
+        var manualAccountId = _configuration["CapitalCom:ManualAccountId"] ?? "299087495130306062";
         var systemTrades = allWeekTrades
             .Where(t => !string.IsNullOrEmpty((string)(t.account_id ?? "")) && (string)(t.account_id ?? "") != manualAccountId)
             .ToList();

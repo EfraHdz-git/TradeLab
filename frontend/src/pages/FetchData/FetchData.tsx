@@ -62,7 +62,7 @@ const FetchData: React.FC = () => {
         setCurrentPage(1); // Reset to first page
       } else {
         setCandles([]);
-        setModalTitle('Failed to Load Candles');
+        setModalTitle('Failed to load candles');
         setModalVariant('error');
         setModalContent(
           <div className="error-message">
@@ -86,7 +86,7 @@ const FetchData: React.FC = () => {
         errorMessage = error.message;
       }
 
-      setModalTitle('Failed to Load Candles');
+      setModalTitle('Failed to load candles');
       setModalVariant('error');
       setModalContent(<div className="error-message">{errorMessage}</div>);
       setShowModal(true);
@@ -121,7 +121,7 @@ const FetchData: React.FC = () => {
           <div className="fetch-data-summary">
             <div className="summary-cards-grid">
               <div className="summary-card">
-                <span className="summary-label">Candles Fetched</span>
+                <span className="summary-label">Candles fetched</span>
                 <span className="summary-value success-text">{candlesStored}</span>
               </div>
               <div className="summary-card">
@@ -134,14 +134,14 @@ const FetchData: React.FC = () => {
               </div>
             </div>
             {result.message && (
-              <div style={{ marginTop: '1rem', color: '#636e72', textAlign: 'center' }}>
+              <div className="summary-message">
                 {result.message}
               </div>
             )}
           </div>
         );
 
-        setModalTitle('Data Fetched Successfully');
+        setModalTitle('Data fetched');
         setModalVariant('success');
         setModalContent(content);
         setShowModal(true);
@@ -149,7 +149,7 @@ const FetchData: React.FC = () => {
         // Reload candles table after fetching new data
         loadCandles();
       } else {
-        setModalTitle('Fetch Failed');
+        setModalTitle('Fetch failed');
         setModalVariant('error');
         setModalContent(
           <div className="error-message">
@@ -172,7 +172,7 @@ const FetchData: React.FC = () => {
         errorMessage = error.message;
       }
 
-      setModalTitle('Fetch Failed');
+      setModalTitle('Fetch failed');
       setModalVariant('error');
       setModalContent(<div className="error-message">{errorMessage}</div>);
       setShowModal(true);
@@ -184,7 +184,7 @@ const FetchData: React.FC = () => {
   return (
     <div className="fetch-data-page">
       <div className="page-header">
-        <h2>Fetch Historical Data</h2>
+        <h2>Fetch historical data</h2>
         <p className="page-description">Download historical market data from IG Markets for backtesting</p>
       </div>
 
@@ -198,7 +198,7 @@ const FetchData: React.FC = () => {
               value: i.epic,
               label: `${i.name} (${i.epic})`
             }))}
-            placeholder="Select Instrument"
+            placeholder="Select instrument"
           />
 
           <Dropdown
@@ -209,11 +209,11 @@ const FetchData: React.FC = () => {
               value: r.value,
               label: r.label
             }))}
-            placeholder="Select Resolution"
+            placeholder="Select resolution"
           />
 
           <div className="date-input-container">
-            <label>From Date</label>
+            <label>From date</label>
             <input
               type="date"
               value={fetchFromDate}
@@ -223,7 +223,7 @@ const FetchData: React.FC = () => {
           </div>
 
           <div className="date-input-container">
-            <label>To Date</label>
+            <label>To date</label>
             <input
               type="date"
               value={fetchToDate}
@@ -240,56 +240,58 @@ const FetchData: React.FC = () => {
           disabled={fetchLoading || !fetchInstrument || !fetchResolution}
           variant="secondary"
         >
-          Fetch Data
+          Fetch data
         </Button>
       </div>
 
       {candles.length > 0 && (
         <div className="candles-table-card">
-          <h3>Recent Candles ({candles.length} candles)</h3>
+          <h3>Recent candles <span className="table-counter">({candles.length})</span></h3>
           {candlesLoading ? (
             <div className="loading-text">Loading candles...</div>
           ) : (
             <>
-              <table className="candles-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>Open</th>
-                    <th>High</th>
-                    <th>Low</th>
-                    <th>Close</th>
-                    <th>Volume</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {candles
-                    .slice((currentPage - 1) * candlesPerPage, currentPage * candlesPerPage)
-                    .map((candle, index) => (
-                      <tr key={candle.candle_id || index}>
-                        <td>{(() => {
-                          // Ensure the timestamp is treated as UTC by appending 'Z' if not present
-                          const timestamp = candle.timestamp.endsWith('Z') ? candle.timestamp : candle.timestamp + 'Z';
-                          return new Date(timestamp).toLocaleString('en-US', {
-                            timeZone: 'America/Mexico_City',
-                            year: 'numeric',
-                            month: '2-digit',
-                            day: '2-digit',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            second: '2-digit',
-                            hour12: false
-                          });
-                        })()}</td>
-                        <td>${candle.open_price?.toFixed(4) || '0.0000'}</td>
-                        <td>${candle.high_price?.toFixed(4) || '0.0000'}</td>
-                        <td>${candle.low_price?.toFixed(4) || '0.0000'}</td>
-                        <td>${candle.close_price?.toFixed(4) || '0.0000'}</td>
-                        <td>{candle.volume || 0}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
+              <div className="candles-table-scroll">
+                <table className="candles-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th className="num">Open</th>
+                      <th className="num">High</th>
+                      <th className="num">Low</th>
+                      <th className="num">Close</th>
+                      <th className="num">Volume</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {candles
+                      .slice((currentPage - 1) * candlesPerPage, currentPage * candlesPerPage)
+                      .map((candle, index) => (
+                        <tr key={candle.candle_id || index}>
+                          <td>{(() => {
+                            // Ensure the timestamp is treated as UTC by appending 'Z' if not present
+                            const timestamp = candle.timestamp.endsWith('Z') ? candle.timestamp : candle.timestamp + 'Z';
+                            return new Date(timestamp).toLocaleString('en-US', {
+                              timeZone: 'America/Mexico_City',
+                              year: 'numeric',
+                              month: '2-digit',
+                              day: '2-digit',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              second: '2-digit',
+                              hour12: false
+                            });
+                          })()}</td>
+                          <td className="num">${candle.open_price?.toFixed(4) || '0.0000'}</td>
+                          <td className="num">${candle.high_price?.toFixed(4) || '0.0000'}</td>
+                          <td className="num">${candle.low_price?.toFixed(4) || '0.0000'}</td>
+                          <td className="num">${candle.close_price?.toFixed(4) || '0.0000'}</td>
+                          <td className="num">{candle.volume || 0}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
 
               {Math.ceil(candles.length / candlesPerPage) > 1 && (
                 <div className="pagination">

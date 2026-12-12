@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { backtestApi } from '../../services/api';
+import Icon from '../common/Icon';
+import '../common/Button.css';
 import './AIInsights.css';
 
 interface AIInsightsProps {
@@ -46,38 +48,43 @@ const AIInsights: React.FC<AIInsightsProps> = ({ backtestId, cachedInsights, onI
 
   if (!backtestId) {
     return (
-      <>
+      <div className="ai-insights">
         <div className="insights-header">
-          <h3>AI Insights</h3>
+          <h2>AI insights</h2>
         </div>
         <div className="no-data">
           Run or load a backtest to get AI analysis.
         </div>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="ai-insights">
       <div className="insights-header">
-        <h3>AI Insights{dateRange}</h3>
+        <h2>AI insights{dateRange}</h2>
       </div>
 
       {loading && (
         <div className="loading-state">
-          <div className="spinner"></div>
-          <p>Analyzing backtest with OpenAI GPT-4o...</p>
+          <span className="loading-row">
+            <span className="spinner" aria-hidden="true"></span>
+            <span>Analyzing backtest with OpenAI GPT-4o...</span>
+          </span>
           <p className="loading-note">This may take 10-20 seconds</p>
         </div>
       )}
 
       {error && (
-        <div className="error-state">
-          <h4>Error</h4>
-          <p>{error}</p>
-          <button onClick={fetchInsights} className="retry-button">
-            Try Again
-          </button>
+        <div className="error-state" role="alert">
+          <Icon name="status-negative" />
+          <div>
+            <h3>Error</h3>
+            <p>{error}</p>
+            <button onClick={fetchInsights} className="btn btn-secondary retry-button">
+              Try again
+            </button>
+          </div>
         </div>
       )}
 
@@ -87,7 +94,7 @@ const AIInsights: React.FC<AIInsightsProps> = ({ backtestId, cachedInsights, onI
             {insights.split('\n').map((line, index) => {
               // Check if line is a header (starts with ##)
               if (line.startsWith('## ')) {
-                return <h4 key={index} className="insight-section-title">{line.replace('## ', '')}</h4>;
+                return <h3 key={index} className="insight-section-title">{line.replace('## ', '')}</h3>;
               }
               // Check if line is a numbered list item
               else if (line.match(/^\d+\./)) {
@@ -95,7 +102,7 @@ const AIInsights: React.FC<AIInsightsProps> = ({ backtestId, cachedInsights, onI
               }
               // Check if line is a bullet point
               else if (line.startsWith('- ')) {
-                return <p key={index} className="bullet-item">{line}</p>;
+                return <p key={index} className="bullet-item">{line.slice(2)}</p>;
               }
               // Check if line is bold text (starts with **)
               else if (line.startsWith('**')) {
@@ -111,7 +118,7 @@ const AIInsights: React.FC<AIInsightsProps> = ({ backtestId, cachedInsights, onI
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

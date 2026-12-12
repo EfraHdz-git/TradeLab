@@ -1,4 +1,5 @@
 import React from 'react';
+import StatusText from './StatusText';
 
 interface MonitorSummaryProps {
   isConnected: boolean;
@@ -16,9 +17,14 @@ const MonitorSummary: React.FC<MonitorSummaryProps> = ({ isConnected, totalPosit
   return (
     <div className="monitor-summary">
       <div className="summary-left">
-        <span className={`status-badge ${isConnected ? 'status-live' : 'status-connecting'}`}>
-          {isConnected ? 'LIVE' : 'CONNECTING...'}
-        </span>
+        {isConnected ? (
+          <span className="status-indicator success monitor-live">
+            <span className="live-dot" aria-hidden="true" />
+            Live
+          </span>
+        ) : (
+          <StatusText type="pending">Connecting</StatusText>
+        )}
         <span className="summary-positions">{totalPositions} position{totalPositions !== 1 ? 's' : ''}</span>
       </div>
       <div className="summary-right">

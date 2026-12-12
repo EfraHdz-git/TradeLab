@@ -24,7 +24,7 @@ BEGIN
         direction     NVARCHAR(10)  NOT NULL,  -- BUY | SELL | NONE
         set_at        DATETIME2     NOT NULL CONSTRAINT DF_bias_set_at DEFAULT SYSUTCDATETIME(),
         expires_at    DATETIME2     NOT NULL,
-        set_by        NVARCHAR(100) NULL,      -- user identifier (single-operator deployments use a fixed id)
+        set_by        NVARCHAR(100) NULL,      -- user identifier (currently always 'efraim')
         notes         NVARCHAR(500) NULL,      -- optional free-text rationale
         CONSTRAINT CK_bias_direction CHECK (direction IN ('BUY', 'SELL', 'NONE')),
         CONSTRAINT CK_bias_expires_after_set CHECK (expires_at > set_at)

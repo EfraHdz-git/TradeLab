@@ -142,15 +142,7 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
         'reason_confirmed_bounce_long',
         'reason_confirmed_rejection_short',
         'reason_rsi_overbought_confirmed',
-        'reason_rsi_oversold_confirmed',
-        'reason_ema9_bounce_long',
-        'reason_ema9_rejection_short',
-        'reason_ema50_bounce_long',
-        'reason_ema50_rejection_short',
-        'reason_ema9_bounce_long',
-        'reason_ema9_rejection_short',
-        'reason_ema50_bounce_long',
-        'reason_ema50_rejection_short',
+        'reason_rsi_oversold_confirmed'
     ]
     for reason in expected_reasons:
         if reason not in df.columns:
@@ -206,9 +198,5 @@ def get_feature_columns():
         'reason_confirmed_bounce_long',
         'reason_confirmed_rejection_short',
         'reason_rsi_overbought_confirmed',
-        'reason_rsi_oversold_confirmed',
-        'reason_ema9_bounce_long',
-        'reason_ema9_rejection_short',
-        'reason_ema50_bounce_long',
-        'reason_ema50_rejection_short',
+        'reason_rsi_oversold_confirmed'
     ]

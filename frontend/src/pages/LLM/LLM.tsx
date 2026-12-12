@@ -11,9 +11,9 @@ type LLMTab = 'entry-reviews' | 'triggers' | 'exit-reviews';
 
 /** Dedicated page for the experimental LLM-driven scout (NG / OIL / US500).
  *
- * Top:    Daily Direction — human-in-the-loop bias setter (gates all entries)
+ * Top:    Daily Direction: human-in-the-loop bias setter (gates all entries)
  * Middle: KPI cards + scope/instrument filters (shared across tabs)
- * Bottom: Three tabs — Entry Reviews / Triggers / Exit Reviews
+ * Bottom: Three tabs: Entry Reviews / Triggers / Exit Reviews
  */
 const LLM: React.FC = () => {
   const [scope, setScope] = useState<Scope>('today');
@@ -23,7 +23,7 @@ const LLM: React.FC = () => {
   return (
     <div className="llm-page">
       <header className="llm-header">
-        <h1>LLM Scout</h1>
+        <h1>LLM scout</h1>
         <p className="llm-subtitle">
           Human-in-the-loop structural trading across NATURALGAS, OIL_CRUDE, US500.
           You set the daily direction; the LLM finds the entry, sizes the trade,
@@ -55,7 +55,7 @@ const LLM: React.FC = () => {
             className={`monitor-tab ${activeTab === 'entry-reviews' ? 'tab-active' : ''}`}
             onClick={() => setActiveTab('entry-reviews')}
           >
-            Entry Reviews
+            Entry reviews
           </button>
           <button
             className={`monitor-tab ${activeTab === 'triggers' ? 'tab-active' : ''}`}
@@ -67,7 +67,7 @@ const LLM: React.FC = () => {
             className={`monitor-tab ${activeTab === 'exit-reviews' ? 'tab-active' : ''}`}
             onClick={() => setActiveTab('exit-reviews')}
           >
-            Exit Reviews
+            Exit reviews
           </button>
         </div>
 

@@ -22,8 +22,8 @@ public class EmailNotificationService
         var accessKey = _configuration["AWS:AccessKeyId"];
         var secretKey = _configuration["AWS:SecretAccessKey"];
         var region = _configuration["AWS:Region"];
-        _fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@example.com";
-        var toEmail = _configuration["AWS:SES:ToEmail"] ?? "owner@example.com";
+        _fromEmail = _configuration["AWS:SES:FromEmail"] ?? "noreply@codetrend.mx";
+        var toEmail = _configuration["AWS:SES:ToEmail"] ?? "admin@codetrend.com";
         var ccEmails = _configuration["AWS:SES:CcEmails"] ?? "";
         _toAddresses = new List<string> { toEmail };
         if (!string.IsNullOrWhiteSpace(ccEmails))

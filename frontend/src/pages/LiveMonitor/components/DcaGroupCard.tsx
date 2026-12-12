@@ -2,6 +2,7 @@ import React from 'react';
 import { DcaGroupCard } from '../../../types/monitor.types';
 import RProgressBar from './RProgressBar';
 import DcaProgressBar from './DcaProgressBar';
+import StatusText, { toLabel } from './StatusText';
 
 interface Props {
   group: DcaGroupCard;
@@ -12,13 +13,13 @@ const DcaGroupCardComponent: React.FC<Props> = ({ group }) => {
   const isProfit = group.groupPL >= 0;
   const isBuilding = group.dcaStatus === 'BUILDING';
 
-  const tierLabel = group.tier === 0 ? 'No Tier' : group.tier === 1 ? 'Tier 1' : `Tier ${group.tier}`;
-  const tierClass = group.tier === 0 ? 'tier-none' : group.tier === 1 ? 'tier-1' : 'tier-2';
+  const tierLabel = group.tier === 0 ? 'No tier' : group.tier === 1 ? 'Tier 1' : `Tier ${group.tier}`;
+  const tierStatus = group.tier === 0 ? 'stopped' : group.tier === 1 ? 'warning' : 'success';
 
   const decimals = group.avgEntryPrice < 10 ? 5 : 2;
 
   return (
-    <div className={`position-card ${isProfit ? 'card-profit' : 'card-loss'}`}>
+    <div className="position-card">
       <div className="card-header">
         <div className="card-model">
           {group.model}
@@ -27,11 +28,11 @@ const DcaGroupCardComponent: React.FC<Props> = ({ group }) => {
           </span>
         </div>
         <div className="card-header-right">
-          <span className={`dca-status-badge ${isBuilding ? 'dca-building' : 'dca-active'}`}>
-            {group.dcaStatus}
-          </span>
+          <StatusText type={isBuilding ? 'warning' : 'success'}>
+            {toLabel(group.dcaStatus)}
+          </StatusText>
           <span className={`direction-badge ${isBuy ? 'dir-buy' : 'dir-sell'}`}>
-            {group.direction}
+            {toLabel(group.direction)}
           </span>
         </div>
       </div>
@@ -40,7 +41,7 @@ const DcaGroupCardComponent: React.FC<Props> = ({ group }) => {
 
       <div className="card-prices">
         <div className="price-row">
-          <span className="price-label">Avg Entry</span>
+          <span className="price-label">Avg entry</span>
           <span className="price-value">{group.avgEntryPrice.toFixed(decimals)}</span>
         </div>
         <div className="price-row">
@@ -68,12 +69,12 @@ const DcaGroupCardComponent: React.FC<Props> = ({ group }) => {
 
       <div className="card-details">
         <div className="detail-row">
-          <span className={`tier-badge ${tierClass}`}>{tierLabel}</span>
+          <StatusText type={tierStatus}>{tierLabel}</StatusText>
           <span className="detail-value">R = ${group.groupRValue.toFixed(0)}</span>
         </div>
         {isBuilding && group.dcaStopProximityR != null && (
           <div className="detail-row">
-            <span className="detail-label">To Stop</span>
+            <span className="detail-label">To stop</span>
             <span className="detail-value dca-stop-proximity">{group.dcaStopProximityR.toFixed(2)}R</span>
           </div>
         )}
@@ -90,7 +91,7 @@ const DcaGroupCardComponent: React.FC<Props> = ({ group }) => {
           </div>
         )}
         <div className="detail-row">
-          <span className="detail-label">Total Size</span>
+          <span className="detail-label">Total size</span>
           <span className="detail-value">{group.totalSize}</span>
         </div>
         <div className="detail-row">

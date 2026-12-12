@@ -159,14 +159,14 @@ const LoadBacktest: React.FC = () => {
   return (
     <div className="load-backtest-page">
       <div className="page-header">
-        <h2>Load Existing Backtest</h2>
+        <h1>Load existing backtest</h1>
         <p className="page-description">Select a backtest to view its results, analyze performance, and get AI insights</p>
       </div>
 
       <div className="backtest-selector-card">
         <div className="selector-content">
           <Dropdown
-            label="Select Backtest"
+            label="Backtest"
             value={selectedBacktest}
             onChange={setSelectedBacktest}
             options={backtestOptions}
@@ -179,7 +179,7 @@ const LoadBacktest: React.FC = () => {
               loading={loading}
               disabled={loading || !selectedBacktest}
             >
-              Load Backtest
+              Load backtest
             </Button>
 
             <Button
@@ -187,7 +187,6 @@ const LoadBacktest: React.FC = () => {
               variant="secondary"
               loading={loading}
               disabled={loading || !selectedBacktest}
-              className="delete-btn"
             >
               Delete
             </Button>
@@ -197,7 +196,7 @@ const LoadBacktest: React.FC = () => {
 
       <ConfirmDialog
         isOpen={showDeleteDialog}
-        title="Delete Backtest"
+        title="Delete backtest"
         message={`Are you sure you want to delete backtest #${selectedBacktest}? This action cannot be undone and all associated data will be permanently removed.`}
         confirmText="Delete"
         cancelText="Cancel"
@@ -208,18 +207,18 @@ const LoadBacktest: React.FC = () => {
 
       {(trades.length > 0 || candles.length > 0) && (
         <div className="results-section">
-          <div className="results-tabs-header">
+          <div className="results-tabs-header" role="tablist">
             <button
               className={`results-tab-button ${activeTab === 'chart' ? 'active' : ''}`}
               onClick={() => setActiveTab('chart')}
             >
-              Chart View
+              Chart view
             </button>
             <button
               className={`results-tab-button ${activeTab === 'trades' ? 'active' : ''}`}
               onClick={() => setActiveTab('trades')}
             >
-              Trade History
+              Trade history
             </button>
             <button
               className={`results-tab-button ${activeTab === 'analysis' ? 'active' : ''}`}
@@ -231,7 +230,7 @@ const LoadBacktest: React.FC = () => {
               className={`results-tab-button ${activeTab === 'ai' ? 'active' : ''}`}
               onClick={() => setActiveTab('ai')}
             >
-              AI Insights
+              AI insights
             </button>
           </div>
 

@@ -1,0 +1,10 @@
+:80 {
+	root * /srv
+	encode gzip
+	@static path *.js *.css *.png *.jpg *.jpeg *.gif *.ico *.svg *.woff *.woff2 *.ttf *.eot
+	header @static Cache-Control "public, max-age=31536000, immutable"
+	header X-Frame-Options "SAMEORIGIN"
+	header X-Content-Type-Options "nosniff"
+	try_files {path} /index.html
+	file_server
+}

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createChart, IChartApi, CandlestickSeries, LineSeries, UTCTimestamp, createSeriesMarkers } from 'lightweight-charts';
 import { TradeDetail } from '../../types';
+import { useTheme } from '../../context/ThemeContext';
+import Icon from '../common/Icon';
 import './TradingChart.css';
 
 interface CandleData {
@@ -19,7 +21,24 @@ interface TradingChartProps {
   dateRange?: string;
 }
 
+// Chart chrome follows the theme tokens; candle and marker colors stay fixed.
+const readChartTheme = () => {
+  const css = getComputedStyle(document.documentElement);
+  const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  return {
+    layout: {
+      background: { color: token('--bg-surface', '#ffffff') },
+      textColor: token('--text-secondary', '#656871'),
+    },
+    grid: {
+      vertLines: { color: token('--border-secondary', '#ebebf0') },
+      horzLines: { color: token('--border-secondary', '#ebebf0') },
+    },
+  };
+};
+
 const TradingChart: React.FC<TradingChartProps> = ({ trades, candles, dateRange }) => {
+  const { theme } = useTheme();
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -33,14 +52,7 @@ const TradingChart: React.FC<TradingChartProps> = ({ trades, candles, dateRange 
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
       height: chartHeight,
-      layout: {
-        background: { color: '#ffffff' },
-        textColor: '#333',
-      },
-      grid: {
-        vertLines: { color: '#e1e1e1' },
-        horzLines: { color: '#e1e1e1' },
-      },
+      ...readChartTheme(),
     });
 
     chartRef.current = chart;
@@ -106,19 +118,29 @@ const TradingChart: React.FC<TradingChartProps> = ({ trades, candles, dateRange 
 
     return () => {
       chart.remove();
+      chartRef.current = null;
     };
   }, [trades, candles, isFullscreen]);
+
+  // Re-apply theme colors after the theme provider has updated data-theme.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      chartRef.current?.applyOptions(readChartTheme());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [theme]);
 
   return (
     <div className={isFullscreen ? 'fullscreen-wrapper' : ''}>
       <div className="chart-header">
-        <h3>Price Chart with Trade Markers{dateRange}</h3>
+        <h3>Price chart with trade markers{dateRange}</h3>
         <button
           className="expand-button"
           onClick={() => setIsFullscreen(!isFullscreen)}
-          title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+          title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+          aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
         >
-          {isFullscreen ? '✕' : '⛶'}
+          <Icon name={isFullscreen ? 'minimize' : 'maximize'} />
         </button>
       </div>
       <div ref={chartContainerRef} className="chart-container" />

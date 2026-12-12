@@ -39,19 +39,19 @@ const TimePeriodFilter: React.FC<Props> = ({ activePeriod, dateRange, onPeriodCh
           className={`filter-btn ${activePeriod === 'all_time' ? 'active' : ''}`}
           onClick={handleAllTime}
         >
-          All Time
+          All time
         </button>
         <button
           className={`filter-btn ${activePeriod === 'this_month' ? 'active' : ''}`}
           onClick={handleThisMonth}
         >
-          This Month
+          This month
         </button>
         <button
           className={`filter-btn ${activePeriod === 'this_week' ? 'active' : ''}`}
           onClick={handleThisWeek}
         >
-          This Week
+          This week
         </button>
         <button
           className={`filter-btn ${activePeriod === 'today' ? 'active' : ''}`}

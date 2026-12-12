@@ -2,17 +2,18 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   scoutApi, ScoutOpenTrade, ScoutInstrument, INSTRUMENT_DISPLAY,
 } from '../../services/api';
+import Icon from '../../components/common/Icon';
 
 const fmtPx = (n: number | null | undefined, digits = 4): string =>
-  n == null ? '—' : n.toFixed(digits);
+  n == null ? '-' : n.toFixed(digits);
 
 const fmtPL = (n: number | null | undefined): string => {
-  if (n == null) return '—';
+  if (n == null) return '-';
   return `${n >= 0 ? '+' : ''}${n.toFixed(2)}`;
 };
 
 const heldLabel = (h: number | null): string => {
-  if (h == null) return '—';
+  if (h == null) return '-';
   if (h < 1) return `${Math.round(h * 60)}m`;
   return `${h.toFixed(1)}h`;
 };
@@ -63,7 +64,7 @@ const OpenPositions: React.FC = () => {
     }
   };
 
-  // Empty state — don't render the section at all if no opens.
+  // Empty state: don't render the section at all if no opens.
   // Caller (LLM.tsx) can choose to hide the section title too if desired.
   if (!loading && trades.length === 0 && !error) {
     return null;
@@ -73,15 +74,20 @@ const OpenPositions: React.FC = () => {
     <div className="open-positions-section">
       <div className="open-positions-header">
         <h2 className="open-positions-title">
-          Open Positions
+          Open positions
           {trades.length > 0 && <span className="open-positions-count"> ({trades.length})</span>}
         </h2>
         <button className="reviews-refresh-btn" onClick={fetch} disabled={loading}>
-          {loading ? '...' : '↻ Refresh'}
+          {loading ? 'Loading...' : <span className="llm-refresh-label"><Icon name="refresh" />Refresh</span>}
         </button>
       </div>
 
-      {error && <div className="advisor-error"><strong>Error:</strong> {error}</div>}
+      {error && (
+        <div className="advisor-error">
+          <Icon name="status-negative" />
+          <span><strong>Error:</strong> {error}</span>
+        </div>
+      )}
 
       <div className="open-positions-list">
         {trades.map(t => {
@@ -91,10 +97,10 @@ const OpenPositions: React.FC = () => {
           return (
             <div key={t.trade_id} className={`open-position-card ${plPositive ? 'op-positive' : 'op-negative'}`}>
               <div className="op-row-top">
-                <span className="instrument-badge">
+                <strong className="op-instrument">
                   {INSTRUMENT_DISPLAY[t.instrument as ScoutInstrument] || t.instrument}
-                </span>
-                <span className={`op-direction ${directionClass(t.direction)}`}>{t.direction}</span>
+                </strong>
+                <span className={`op-direction ${directionClass(t.direction)}`}>{t.direction === 'BUY' ? 'Buy' : t.direction === 'SELL' ? 'Sell' : t.direction}</span>
                 <strong className="op-entry">@ ${fmtPx(t.entry_price)}</strong>
                 <span className="trigger-meta">size {t.size}</span>
                 <span className="trigger-meta">held {heldLabel(t.hours_held)}</span>
@@ -102,8 +108,9 @@ const OpenPositions: React.FC = () => {
                   <span className="trigger-meta trigger-meta-dim">{t.entry_setup_type}</span>
                 )}
                 {t.broker_status !== 'found' && t.broker_status !== 'found_via_fallback' && (
-                  <span className="trigger-meta" style={{ color: '#f1c40f' }}>
-                    broker: {t.broker_status}
+                  <span className="status-indicator warning">
+                    <Icon name="status-warning" />
+                    Broker: {t.broker_status}
                   </span>
                 )}
               </div>
@@ -123,7 +130,7 @@ const OpenPositions: React.FC = () => {
                 </div>
                 <div className="op-stat">
                   <div className="op-stat-label">TP2</div>
-                  <div className="op-stat-value">{t.take_profit_2 != null ? `$${fmtPx(t.take_profit_2)}` : '—'}</div>
+                  <div className="op-stat-value">{t.take_profit_2 != null ? `$${fmtPx(t.take_profit_2)}` : '-'}</div>
                 </div>
                 <div className="op-stat op-stat-pl">
                   <div className="op-stat-label">Unrealized P/L</div>

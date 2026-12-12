@@ -1083,7 +1083,7 @@ For MINUTE_15 timeframe with 500 units:
 Provide your analysis focusing on what the data reveals about this strategy's behavior and performance.";
 
             // Call OpenAI API
-            var openAiApiKey = _configuration["OpenAI:ApiKey"] ?? throw new InvalidOperationException("OpenAI:ApiKey is not configured");
+            var openAiApiKey = _configuration["OpenAI:ApiKey"] ?? "";
 
             using var httpClient = new HttpClient();
             httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {openAiApiKey}");

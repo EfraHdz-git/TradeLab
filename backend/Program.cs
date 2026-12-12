@@ -146,7 +146,7 @@ app.UseSwagger(c =>
         if (httpReq.Path.StartsWithSegments("/swagger"))
         {
             var pathBase = httpReq.Headers["X-Forwarded-Prefix"].FirstOrDefault();
-            if (string.IsNullOrEmpty(pathBase) && host.Contains("api.example.com"))
+            if (string.IsNullOrEmpty(pathBase) && host.Contains("api.codetrend.com"))
             {
                 // Running behind reverse proxy at /tradelab
                 swagger.Servers = new List<Microsoft.OpenApi.Models.OpenApiServer>

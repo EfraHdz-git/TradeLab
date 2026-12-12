@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { AdvisorAnalysisRow } from '../../../services/api';
 import { formatTimeUTC6, formatDateTimeUTC6, formatFullDateTimeUTC6 } from '../../../utils/formatters';
+import Icon from '../../../components/common/Icon';
+import StatusText, { StatusType, Direction, Chevron, EMPTY, toLabel } from './StatusText';
 
 interface Props {
   analyses: AdvisorAnalysisRow[];
@@ -10,10 +12,10 @@ interface Props {
   showDate?: boolean;
 }
 
-const statusClass = (status: string): string => {
-  if (status === 'ok') return 'verdict-allow';
-  if (status === 'timeout') return 'verdict-failclose';
-  return 'verdict-block';
+const statusType = (status: string): StatusType => {
+  if (status === 'ok') return 'success';
+  if (status === 'timeout') return 'warning';
+  return 'error';
 };
 
 const AdvisorAnalyses: React.FC<Props> = ({ analyses, loading, onRefresh, showDate = false }) => {
@@ -32,7 +34,7 @@ const AdvisorAnalyses: React.FC<Props> = ({ analyses, loading, onRefresh, showDa
     return (
       <div className="analyst-reviews-section">
         <div className="analyst-reviews-header">
-          <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+          <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
         </div>
         <p className="analyst-reviews-empty">
           No advisor analyses in this window. Run one from the <strong>Advisor</strong> page.
@@ -45,7 +47,7 @@ const AdvisorAnalyses: React.FC<Props> = ({ analyses, loading, onRefresh, showDa
     <div className="analyst-reviews-section">
       <div className="analyst-reviews-header">
         <span className="reviews-count">{analyses.length} analyses</span>
-        <button className="reviews-refresh-btn" onClick={onRefresh}>↻ Refresh</button>
+        <button className="reviews-refresh-btn" onClick={onRefresh}><Icon name="refresh" />Refresh</button>
       </div>
       <div className="analyst-reviews-table-wrap">
         <table className="analyst-reviews-table">
@@ -58,8 +60,8 @@ const AdvisorAnalyses: React.FC<Props> = ({ analyses, loading, onRefresh, showDa
               <th>Position</th>
               <th>Status</th>
               <th className="hide-mobile">PDF</th>
-              <th className="hide-mobile">Tools</th>
-              <th className="hide-mobile">Lat</th>
+              <th className="hide-mobile num">Tools</th>
+              <th className="hide-mobile num">Lat</th>
             </tr>
           </thead>
           <tbody>
@@ -72,32 +74,28 @@ const AdvisorAnalyses: React.FC<Props> = ({ analyses, loading, onRefresh, showDa
                     className={`review-row ${expanded ? 'review-row-expanded' : ''}`}
                     onClick={() => toggle(a.id)}
                   >
-                    <td className="td-chevron">{expanded ? '▾' : '▸'}</td>
+                    <td className="td-chevron"><Chevron expanded={expanded} /></td>
                     <td className="td-time">{time}</td>
                     <td className="td-mono">{a.instrument}</td>
-                    <td>
-                      <span className={`dir-tag ${a.direction === 'BUY' ? 'dir-buy' : 'dir-sell'}`}>
-                        {a.direction}
-                      </span>
-                    </td>
+                    <td><Direction value={a.direction} /></td>
                     <td className="td-mono">
                       {a.has_position
                         ? `${a.position_side} @ ${a.entry_price ?? '?'}`
-                        : <span className="dim">—</span>}
+                        : <span className="dim">{EMPTY}</span>}
                     </td>
                     <td>
-                      <span className={`verdict-badge ${statusClass(a.status)}`}>
-                        {a.status === 'ok' ? 'OK' : a.status.toUpperCase()}
-                      </span>
+                      <StatusText type={statusType(a.status)}>
+                        {a.status === 'ok' ? 'OK' : toLabel(a.status)}
+                      </StatusText>
                     </td>
                     <td className="td-mono hide-mobile">
                       {a.used_uploaded_report
                         ? (a.pdf_report_date ?? 'yes')
-                        : <span className="dim">—</span>}
+                        : <span className="dim">{EMPTY}</span>}
                     </td>
-                    <td className="td-mono hide-mobile">{a.tools_used ?? '—'}</td>
-                    <td className="td-mono hide-mobile">
-                      {a.latency_ms != null ? `${(a.latency_ms / 1000).toFixed(1)}s` : '—'}
+                    <td className="td-mono hide-mobile num">{a.tools_used ?? EMPTY}</td>
+                    <td className="td-mono hide-mobile num">
+                      {a.latency_ms != null ? `${(a.latency_ms / 1000).toFixed(1)}s` : EMPTY}
                     </td>
                   </tr>
                   {expanded && (

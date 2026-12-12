@@ -1,110 +1,111 @@
+/* Container */
 .strategy-selector {
   background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
   margin-bottom: 20px;
+  min-width: 0;
 }
 
+.strategy-selector h2 {
+  color: var(--text-primary);
+}
+
+/* Tabs */
 .selector-tabs-header {
   display: flex;
-  gap: 5px;
-  border-bottom: 2px solid var(--border-primary);
-  margin-top: 20px;
-  margin-bottom: 20px;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-primary);
+  margin: 16px 0 20px;
+  overflow-x: auto;
 }
 
 .selector-tab-button {
   background: none;
   border: none;
-  padding: 12px 24px;
-  cursor: pointer;
-  font-size: 16px;
+  border-bottom: 4px solid transparent;
+  padding: 12px 12px 8px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--text-secondary);
-  border-bottom: 3px solid transparent;
-  transition: all 0.2s;
-  font-weight: 500;
+  white-space: nowrap;
 }
 
 .selector-tab-button:hover {
-  color: var(--text-primary);
-  background: #f5f5f5;
+  color: var(--accent);
 }
 
 .selector-tab-button.active {
-  color: #007bff;
-  border-bottom-color: #007bff;
-  background: var(--bg-surface-hover);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .selector-tab-content {
   min-height: 300px;
 }
 
-.strategy-selector h2 {
-  margin-top: 0;
+.strategy-selector .config-section h3 {
   color: var(--text-primary);
-  font-size: 24px;
+  margin-bottom: 12px;
 }
 
-.config-section {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-secondary);
-}
-
-.config-section:last-child {
-  border-bottom: none;
-}
-
-.config-section h3 {
-  color: var(--text-secondary);
-  font-size: 18px;
-  margin-bottom: 15px;
-}
-
-.form-grid {
+/* Form */
+.strategy-selector .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: 0 20px;
+  margin-bottom: 8px;
 }
 
-.date-input-container {
+.strategy-selector .date-input-container {
   display: flex;
   flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  min-width: 0;
 }
 
-.date-input-container label {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 5px;
+.strategy-selector .date-input-container label {
+  font-weight: 700;
   color: var(--text-primary);
 }
 
-.date-input {
-  padding: 10px 12px;
-  font-size: 14px;
-  border: 1px solid var(--border-primary);
-  border-radius: 4px;
+.strategy-selector .date-input {
+  height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
 }
 
+.strategy-selector .date-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+/* Flash message */
 .fetch-message {
-  margin-top: 15px;
-  padding: 12px 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
 }
 
 .fetch-message.success {
-  background-color: #d4edda;
-  border: 1px solid #c3e6cb;
-  color: #155724;
+  background: var(--success-bg);
+  border-color: var(--success);
 }
 
 .fetch-message.error {
-  background-color: #f8d7da;
-  border: 1px solid #f5c6cb;
-  color: #721c24;
+  background: var(--danger-bg);
+  border-color: var(--danger);
 }
+
+.fetch-message.success .icon { color: var(--success-text); margin-top: 2px; }
+.fetch-message.error .icon { color: var(--danger-text); margin-top: 2px; }

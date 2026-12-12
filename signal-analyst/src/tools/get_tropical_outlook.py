@@ -25,7 +25,7 @@ from ._sdk import tool
 log = logging.getLogger(__name__)
 
 NHC_URL = "https://www.nhc.noaa.gov/CurrentStorms.json"
-NHC_USER_AGENT = "TradeLab-Advisor/0.1 (contact: you@example.com)"
+NHC_USER_AGENT = "TradeLab-Advisor/0.1 (contact: admin@codetrend.com)"
 
 # Atlantic basin season: Jun 1 - Nov 30 official. We extend slightly each side
 # to cover early/late storms (climatology-driven; rare but happens).

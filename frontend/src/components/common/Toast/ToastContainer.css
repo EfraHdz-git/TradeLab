@@ -1,7 +1,7 @@
 .toast-container {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: 56px;
+  right: 16px;
   z-index: 10000;
   display: flex;
   flex-direction: column;
@@ -15,9 +15,7 @@
 
 @media (max-width: 768px) {
   .toast-container {
-    top: 1rem;
-    right: 1rem;
-    left: 1rem;
+    left: 16px;
     align-items: stretch;
   }
 }

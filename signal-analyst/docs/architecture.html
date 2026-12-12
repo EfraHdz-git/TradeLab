@@ -217,7 +217,7 @@ flowchart TB
     API["POST /analyze-signal<br/>receives: signal + filter_results + context"]:::py
     Prompt["Build prompt<br/>+ load event playbook (10 types)"]:::py
     SDK["Claude Agent SDK<br/>loops: think → call tool → think<br/>until verdict emitted"]:::agent
-    Tools["Agent tool belt (13 active)<br/><b>DB:</b> candles · open_positions · todays_pnl · recent_outcomes · similar_reviews<br/><b>Web:</b> forex_factory · gdelt · eia_next_release · eia_latest<br/><b>Playbooks:</b> get_event_playbook"]:::agent
+    Tools["Agent tool belt (13 active)<br/><b>DB:</b> candles · open_positions · todays_pnl · recent_outcomes · similar_reviews<br/><b>Web:</b> forex_factory · gdelt · eia_next_release · eia_latest<br/><b>Playbooks:</b> get_event_playbook<br/><b>Disabled:</b> natgas_central (Playwright stall)"]:::agent
   end
 
   subgraph CC ["Claude"]
@@ -357,6 +357,7 @@ flowchart LR
       <li><code>gdelt_news_search</code> — recent headlines on trusted domains</li>
       <li><code>eia_next_release</code> — next US crude/nat gas storage release time</li>
       <li><code>eia_latest_report</code> — most recent storage number vs consensus</li>
+      <li><code>natgas_central_daily_digest</code> — <span class="pill bad">DISABLED</span> Playwright stall under agent load</li>
     </ul>
   </div>
   <div class="card">
@@ -414,9 +415,9 @@ flowchart LR
       </tr>
     </thead>
     <tbody>
-      <tr><td>TradeLab-Backend</td><td>single Linux host (EC2)</td><td>5010</td><td><code>tradeit-api.service</code></td><td><code>/opt/tradelab/backend</code></td></tr>
-      <tr><td>ML Service</td><td>same host (localhost)</td><td>5020</td><td><code>ml-service.service</code></td><td><code>/opt/tradelab/ml-service</code></td></tr>
-      <tr><td>Signal Analyst</td><td>same host (localhost)</td><td>5030</td><td><code>claude-sdk-agent.service</code></td><td><code>/opt/tradelab/signal-analyst</code></td></tr>
+      <tr><td>TradeLab-Backend</td><td>EC2 the app box (via SSM)</td><td>5010</td><td><code>tradeit-api.service</code></td><td><code>/var/www/api/tradeit-api</code></td></tr>
+      <tr><td>ML Service</td><td>same host (localhost)</td><td>5020</td><td><code>ml-service.service</code></td><td><code>/var/www/api/ml-service</code></td></tr>
+      <tr><td>Signal Analyst</td><td>same host (localhost)</td><td>5030</td><td><code>claude-sdk-agent.service</code></td><td><code>/var/www/api/claude-sdk-agent</code></td></tr>
       <tr><td>Outcome backfill</td><td>same host</td><td>—</td><td><code>claude-sdk-agent-backfill.timer</code> (daily 20:00 UTC)</td><td><code>src/jobs/backfill_outcomes.py</code></td></tr>
       <tr><td>SQL Server</td><td>same host</td><td>1433</td><td>system</td><td>—</td></tr>
       <tr><td>TradeLab frontend (React)</td><td>same host</td><td>443 (Nginx)</td><td><code>nginx</code> vhost <code>tradelab.codetrend.com</code></td><td><code>/var/www/html/tradelab</code></td></tr>

@@ -71,3 +71,11 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# ---------- Local tooling and build leftovers ----------
+publish_clean/
+*.egg-info/
+.mcp.json
+playwright-profile*/
+_ul
+*_result.json

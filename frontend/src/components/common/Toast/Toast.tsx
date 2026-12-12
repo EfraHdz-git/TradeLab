@@ -1,32 +1,23 @@
 import React from 'react';
 import { ToastProps } from '../../../types/ui.types';
+import Icon, { IconName } from '../Icon';
 import './Toast.css';
 
-const Toast: React.FC<ToastProps> = ({ toast, onClose }) => {
-  const getIcon = () => {
-    switch (toast.type) {
-      case 'success':
-        return '✓';
-      case 'error':
-        return '✕';
-      case 'warning':
-        return '⚠';
-      case 'info':
-        return 'ℹ';
-      default:
-        return 'ℹ';
-    }
-  };
-
-  return (
-    <div className={`toast toast-${toast.type}`}>
-      <div className="toast-icon">{getIcon()}</div>
-      <div className="toast-message">{toast.message}</div>
-      <button className="toast-close" onClick={() => onClose(toast.id)}>
-        ×
-      </button>
-    </div>
-  );
+const ICONS: Record<string, IconName> = {
+  success: 'status-positive',
+  error: 'status-negative',
+  warning: 'status-warning',
+  info: 'status-info',
 };
+
+const Toast: React.FC<ToastProps> = ({ toast, onClose }) => (
+  <div className={`toast toast-${toast.type}`} role="status">
+    <Icon name={ICONS[toast.type] ?? 'status-info'} />
+    <div className="toast-message">{toast.message}</div>
+    <button className="toast-close" onClick={() => onClose(toast.id)} aria-label="Dismiss">
+      <Icon name="close" />
+    </button>
+  </div>
+);
 
 export default Toast;

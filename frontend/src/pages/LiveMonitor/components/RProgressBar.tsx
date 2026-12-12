@@ -30,21 +30,21 @@ const RProgressBar: React.FC<RProgressBarProps> = ({ currentR, tier, tier1Thresh
   const fillWidth = fillEnd - fillStart;
 
   // Color based on state
-  let fillColor = '#64748b'; // gray default
+  let fillColor = 'var(--text-muted)'; // default
   if (currentR < 0) {
-    fillColor = '#ef4444'; // red for loss
+    fillColor = 'var(--danger)'; // loss
   } else if (isFixedTP) {
     // FixedTP: green when approaching TP, blue otherwise
-    fillColor = currentR >= targetR * 0.8 ? '#22c55e' : '#3b82f6';
+    fillColor = currentR >= targetR * 0.8 ? 'var(--success)' : 'var(--info)';
   } else if (tier >= 2) {
-    fillColor = '#22c55e'; // green for tier 2
+    fillColor = 'var(--success)'; // tier 2
   } else if (tier >= 1) {
-    fillColor = '#f59e0b'; // orange for tier 1
+    fillColor = 'var(--warning)'; // tier 1
   } else if (currentR > 0) {
-    fillColor = '#3b82f6'; // blue for profit no tier
+    fillColor = 'var(--info)'; // profit, no tier
   }
 
-  const markerColor = isFixedTP ? '#22c55e' : '#f59e0b';
+  const markerColor = isFixedTP ? 'var(--success)' : 'var(--warning)';
 
   return (
     <div className="r-progress-bar">
@@ -52,7 +52,7 @@ const RProgressBar: React.FC<RProgressBarProps> = ({ currentR, tier, tier1Thresh
         {/* Zero line */}
         <div className="r-bar-zero" style={{ left: `${zeroPos}%` }} />
         {/* Target marker (T1 or TP) */}
-        <div className="r-bar-tier1" style={{ left: `${targetPos}%`, borderColor: markerColor }} />
+        <div className="r-bar-tier1" style={{ left: `${targetPos}%`, background: markerColor }} />
         {/* Fill */}
         <div
           className="r-bar-fill"
@@ -65,8 +65,8 @@ const RProgressBar: React.FC<RProgressBarProps> = ({ currentR, tier, tier1Thresh
       </div>
       <div className="r-bar-labels">
         <span className="r-label-min">-0.5R</span>
-        <span className="r-label-zero">0</span>
-        <span className="r-label-tier1" style={{ color: markerColor }}>
+        <span className="r-label-zero" style={{ left: `${zeroPos}%` }}>0</span>
+        <span className="r-label-tier1" style={{ left: `${targetPos}%`, color: markerColor }}>
           {isFixedTP ? 'TP' : 'T1'}
         </span>
         <span className="r-label-max">{maxR.toFixed(1)}R</span>

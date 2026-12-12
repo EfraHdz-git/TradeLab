@@ -4,6 +4,7 @@ import { Strategy, Instrument, Resolution } from '../../types';
 import Dropdown from '../../components/common/Dropdown';
 import Button from '../../components/common/Button';
 import ResultModal from '../../components/common/ResultModal';
+import Icon from '../../components/common/Icon';
 import './RunBacktest.css';
 
 const RunBacktest: React.FC = () => {
@@ -83,19 +84,19 @@ const RunBacktest: React.FC = () => {
         <div className="backtest-summary">
           <div className="summary-cards-grid">
             <div className="summary-card">
-              <span className="summary-label">Total Trades</span>
+              <span className="summary-label">Total trades</span>
               <span className="summary-value">{totalTrades}</span>
             </div>
             <div className="summary-card">
-              <span className="summary-label">Winning Trades</span>
+              <span className="summary-label">Winning trades</span>
               <span className="summary-value success-text">{winningTrades}</span>
             </div>
             <div className="summary-card">
-              <span className="summary-label">Losing Trades</span>
+              <span className="summary-label">Losing trades</span>
               <span className="summary-value error-text">{losingTrades}</span>
             </div>
             <div className="summary-card">
-              <span className="summary-label">Win Rate</span>
+              <span className="summary-label">Win rate</span>
               <span className="summary-value">{winRate.toFixed(2)}%</span>
             </div>
             <div className="summary-card">
@@ -108,20 +109,21 @@ const RunBacktest: React.FC = () => {
           {mlStatus && (
             <div className="ml-status-section">
               <div className="ml-status-card">
-                <span className="summary-label">ML Status</span>
+                <span className="summary-label">ML status</span>
                 <span className="summary-value">{mlStatus}</span>
               </div>
             </div>
           )}
           {mlWarning && (
-            <div className="ml-warning-box">
-              <strong>ML Warning:</strong> {mlWarning}
+            <div className="ml-warning-box" role="alert">
+              <Icon name="status-warning" />
+              <span><strong>ML warning:</strong> {mlWarning}</span>
             </div>
           )}
         </div>
       );
 
-      setModalTitle('Backtest Completed Successfully');
+      setModalTitle('Backtest completed');
       setModalVariant('success');
       setModalContent(content);
       setShowModal(true);
@@ -141,9 +143,9 @@ const RunBacktest: React.FC = () => {
         errorMessage = error.message;
       }
 
-      setModalTitle('Backtest Failed');
+      setModalTitle('Backtest failed');
       setModalVariant('error');
-      setModalContent(<div className="error-message">{errorMessage}</div>);
+      setModalContent(<div className="run-backtest-error" role="alert"><Icon name="status-negative" /><span>{errorMessage}</span></div>);
       setShowModal(true);
     } finally {
       setLoading(false);
@@ -153,7 +155,7 @@ const RunBacktest: React.FC = () => {
   return (
     <div className="run-backtest-page">
       <div className="page-header">
-        <h2>Run New Backtest</h2>
+        <h1>Run new backtest</h1>
         <p className="page-description">Configure and execute a new backtest with your chosen strategy and parameters</p>
       </div>
 
@@ -167,7 +169,7 @@ const RunBacktest: React.FC = () => {
               value: s.strategy_id,
               label: s.strategy_name
             }))}
-            placeholder="Select Strategy"
+            placeholder="Select strategy"
           />
 
           <Dropdown
@@ -178,7 +180,7 @@ const RunBacktest: React.FC = () => {
               value: i.epic,
               label: `${i.name} (${i.epic})`
             }))}
-            placeholder="Select Instrument"
+            placeholder="Select instrument"
           />
 
           <Dropdown
@@ -189,12 +191,13 @@ const RunBacktest: React.FC = () => {
               value: r.value,
               label: r.label
             }))}
-            placeholder="Select Resolution"
+            placeholder="Select resolution"
           />
 
           <div className="date-input-container">
-            <label>From Date</label>
+            <label htmlFor="bt-from">From date</label>
             <input
+              id="bt-from"
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
@@ -203,8 +206,9 @@ const RunBacktest: React.FC = () => {
           </div>
 
           <div className="date-input-container">
-            <label>To Date</label>
+            <label htmlFor="bt-to">To date</label>
             <input
+              id="bt-to"
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
@@ -214,8 +218,9 @@ const RunBacktest: React.FC = () => {
           </div>
 
           <div className="date-input-container">
-            <label>Position Size</label>
+            <label htmlFor="bt-size">Position size</label>
             <input
+              id="bt-size"
               type="number"
               value={positionSize}
               onChange={(e) => setPositionSize(Number(e.target.value))}
@@ -231,7 +236,7 @@ const RunBacktest: React.FC = () => {
           loading={loading}
           disabled={loading || !selectedStrategy || !selectedInstrument || !selectedResolution}
         >
-          Run Backtest
+          Run backtest
         </Button>
       </div>
 

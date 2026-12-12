@@ -156,3 +156,19 @@ Deployed on a single EC2 host, configured for 11 instruments on hourly candles. 
 Built by Efraim Hernandez · https://efraprojects.com
 
 Principal software architect for applied AI with 17+ years of enterprise experience, building applied AI systems end to end: data, models, agents and the production software around them.
+
+## Deployment
+
+Each component is its own container, built and shipped by its own GitHub Actions workflow on push to `main`
+(path-filtered): build, smoke test, push to Amazon ECR, then a health-checked rollout on the app server over
+AWS Systems Manager with automatic rollback to the previous image.
+
+| Component | Workflow | Image |
+|---|---|---|
+| `backend/` (.NET 9 API) | `deploy-tradelab-api.yml` | `tradelab-api` |
+| `frontend/` (React) | `deploy-tradelab-web.yml` | `tradelab-web` |
+| `ml-service/` (Flask, XGBoost/TensorFlow) | `deploy-tradelab-ml.yml` | `tradelab-ml` |
+| `signal-analyst/` (FastAPI + Claude Agent SDK, also runs the instrument watchers) | `deploy-tradelab-agent.yml` | `tradelab-agent` |
+
+Runtime secrets come from AWS Secrets Manager; live strategy settings and trained models are mounted on the
+server and are not part of this repository.

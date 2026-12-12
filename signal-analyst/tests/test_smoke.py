@@ -32,7 +32,7 @@ def _make_request() -> SignalReviewRequest:
             direction="BUY",
             entry_price=2.8265,
             position_size=800,
-            account=AccountInfo(id="000000000000000000", label="Account_Gasbert"),
+            account=AccountInfo(id="299082010457069070", label="Codetrend_Gasbert"),
             triggered_at="2026-04-22T15:47:32Z",
             indicators=Indicators(ema9=2.8297, ema21=2.8253, ema50=2.8174, rsi14=55.0, atr=0.011, adx=22.0),
             ml_output=MLOutput(model="GASBERT_DualEvent_Hybrid_v0", confidence=0.72,

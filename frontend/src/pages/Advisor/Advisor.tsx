@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { personalAdvisorApi, AdvisorRequestForm, AdvisorResponseData, scoutApi, ScoutVerdict } from '../../services/api';
 import StructureChart from './StructureChart';
+import Icon from '../../components/common/Icon';
 import './Advisor.css';
 
 type Instrument = 'NATURALGAS' | 'OIL_CRUDE' | 'US100';
@@ -128,7 +129,7 @@ const Advisor: React.FC = () => {
   return (
     <div className={`advisor-page ${activeTab === 'structure' ? 'advisor-page--wide' : ''}`}>
       <header className="advisor-header">
-        <h1>Personal Advisor</h1>
+        <h1>Personal advisor</h1>
         <p className="advisor-subtitle">
           Multi-week positioning (Advisor) and on-demand intraday structural reads (Scout).
         </p>
@@ -154,7 +155,7 @@ const Advisor: React.FC = () => {
           className={`advisor-tab ${activeTab === 'structure' ? 'active' : ''}`}
           onClick={() => setActiveTab('structure')}
         >
-          Structure Trainer
+          Structure trainer
         </button>
       </div>
 
@@ -179,15 +180,15 @@ const Advisor: React.FC = () => {
               <fieldset className="advisor-field">
                 <legend className="advisor-label">Direction you're considering</legend>
                 <div className="advisor-radio-row">
-                  <label className={`advisor-radio ${direction === 'BUY' ? 'active buy' : ''}`}>
+                  <label className={`advisor-radio ${direction === 'BUY' ? 'active' : ''}`}>
                     <input type="radio" value="BUY" checked={direction === 'BUY'}
                            onChange={() => setDirection('BUY')} disabled={submitting} />
-                    BUY (long)
+                    Buy (long)
                   </label>
-                  <label className={`advisor-radio ${direction === 'SELL' ? 'active sell' : ''}`}>
+                  <label className={`advisor-radio ${direction === 'SELL' ? 'active' : ''}`}>
                     <input type="radio" value="SELL" checked={direction === 'SELL'}
                            onChange={() => setDirection('SELL')} disabled={submitting} />
-                    SELL (short)
+                    Sell (short)
                   </label>
                 </div>
               </fieldset>
@@ -209,8 +210,8 @@ const Advisor: React.FC = () => {
                             value={positionSide}
                             onChange={(e) => setPositionSide(e.target.value as Direction)}
                             disabled={submitting}>
-                      <option value="BUY">Long (BUY)</option>
-                      <option value="SELL">Short (SELL)</option>
+                      <option value="BUY">Long (buy)</option>
+                      <option value="SELL">Short (sell)</option>
                     </select>
                   </label>
                   <label className="advisor-field-inline">
@@ -240,14 +241,17 @@ const Advisor: React.FC = () => {
                 </legend>
                 <p className="advisor-hint">
                   Upload today's report. <strong>Save report only</strong> stores it for the intraday analyst
-                  to use on every NG signal — no Claude call, no cost. Or attach it here and it'll also
+                  to use on every NG signal (no Claude call, no cost). Or attach it here and it'll also
                   be picked up by the analysis when you click <strong>Run analysis</strong> below.
                 </p>
                 <input className="advisor-file-input" type="file" accept=".pdf,application/pdf"
                        onChange={handlePdfChange} disabled={submitting || uploadingOnly} />
                 {pdf && (
                   <div className="advisor-file-row">
-                    <div className="advisor-file-name">📄 {pdf.name} ({Math.round(pdf.size / 1024)} KB)</div>
+                    <div className="advisor-file-name">
+                      <Icon name="file" />
+                      <span className="advisor-file-name-text">{pdf.name} ({Math.round(pdf.size / 1024)} KB)</span>
+                    </div>
                     <button
                       type="button"
                       className="advisor-upload-btn"
@@ -259,9 +263,9 @@ const Advisor: React.FC = () => {
                   </div>
                 )}
                 {uploadStatus && (
-                  <div className={`advisor-upload-status ${uploadStatus.ok ? 'ok' : 'err'}`}>
-                    {uploadStatus.ok ? '✓ ' : '✗ '}
-                    {uploadStatus.message}
+                  <div className={`advisor-upload-status status-indicator ${uploadStatus.ok ? 'success' : 'error'}`}>
+                    <Icon name={uploadStatus.ok ? 'status-positive' : 'status-negative'} />
+                    <span>{uploadStatus.message}</span>
                   </div>
                 )}
               </fieldset>
@@ -281,7 +285,8 @@ const Advisor: React.FC = () => {
 
           {error && (
             <div className="advisor-error">
-              <strong>Error:</strong> {error}
+              <Icon name="status-negative" />
+              <span><strong>Error:</strong> {error}</span>
             </div>
           )}
 
@@ -290,7 +295,7 @@ const Advisor: React.FC = () => {
               <header className="advisor-result-meta">
                 <div>
                   <strong>{INSTRUMENT_LABELS[result.instrument as Instrument] || result.instrument}</strong>
-                  {' '}— {result.direction}
+                  {' · '}{result.direction}
                 </div>
                 <div className="advisor-result-stats">
                   <span>Tools: {result.tools_used}</span>
@@ -311,7 +316,7 @@ const Advisor: React.FC = () => {
       {activeTab === 'scout' && (
         <div className="scout-tab">
           <p className="advisor-hint">
-            On-demand run of the experimental NATURALGAS scout — the same agent the scheduled timer
+            On-demand run of the experimental NATURALGAS scout, the same agent the scheduled timer
             calls hourly. <strong>Read-only:</strong> returns the verdict but does NOT place a trade.
             The scheduled timer is the only path that actually places.
           </p>
@@ -334,7 +339,8 @@ const Advisor: React.FC = () => {
 
           {scoutError && (
             <div className="advisor-error">
-              <strong>Error:</strong> {scoutError}
+              <Icon name="status-negative" />
+              <span><strong>Error:</strong> {scoutError}</span>
             </div>
           )}
 
@@ -342,22 +348,23 @@ const Advisor: React.FC = () => {
             <article className="advisor-result">
               <header className="advisor-result-meta">
                 <div className="scout-verdict-row">
-                  <span className={`scout-action-badge ${scoutResult.action === 'TRADE' ? 'trade' : 'pass'}`}>
-                    {scoutResult.action}
+                  <span className={`status-indicator ${scoutResult.action === 'TRADE' ? 'success' : 'stopped'}`}>
+                    <Icon name={scoutResult.action === 'TRADE' ? 'status-positive' : 'status-pending'} />
+                    {scoutResult.action === 'TRADE' ? 'Trade' : 'Pass'}
                   </span>
                   {scoutResult.direction && (
-                    <span className={`scout-dir-badge ${scoutResult.direction === 'BUY' ? 'buy' : 'sell'}`}>
-                      {scoutResult.direction}
+                    <span className={`status-indicator ${scoutResult.direction === 'BUY' ? 'success' : 'error'}`}>
+                      {scoutResult.direction === 'BUY' ? 'Buy' : 'Sell'}
                     </span>
                   )}
                   {scoutResult.setup_type && (
-                    <span className="scout-setup-badge">{scoutResult.setup_type}</span>
+                    <span>Setup <span className="scout-mono">{scoutResult.setup_type}</span></span>
                   )}
                   {scoutResult.entry_price != null && (
-                    <span className="scout-meta-chip">Entry {scoutResult.entry_price.toFixed(4)}</span>
+                    <span>Entry <span className="scout-mono">{scoutResult.entry_price.toFixed(4)}</span></span>
                   )}
-                  <span className="scout-meta-chip">
-                    Confidence {Math.round(scoutResult.confidence * 100)}%
+                  <span>
+                    Confidence <span className="scout-mono">{Math.round(scoutResult.confidence * 100)}%</span>
                   </span>
                 </div>
                 {scoutResult.metadata && (

@@ -6,10 +6,11 @@ import { TradeDialogData } from './types/tradingFloor.types';
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from './constants/officeLayout';
 import PixiOffice from './components/PixiOffice';
 import TradeDialog from './components/TradeDialog';
+import MusicIcon from './components/MusicIcon';
 import './TradingFloor.css';
 
 /**
- * Standalone embed version of the Trading Floor — no navbar, no auth, no layout.
+ * Standalone embed version of the Trading Floor: no navbar, no auth, no layout.
  * Designed for iOS WebView usage at /floor-embed
  *
  * Scaling strategy: cover the entire viewport (no black bars).
@@ -41,13 +42,13 @@ const TradingFloorEmbed: React.FC = () => {
     setMusicOn(nowPlaying);
   }, [toggleMusic]);
 
-  // Cover the entire viewport — no black bars
+  // Cover the entire viewport: no black bars
   useEffect(() => {
     const updateScale = () => {
-      // Use max to COVER (not fit) — fills the screen, clips overflow
+      // Use max to COVER (not fit): fills the screen, clips overflow
       const screenW = window.innerWidth;
       const screenH = window.innerHeight;
-      // Fit entire scene on screen — no clipping
+      // Fit entire scene on screen: no clipping
       setScale(Math.min(screenW / CANVAS_WIDTH, screenH / CANVAS_HEIGHT));
     };
     updateScale();
@@ -121,8 +122,9 @@ const TradingFloorEmbed: React.FC = () => {
           className="floor-music-btn"
           onClick={handleMusicToggle}
           title={musicOn ? 'Mute music' : 'Play music'}
+          aria-label={musicOn ? 'Mute music' : 'Play music'}
         >
-          {musicOn ? '\u266B' : '\u266A'}
+          <MusicIcon muted={!musicOn} />
         </button>
       </div>
     </div>

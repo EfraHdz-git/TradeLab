@@ -10,11 +10,12 @@ import AgentSignals from '../LiveMonitor/components/AgentSignals';
 import AdvisorAnalyses from '../LiveMonitor/components/AdvisorAnalyses';
 import '../LiveMonitor/LiveMonitor.css';
 import './Historical.css';
+import Icon from '../../components/common/Icon';
 
 // LLM-related tabs (Entry Reviews / Triggers / Exit Reviews) live on the
 // dedicated /llm page now. Historical only hosts the legacy ML pipeline views.
 
-const MANUAL_ACCOUNT_ID = process.env.REACT_APP_MANUAL_ACCOUNT_ID ?? '';
+const MANUAL_ACCOUNT_ID = '299087495130306062';
 const DEFAULT_FETCH_LIMIT = 1000;
 
 type HistoricalTab = 'trades' | 'blocked' | 'reviews' | 'agent' | 'advisor';
@@ -149,11 +150,11 @@ const Historical: React.FC = () => {
 
   const rangeLabel = useMemo(() => {
     switch (period) {
-      case 'today': return "Today's Closed Trades";
-      case 'this_week': return "This Week's Closed Trades";
-      case 'this_month': return "This Month's Closed Trades";
-      case 'all_time': return 'All Closed Trades';
-      case 'custom': return 'Closed Trades (custom range)';
+      case 'today': return "Today's closed trades";
+      case 'this_week': return "This week's closed trades";
+      case 'this_month': return "This month's closed trades";
+      case 'all_time': return 'All closed trades';
+      case 'custom': return 'Closed trades (custom range)';
     }
   }, [period]);
 
@@ -162,15 +163,15 @@ const Historical: React.FC = () => {
       <div className="historical-header">
         <h2 className="historical-title">Historical</h2>
         <button className="reviews-refresh-btn" onClick={fetchAll} disabled={loading}>
-          {loading ? 'Loading...' : '↻ Refresh'}
+          {loading ? 'Loading...' : <><Icon name="refresh" /> Refresh</>}
         </button>
       </div>
 
       <div className="historical-filter">
         <div className="historical-filter-buttons">
-          <button className={`filter-btn ${period === 'all_time' ? 'active' : ''}`} onClick={handleAll}>All Time</button>
-          <button className={`filter-btn ${period === 'this_month' ? 'active' : ''}`} onClick={handleMonth}>This Month</button>
-          <button className={`filter-btn ${period === 'this_week' ? 'active' : ''}`} onClick={handleWeek}>This Week</button>
+          <button className={`filter-btn ${period === 'all_time' ? 'active' : ''}`} onClick={handleAll}>All time</button>
+          <button className={`filter-btn ${period === 'this_month' ? 'active' : ''}`} onClick={handleMonth}>This month</button>
+          <button className={`filter-btn ${period === 'this_week' ? 'active' : ''}`} onClick={handleWeek}>This week</button>
           <button className={`filter-btn ${period === 'today' ? 'active' : ''}`} onClick={handleToday}>Today</button>
         </div>
         <div className="historical-filter-dates">
@@ -212,13 +213,13 @@ const Historical: React.FC = () => {
           className={`monitor-tab ${activeTab === 'reviews' ? 'tab-active' : ''}`}
           onClick={() => setActiveTab('reviews')}
         >
-          Analyst Reviews <span className="tab-count tab-count-reviews">{filteredReviews.length}</span>
+          Analyst reviews <span className="tab-count tab-count-reviews">{filteredReviews.length}</span>
         </button>
         <button
           className={`monitor-tab ${activeTab === 'agent' ? 'tab-active' : ''}`}
           onClick={() => setActiveTab('agent')}
         >
-          Discovery Agent <span className="tab-count tab-count-agent">{filteredAgent.length}</span>
+          Discovery agent <span className="tab-count tab-count-agent">{filteredAgent.length}</span>
         </button>
         <button
           className={`monitor-tab ${activeTab === 'advisor' ? 'tab-active' : ''}`}

@@ -32,7 +32,7 @@ from ._sdk import tool
 
 log = logging.getLogger(__name__)
 
-NWS_USER_AGENT = "TradeLab-Advisor/0.1 (contact: you@example.com)"
+NWS_USER_AGENT = "TradeLab-Advisor/0.1 (contact: admin@codetrend.com)"
 NWS_TIMEOUT_SECONDS = 15.0
 NWS_MAX_ATTEMPTS = 2
 

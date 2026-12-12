@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../../../components/common/Icon';
 
 interface DcaProgressBarProps {
   dcaDropR: number;
@@ -23,13 +24,13 @@ const DcaProgressBar: React.FC<DcaProgressBarProps> = ({
   const clampedDrop = Math.max(0, Math.min(dcaDropR, maxR));
   const fillWidth = (clampedDrop / maxR) * 100;
 
-  let fillColor = '#3b82f6'; // blue: safe
+  let fillColor = 'var(--info)'; // safe
   if (dcaDropR >= entry3R) {
-    fillColor = '#ef4444'; // red: past E3, near stop
+    fillColor = 'var(--danger)'; // past E3, near stop
   } else if (dcaDropR >= entry2R) {
-    fillColor = '#f97316'; // orange: between E2 and E3
+    fillColor = 'var(--warning)'; // between E2 and E3
   } else if (dcaDropR >= entry2R * 0.6) {
-    fillColor = '#f59e0b'; // yellow: approaching E2
+    fillColor = 'var(--warning)'; // approaching E2
   }
 
   const entry2Filled = entriesFilled >= 2;
@@ -58,15 +59,15 @@ const DcaProgressBar: React.FC<DcaProgressBarProps> = ({
       <div className="dca-bar-labels">
         <span className="dca-label-min">0</span>
         <span className="dca-label-e2" style={{ left: `${entry2Pos}%` }}>
-          {entry2Filled ? 'E2 \u2713' : 'E2'}
+          E2{entry2Filled && <Icon name="check" size={10} title="Filled" />}
         </span>
         <span className="dca-label-e3" style={{ left: `${entry3Pos}%` }}>
-          {entry3Filled ? 'E3 \u2713' : 'E3'}
+          E3{entry3Filled && <Icon name="check" size={10} title="Filled" />}
         </span>
         <span className="dca-label-max">Stop</span>
       </div>
       {dcaDropR > maxR && (
-        <span className="dca-overflow" style={{ color: '#ef4444' }}>
+        <span className="dca-overflow" style={{ color: 'var(--danger-text)' }}>
           {dcaDropR.toFixed(2)}R
         </span>
       )}

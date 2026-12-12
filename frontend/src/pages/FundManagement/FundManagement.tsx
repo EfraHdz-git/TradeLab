@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { fundApi } from '../../services/api';
 import { FundSummary, FundTransaction } from '../../types/fund.types';
 import { fmt, formatCurrency } from '../../utils/formatters';
+import Icon from '../../components/common/Icon';
+import '../../components/common/Button.css';
 import './FundManagement.css';
 
 const FundManagement: React.FC = () => {
@@ -78,7 +80,7 @@ const FundManagement: React.FC = () => {
     return (
       <div className="fund-page">
         <div className="page-header">
-          <h2>Fund Management</h2>
+          <h1>Fund management</h1>
           <p className="page-description">NAV-based fund tracking, deposits and withdrawals</p>
         </div>
         <div className="fund-loading">Loading fund data...</div>
@@ -89,27 +91,27 @@ const FundManagement: React.FC = () => {
   return (
     <div className="fund-page">
       <div className="page-header">
-        <h2>Fund Management</h2>
+        <h1>Fund management</h1>
         <p className="page-description">NAV-based fund tracking, deposits and withdrawals</p>
       </div>
 
       {/* Fund Summary */}
       {summary && (
         <div className="fund-card">
-          <h3 className="fund-section-title">Fund Summary</h3>
+          <h3 className="fund-section-title">Fund summary</h3>
           <div className="fund-summary-grid">
             <div className="fund-metric">
-              <span className="fund-metric-label">Total Invested</span>
+              <span className="fund-metric-label">Total invested</span>
               <span className="fund-metric-value">${fmt(summary.totalInvestedCapital, 0)}</span>
             </div>
             <div className="fund-metric">
-              <span className="fund-metric-label">NAV per Unit</span>
+              <span className="fund-metric-label">NAV per unit</span>
               <span className={`fund-metric-value ${summary.navPerUnit >= 1 ? 'positive' : 'negative'}`}>
                 ${summary.navPerUnit.toFixed(6)}
               </span>
             </div>
             <div className="fund-metric">
-              <span className="fund-metric-label">Total Fund Value</span>
+              <span className="fund-metric-label">Total fund value</span>
               <span className={`fund-metric-value ${summary.totalFundValue >= summary.totalInvestedCapital ? 'positive' : 'negative'}`}>
                 ${fmt(summary.totalFundValue)}
               </span>
@@ -121,7 +123,7 @@ const FundManagement: React.FC = () => {
               </span>
             </div>
             <div className="fund-metric">
-              <span className="fund-metric-label">Total Units</span>
+              <span className="fund-metric-label">Total units</span>
               <span className="fund-metric-value">{fmt(summary.totalOutstandingUnits, 0)}</span>
             </div>
           </div>
@@ -171,10 +173,10 @@ const FundManagement: React.FC = () => {
 
       {/* Record Transaction */}
       <div className="fund-card">
-        <h3 className="fund-section-title">Record Transaction</h3>
+        <h3 className="fund-section-title">Record transaction</h3>
         <form className="fund-form" onSubmit={handleSubmit}>
           <div className="fund-form-row">
-            <div className="fund-toggle-group">
+            <div className="fund-toggle-group" role="group" aria-label="Transaction type">
               <button
                 type="button"
                 className={`fund-toggle-btn ${txType === 'DEPOSIT' ? 'active deposit' : ''}`}
@@ -193,13 +195,14 @@ const FundManagement: React.FC = () => {
           </div>
 
           <div className="fund-form-row">
-            <label className="fund-label">Investor</label>
+            <label className="fund-label" htmlFor="fund-investor">Investor</label>
             <select
+              id="fund-investor"
               className="fund-select"
               value={investorName}
               onChange={(e) => setInvestorName(e.target.value)}
             >
-              <option value="">Select Investor</option>
+              <option value="">Select investor</option>
               {investorNames.map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
@@ -207,8 +210,9 @@ const FundManagement: React.FC = () => {
           </div>
 
           <div className="fund-form-row">
-            <label className="fund-label">Amount ($)</label>
+            <label className="fund-label" htmlFor="fund-amount">Amount ($)</label>
             <input
+              id="fund-amount"
               type="number"
               className="fund-input"
               value={amount}
@@ -220,8 +224,9 @@ const FundManagement: React.FC = () => {
           </div>
 
           <div className="fund-form-row">
-            <label className="fund-label">Notes (optional)</label>
+            <label className="fund-label" htmlFor="fund-notes">Notes (optional)</label>
             <input
+              id="fund-notes"
               type="text"
               className="fund-input"
               value={notes}
@@ -230,22 +235,22 @@ const FundManagement: React.FC = () => {
             />
           </div>
 
-          {formError && <div className="fund-form-error">{formError}</div>}
-          {formSuccess && <div className="fund-form-success">{formSuccess}</div>}
+          {formError && <div className="fund-form-error" role="alert"><Icon name="status-negative" /><span>{formError}</span></div>}
+          {formSuccess && <div className="fund-form-success" role="status"><Icon name="status-positive" /><span>{formSuccess}</span></div>}
 
           <button
             type="submit"
-            className={`fund-submit-btn ${txType === 'DEPOSIT' ? 'deposit' : 'withdrawal'}`}
+            className="btn btn-primary fund-submit-btn"
             disabled={submitting}
           >
-            {submitting ? 'Processing...' : `Record ${txType === 'DEPOSIT' ? 'Deposit' : 'Withdrawal'}`}
+            {submitting ? 'Processing...' : `Record ${txType === 'DEPOSIT' ? 'deposit' : 'withdrawal'}`}
           </button>
         </form>
       </div>
 
       {/* Transaction History */}
       <div className="fund-card">
-        <h3 className="fund-section-title">Transaction History</h3>
+        <h3 className="fund-section-title">Transaction history</h3>
         {transactions.length === 0 ? (
           <div className="fund-empty">No transactions recorded yet.</div>
         ) : (
@@ -272,9 +277,7 @@ const FundManagement: React.FC = () => {
                     </td>
                     <td className="text-left">{tx.investorName}</td>
                     <td className="text-left">
-                      <span className={`tx-type-badge ${tx.transactionType.toLowerCase()}`}>
-                        {tx.transactionType}
-                      </span>
+                      {tx.transactionType.charAt(0) + tx.transactionType.slice(1).toLowerCase()}
                     </td>
                     <td className="text-right">${fmt(tx.amount)}</td>
                     <td className="text-right">{fmt(tx.unitsTransacted, 2)}</td>

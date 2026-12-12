@@ -4,7 +4,7 @@
 
 A trend-continuation entry taken when price pulls back into a dynamic support/resistance zone formed by the EMA21 and EMA50 during an established trend. The edge comes from **entering in the direction of the dominant trend at a point of temporary weakness** rather than chasing breakouts.
 
-**Evidence:** Public backtest on XAUUSD 4H — Profit Factor 1.64, Win Rate 55.43% over 5 years, max drawdown 5.81%. Commodity-specific. Strongest-validated setup in the discovery catalog.
+**Evidence:** Public backtest on XAUUSD 4H — Sharpe 0.89, Profit Factor 1.64, Win Rate 55.43% over 5 years, max drawdown 5.81%. Commodity-specific. Strongest-validated setup in the discovery catalog.
 
 ## Detection rules (must all hold on the 4H timeframe)
 

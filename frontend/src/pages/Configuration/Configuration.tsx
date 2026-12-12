@@ -52,7 +52,7 @@ const Configuration: React.FC = () => {
 
   const handleSave = async () => {
     if (!hasChanges()) {
-      setModalTitle('No Changes');
+      setModalTitle('No changes');
       setModalContent(<div>No configuration values have been modified.</div>);
       setModalVariant('warning');
       setShowModal(true);
@@ -166,7 +166,7 @@ const Configuration: React.FC = () => {
       {/* Page Header */}
       <div className="page-header">
         <div className="header-content">
-          <h2>System Configuration</h2>
+          <h2>System configuration</h2>
           <p className="page-description">
             Manage trading system parameters and monitor settings
           </p>
@@ -174,11 +174,11 @@ const Configuration: React.FC = () => {
         <div className="header-actions">
           {hasChanges() && (
             <Button onClick={handleReset} variant="secondary">
-              Reset Changes
+              Reset changes
             </Button>
           )}
           <Button onClick={handleSave} loading={saving} disabled={!hasChanges()}>
-            Save Configuration
+            Save configuration
           </Button>
         </div>
       </div>

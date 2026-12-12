@@ -27,7 +27,7 @@ SAMPLE_PAYLOAD = {
         "direction": "BUY",
         "entry_price": 2.8265,
         "position_size": 800,
-        "account": {"id": "000000000000000000", "label": "Account_Gasbert"},
+        "account": {"id": "299082010457069070", "label": "Codetrend_Gasbert"},
         "triggered_at": "2026-04-22T15:47:32Z",
         "indicators": {
             "ema9": 2.8297, "ema21": 2.8253, "ema50": 2.8174,
