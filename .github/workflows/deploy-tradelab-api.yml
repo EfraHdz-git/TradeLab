@@ -37,7 +37,7 @@ jobs:
 
       - name: Test (container starts and answers HTTP; no secrets in CI)
         run: |
-          docker run -d --name smoke -e Jwt__Secret=ci-only-placeholder-not-a-secret-000000000000 -e "ConnectionStrings__TradingDatabase=Server=127.0.0.1;Database=ci;User Id=ci;Password=ci;TrustServerCertificate=True" -e LiveTrading__Enabled=false -e TradingDecision__Enabled=false -e PositionMonitor__Enabled=false -p 9000:5010 "$REGISTRY/$SERVICE:$GITHUB_SHA"
+          docker run -d --name smoke -e Jwt__Secret=ci-only-placeholder-not-a-secret-000000000000 -e "ConnectionStrings__TradingDatabase=Server=127.0.0.1;Database=ci;User Id=ci;Password=ci;TrustServerCertificate=True" -e LiveTrading__Enabled=false -e AWS__Region=us-east-2 -e AWS__AccessKeyId=ci-placeholder -e AWS__SecretAccessKey=ci-placeholder -e AWS__SES__FromEmail=ci@example.com -e AWS__SES__ToEmail=ci@example.com -e TradingDecision__Enabled=false -e PositionMonitor__Enabled=false -p 9000:5010 "$REGISTRY/$SERVICE:$GITHUB_SHA"
           for i in $(seq 1 45); do
             CODE=$(curl -s -o /dev/null -w '%{http_code}' "localhost:9000/swagger/index.html" || true)
             [ "$CODE" != "000" ] && echo "HTTP $CODE" && exit 0; sleep 2
